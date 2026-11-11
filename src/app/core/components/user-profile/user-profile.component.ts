@@ -353,19 +353,7 @@ export class UserProfileComponent extends FormComponent {
         },
       })
       .subscribe({
-        next: () => {
-          this.enableForm();
-          currentPassword.passwordFormControl.setValue('');
-          this.newPasswordForUpdate().passwordFormControl.setValue('');
-          this.newPasswordForUpdate().passwordFormControl.setErrors(null);
-          const msg = this.translationService.translate(
-            'user-profile.password-changed'
-          );
-          this.notificationService.showAdvanced(
-            msg,
-            AdvancedSnackBarTypes.SUCCESS
-          );
-        },
+        next: () => this.logoutAfterPasswordChange(newPassword),
         error: (e) => {
           this.enableForm();
           const rejectedPasswordKey = getRejectedPasswordMessageKey(e);
@@ -386,6 +374,24 @@ export class UserProfileComponent extends FormComponent {
           });
         },
       });
+  }
+
+  /**
+   * The server ends all sessions of the account on a password change, this one
+   * included, so the user is logged out instead of being thrown out once the
+   * access token expires. The login form is prefilled like after a reset.
+   */
+  private logoutAfterPasswordChange(password: string) {
+    const username = this.mailAddress();
+    this.authenticationService.logout().subscribe(() => {
+      const msg = this.translationService.translate(
+        'user-profile.password-changed'
+      );
+      this.notificationService.showAdvanced(msg, AdvancedSnackBarTypes.SUCCESS);
+      this.router.navigateByUrl('login', {
+        state: { data: { username, password } },
+      });
+    });
   }
 
   /**

@@ -193,7 +193,7 @@
     "you-have-changed-your-email-address": "Has cambiado tu dirección de correo electrónico a:",
     "set-new-password-for-account": "Establecer una nueva contraseña para tu cuenta.",
     "please-check-password": "Por favor, verifica tu contraseña.",
-    "password-changed": "Se ha establecido tu nueva contraseña.",
+    "password-changed": "Se ha establecido tu nueva contraseña. Por favor, vuelve a iniciar sesión.",
     "set-password": "Establecer contraseña",
     "set-password-for-account": "No es necesario: puedes seguir iniciando sesión como lo haces ahora.",
     "set-password-hint": "Aquí también puedes establecer una contraseña independiente, para que puedas iniciar sesión directamente sin tener que pasar por un inicio de sesión externo. Te enviaremos un correo electrónico con un código de verificación.",
