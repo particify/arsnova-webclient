@@ -5135,7 +5135,103 @@ export type DeleteQuestionnaireAnswersByContentIdMutationVariables = Exact<{
 }>;
 
 export type DeleteQuestionnaireAnswersByContentIdMutation = {
-  deleteQuestionnaireAnswersByContentId: boolean | null;
+  deleteQuestionnaireAnswersByContentId: {
+    __typename: 'Content';
+    correctAnswerCount: number | null;
+    hasAnswers: boolean;
+    id: string;
+    body: string;
+    bodyRendered: string | null;
+    duration: number | null;
+    abstentionsAllowed: boolean | null;
+    hasCorrectAnswer: boolean | null;
+    weight: number | null;
+    answerCount: number | null;
+    abstentionCount: number | null;
+    position: number | null;
+    activeRound: {
+      __typename: 'Round';
+      id: string;
+      contentId: string | null;
+      roundNo: number;
+      closed: boolean;
+      started: boolean;
+      answeringEndTime: string | null;
+      answerable: boolean;
+    } | null;
+    formatData:
+      | {
+          __typename: 'BinaryContentFormatData';
+          format: Types.ContentType;
+          correctAnswer: boolean | null;
+        }
+      | {
+          __typename: 'ChoiceContentFormatData';
+          format: Types.ContentType;
+          correctOptionIndexes: Array<number> | null;
+          multiple: boolean | null;
+          options: Array<{
+            __typename: 'AnswerOption';
+            label: string;
+            labelRendered: string | null;
+          }>;
+        }
+      | {
+          __typename: 'FlashcardContentFormatData';
+          format: Types.ContentType;
+          answer: string;
+        }
+      | {
+          __typename: 'NumericContentFormatData';
+          format: Types.ContentType;
+          minNumber: number;
+          maxNumber: number;
+          correctNumber: number | null;
+          tolerance: number;
+        }
+      | {
+          __typename: 'PrioritizationContentFormatData';
+          format: Types.ContentType;
+          assignablePoints: number;
+          options: Array<{
+            __typename: 'AnswerOption';
+            label: string;
+            labelRendered: string | null;
+          }>;
+        }
+      | {
+          __typename: 'ScaleContentFormatData';
+          format: Types.ContentType;
+          template: Types.ScaleContentTemplate;
+          neutralOption: boolean;
+        }
+      | {
+          __typename: 'ShortAnswerContentFormatData';
+          format: Types.ContentType;
+          correctTerms: Array<string>;
+        }
+      | { __typename: 'SlideContentFormatData'; format: Types.ContentType }
+      | {
+          __typename: 'SortContentFormatData';
+          format: Types.ContentType;
+          correctOrder: Array<number> | null;
+          options: Array<{
+            __typename: 'AnswerOption';
+            label: string;
+            labelRendered: string | null;
+          }>;
+        }
+      | {
+          __typename: 'TextContentFormatData';
+          format: Types.ContentType;
+          answersPublished: boolean;
+        }
+      | {
+          __typename: 'WordcloudContentFormatData';
+          format: Types.ContentType;
+          maxAnswers: number;
+        };
+  };
 };
 
 export type BanQuestionnaireShortAnswerContentKeywordMutationVariables = Exact<{
@@ -5726,7 +5822,103 @@ export type ResetQuestionnaireResultsMutationVariables = Exact<{
 }>;
 
 export type ResetQuestionnaireResultsMutation = {
-  resetQuestionnaireResults: boolean | null;
+  resetQuestionnaireResults: Array<{
+    __typename: 'Content';
+    correctAnswerCount: number | null;
+    hasAnswers: boolean;
+    id: string;
+    body: string;
+    bodyRendered: string | null;
+    duration: number | null;
+    abstentionsAllowed: boolean | null;
+    hasCorrectAnswer: boolean | null;
+    weight: number | null;
+    answerCount: number | null;
+    abstentionCount: number | null;
+    position: number | null;
+    activeRound: {
+      __typename: 'Round';
+      id: string;
+      contentId: string | null;
+      roundNo: number;
+      closed: boolean;
+      started: boolean;
+      answeringEndTime: string | null;
+      answerable: boolean;
+    } | null;
+    formatData:
+      | {
+          __typename: 'BinaryContentFormatData';
+          format: Types.ContentType;
+          correctAnswer: boolean | null;
+        }
+      | {
+          __typename: 'ChoiceContentFormatData';
+          format: Types.ContentType;
+          correctOptionIndexes: Array<number> | null;
+          multiple: boolean | null;
+          options: Array<{
+            __typename: 'AnswerOption';
+            label: string;
+            labelRendered: string | null;
+          }>;
+        }
+      | {
+          __typename: 'FlashcardContentFormatData';
+          format: Types.ContentType;
+          answer: string;
+        }
+      | {
+          __typename: 'NumericContentFormatData';
+          format: Types.ContentType;
+          minNumber: number;
+          maxNumber: number;
+          correctNumber: number | null;
+          tolerance: number;
+        }
+      | {
+          __typename: 'PrioritizationContentFormatData';
+          format: Types.ContentType;
+          assignablePoints: number;
+          options: Array<{
+            __typename: 'AnswerOption';
+            label: string;
+            labelRendered: string | null;
+          }>;
+        }
+      | {
+          __typename: 'ScaleContentFormatData';
+          format: Types.ContentType;
+          template: Types.ScaleContentTemplate;
+          neutralOption: boolean;
+        }
+      | {
+          __typename: 'ShortAnswerContentFormatData';
+          format: Types.ContentType;
+          correctTerms: Array<string>;
+        }
+      | { __typename: 'SlideContentFormatData'; format: Types.ContentType }
+      | {
+          __typename: 'SortContentFormatData';
+          format: Types.ContentType;
+          correctOrder: Array<number> | null;
+          options: Array<{
+            __typename: 'AnswerOption';
+            label: string;
+            labelRendered: string | null;
+          }>;
+        }
+      | {
+          __typename: 'TextContentFormatData';
+          format: Types.ContentType;
+          answersPublished: boolean;
+        }
+      | {
+          __typename: 'WordcloudContentFormatData';
+          format: Types.ContentType;
+          maxAnswers: number;
+        };
+  }>;
 };
 
 export type UpdateQuestionnaireMutationVariables = Exact<{
@@ -10602,8 +10794,11 @@ export class DeleteQuestionnaireGql extends Apollo.Mutation<
 }
 export const DeleteQuestionnaireAnswersByContentIdDocument = gql`
   mutation DeleteQuestionnaireAnswersByContentId($contentId: UUID!) {
-    deleteQuestionnaireAnswersByContentId(contentId: $contentId)
+    deleteQuestionnaireAnswersByContentId(contentId: $contentId) {
+      ...CreatorContentDetails
+    }
   }
+  ${CreatorContentDetailsFragmentDoc}
 `;
 
 @Injectable({
@@ -10776,8 +10971,11 @@ export class ToggleQuestionnaireTextAnswerHiddenGql extends Apollo.Mutation<
 }
 export const ResetQuestionnaireResultsDocument = gql`
   mutation ResetQuestionnaireResults($id: UUID!) {
-    resetQuestionnaireResults(id: $id)
+    resetQuestionnaireResults(id: $id) {
+      ...CreatorContentDetails
+    }
   }
+  ${CreatorContentDetailsFragmentDoc}
 `;
 
 @Injectable({

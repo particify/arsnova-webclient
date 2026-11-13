@@ -3,7 +3,11 @@ import { Type } from '@angular/core';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatMenuHarness } from '@angular/material/menu/testing';
-import { CombinedGraphQLErrors } from '@apollo/client';
+import {
+  CombinedGraphQLErrors,
+  gql as graphql,
+  InMemoryCache,
+} from '@apollo/client';
 import { Router } from '@angular/router';
 import { FormattingService } from '@app/core/services/http/formatting.service';
 import { DialogService } from '@app/core/services/util/dialog.service';
@@ -25,6 +29,7 @@ import {
   QuestionnairePublishingMode,
   QuestionnaireRoundsByContentIdDocument,
   QuestionnairesByRoomIdGql,
+  RoundFragment,
   QuestionnaireType,
   ResetBannedQuestionnaireShortAnswerContentKeywordsGql,
   ResetBannedQuestionnaireWordcloudContentKeywordsGql,
@@ -426,10 +431,12 @@ describe('ContentListComponent', () => {
     ).calls.mostRecent().args[0];
     (update as () => void)();
 
-    expect(refetchQueries).toContain({
-      query: QuestionnaireRoundsByContentIdDocument,
-      variables: { contentId: contents[1].id },
-    });
+    expect(refetchQueries).toEqual([
+      {
+        query: QuestionnaireRoundsByContentIdDocument,
+        variables: { contentId: contents[1].id },
+      },
+    ]);
     expect(
       contentResultsService.presentationSelectedRoundIds(contents[1].id)
     ).toBeUndefined();
@@ -675,6 +682,66 @@ describe('ContentListComponent', () => {
       ).toEqual({ contentId: 'c-1' });
       expect(started).toHaveBeenCalledWith('c-1');
       expect(notificationService.showAdvanced).toHaveBeenCalled();
+    });
+
+    it('makes the new round active without reloading contents or questionnaire', () => {
+      setUp();
+      dialogService.openStartNewRoundDialog.and.returnValue({
+        afterClosed: () => of(true),
+      } as never);
+      const activeRound = graphql`
+        fragment ActiveRound on Content {
+          id
+          activeRound {
+            id
+          }
+        }
+      `;
+      const cache = new InMemoryCache();
+      cache.writeFragment({
+        fragment: activeRound,
+        data: {
+          __typename: 'Content',
+          id: 'c-1',
+          activeRound: { __typename: 'Round', id: 'round-1' },
+        },
+      });
+
+      component.startNewRound('c-1');
+      (
+        dialogService.openStartNewRoundDialog.calls.mostRecent()
+          .args[0] as () => Observable<unknown>
+      )().subscribe();
+      const { refetchQueries, update } = mutation(
+        StartQuestionnaireContentRoundGql
+      ).calls.mostRecent().args[0];
+      (update as (cache: InMemoryCache, result: object) => void)(cache, {
+        data: {
+          startQuestionnaireContentRound: {
+            __typename: 'Round',
+            id: 'round-2',
+            contentId: 'c-1',
+            roundNo: 2,
+            closed: false,
+            started: false,
+            answeringEndTime: null,
+            answerable: false,
+          } as RoundFragment,
+        },
+      });
+
+      expect(refetchQueries).toEqual([
+        {
+          query: QuestionnaireRoundsByContentIdDocument,
+          variables: { contentId: 'c-1' },
+        },
+      ]);
+      expect(
+        cache.readFragment<{ activeRound: { id: string } }>({
+          fragment: activeRound,
+          id: 'Content:c-1',
+        })?.activeRound.id
+      ).toBe('round-2');
     });
 
     it('starts no round when cancelled', () => {

@@ -57,7 +57,6 @@ import {
   MoveQuestionnaireContentToQuestionnaireGql,
   PublishQuestionnaireUpToContentGql,
   QuestionnaireDetailsFragment,
-  QuestionnaireByIdDocument,
   QuestionnaireContentsByQuestionnaireIdDocument,
   QuestionnairePublishingMode,
   QuestionnairesByRoomIdDocument,
@@ -78,6 +77,7 @@ import { ContentPublishService } from '@app/core/services/util/content-publish.s
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { ContentResultsService } from '@app/standalone/content-results/content-results.service';
 import { mutationHelper } from '@gql/helper/mutation-helper';
+import { setActiveRound } from '@gql/helper/set-active-round';
 import { filter, map, Observable, of, switchMap } from 'rxjs';
 import { RESULT_REGISTRY } from '@app/standalone/content-results/result-registry';
 import { CountdownTimerComponent } from '@app/standalone/countdown-timer/countdown-timer.component';
@@ -306,10 +306,6 @@ export class ContentListComponent extends DragDropBaseComponent<CreatorContentDe
                 content.id
               ),
             refetchQueries: [
-              {
-                query: QuestionnaireContentsByQuestionnaireIdDocument,
-                variables: { questionnaireId: this.questionnaire().id },
-              },
               {
                 query: QuestionnaireRoundsByContentIdDocument,
                 variables: { contentId: content.id },
@@ -695,18 +691,17 @@ export class ContentListComponent extends DragDropBaseComponent<CreatorContentDe
       this.startQuestionnaireContentRound
         .mutate({
           variables: { contentId },
+          // The questionnaire's active round arrives with its push.
+          update: (cache, { data }) => {
+            const round = data?.startQuestionnaireContentRound;
+            if (round) {
+              setActiveRound(cache, round);
+            }
+          },
           refetchQueries: [
             {
               query: QuestionnaireRoundsByContentIdDocument,
               variables: { contentId },
-            },
-            {
-              query: QuestionnaireContentsByQuestionnaireIdDocument,
-              variables: { questionnaireId: this.questionnaire().id },
-            },
-            {
-              query: QuestionnaireByIdDocument,
-              variables: { id: this.questionnaire().id },
             },
           ],
         })

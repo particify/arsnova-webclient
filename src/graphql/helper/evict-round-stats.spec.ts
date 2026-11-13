@@ -1,5 +1,5 @@
 import { InMemoryCache, gql } from '@apollo/client';
-import { evictRoundStats, evictRounds } from './evict-round-stats';
+import { evictRoundLists, evictRoundStats } from './evict-round-stats';
 
 const CHOICE = gql`
   query Choice($roundId: UUID!) {
@@ -70,7 +70,7 @@ describe('evictRoundStats', () => {
   });
 });
 
-describe('evictRounds', () => {
+describe('evictRoundLists', () => {
   const ROUNDS = gql`
     query Rounds($contentId: UUID!) {
       questionnaireRoundsByContentId(contentId: $contentId) {
@@ -115,29 +115,20 @@ describe('evictRounds', () => {
         },
       });
     }
-    for (const roundId of ['round-1', 'round-2']) {
-      cache.writeQuery({
-        query: CHOICE,
-        variables: { roundId },
-        data: {
-          questionnaireChoiceRoundStatsByRoundId: {
-            __typename: 'ChoiceContentRoundStats',
-            selectionCounts: [1],
-          },
-        },
-      });
-    }
     cache.writeQuery({
-      query: OTHER,
+      query: CHOICE,
       variables: { roundId: 'round-1' },
       data: {
-        questionnaireAnswerByRoundId: { __typename: 'Answer', id: 'answer-1' },
+        questionnaireChoiceRoundStatsByRoundId: {
+          __typename: 'ChoiceContentRoundStats',
+          selectionCounts: [1],
+        },
       },
     });
   });
 
   it('forgets the rounds of every content', () => {
-    evictRounds(cache);
+    evictRoundLists(cache);
 
     for (const contentId of ['c-1', 'c-2']) {
       expect(
@@ -146,30 +137,20 @@ describe('evictRounds', () => {
     }
   });
 
-  it('forgets the stats of every round', () => {
-    evictRounds(cache);
+  it('keeps the stats of the rounds', () => {
+    evictRoundLists(cache);
 
-    for (const roundId of ['round-1', 'round-2']) {
-      expect(
-        cache.readQuery({ query: CHOICE, variables: { roundId } })
-      ).toBeNull();
-    }
+    expect(
+      cache.readQuery({ query: CHOICE, variables: { roundId: 'round-1' } })
+    ).not.toBeNull();
   });
 
-  it('keeps the rounds the contents still reference', () => {
-    evictRounds(cache);
+  it('keeps the rounds, also those only the lists referenced', () => {
+    evictRoundLists(cache);
 
     expect(
       cache.readQuery({ query: CONTENT, variables: { id: 'c-1' } })
     ).not.toBeNull();
-    expect(cache.extract()['Round:round-c-2']).toBeUndefined();
-  });
-
-  it('keeps unrelated queries', () => {
-    evictRounds(cache);
-
-    expect(
-      cache.readQuery({ query: OTHER, variables: { roundId: 'round-1' } })
-    ).not.toBeNull();
+    expect(cache.extract()['Round:round-c-2']).toBeDefined();
   });
 });

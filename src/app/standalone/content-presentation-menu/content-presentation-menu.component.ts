@@ -27,9 +27,7 @@ import {
   ContentDetailsFragment,
   ContentType,
   DeleteQuestionnaireAnswersByContentIdGql,
-  QuestionnaireByIdDocument,
   QuestionnaireByIdGql,
-  QuestionnaireContentsByQuestionnaireIdDocument,
   QuestionnairePublishingMode,
   QuestionnaireRoundsByContentIdDocument,
   QuestionnaireRoundsByContentIdGql,
@@ -42,6 +40,7 @@ import {
   toggleRoundSelection,
 } from '@app/standalone/round-selector/round-selection';
 import { isRoundOver } from '@app/standalone/countdown-timer/answering';
+import { setActiveRound } from '@gql/helper/set-active-round';
 
 @Component({
   selector: 'app-content-presentation-menu',
@@ -216,10 +215,6 @@ export class ContentPresentationMenuComponent {
               ),
             refetchQueries: [
               {
-                query: QuestionnaireContentsByQuestionnaireIdDocument,
-                variables: { questionnaireId: this.questionnaireId() },
-              },
-              {
                 query: QuestionnaireRoundsByContentIdDocument,
                 variables: { contentId },
               },
@@ -235,23 +230,21 @@ export class ContentPresentationMenuComponent {
       this.startQuestionnaireContentRound
         .mutate({
           variables: { contentId },
-          // A stored selection would keep the previous round on screen.
-          update: () =>
+          // The questionnaire's active round arrives with its push.
+          update: (cache, { data }) => {
+            const round = data?.startQuestionnaireContentRound;
+            if (round) {
+              setActiveRound(cache, round);
+            }
+            // A stored selection would keep the previous round on screen.
             this.contentResultsService.clearPresentationSelectedRoundIds(
               contentId
-            ),
+            );
+          },
           refetchQueries: [
             {
               query: QuestionnaireRoundsByContentIdDocument,
               variables: { contentId },
-            },
-            {
-              query: QuestionnaireContentsByQuestionnaireIdDocument,
-              variables: { questionnaireId: this.questionnaireId() },
-            },
-            {
-              query: QuestionnaireByIdDocument,
-              variables: { id: this.questionnaireId() },
             },
           ],
         })

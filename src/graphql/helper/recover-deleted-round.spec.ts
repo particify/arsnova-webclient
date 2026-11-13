@@ -5,8 +5,11 @@ import {
   InMemoryCache,
   gql,
 } from '@apollo/client';
-import { QuestionnaireContentByIdDocument } from '@gql/generated/graphql';
-import { Subject, of } from 'rxjs';
+import {
+  QuestionnaireChoiceRoundStatsByRoundIdDocument,
+  QuestionnaireContentByIdDocument,
+} from '@gql/generated/graphql';
+import { Subject, delay, from, of } from 'rxjs';
 import {
   recoverFromDeletedRound,
   recoverOnRoundNotFound,
@@ -144,5 +147,62 @@ describe('recoverOnRoundNotFound', () => {
 
     expect(operations).toEqual(['QuestionnaireContentById']);
     watched.unsubscribe();
+  });
+});
+
+describe('recoverOnRoundNotFound on a deleted round still on screen', () => {
+  let client: ApolloClient;
+  let operations: string[];
+  let deleted: boolean;
+
+  beforeEach(() => {
+    operations = [];
+    deleted = false;
+    client = new ApolloClient({
+      cache: new InMemoryCache(),
+      link: new ApolloLink((operation) => {
+        operations.push(operation.operationName!);
+        const result = deleted
+          ? { errors: notFound().errors }
+          : {
+              data: {
+                questionnaireChoiceRoundStatsByRoundId: {
+                  __typename: 'ChoiceContentRoundStats',
+                  selectionCounts: [3, 1],
+                },
+              },
+            };
+        // Answered after a recovery has settled, so that a request caused by
+        // it could not share it.
+        return of(result).pipe(delay(10)) as never;
+      }),
+    });
+  });
+
+  it('recovers once without requesting the round again', async () => {
+    const refetchQueries = spyOn(client, 'refetchQueries').and.callThrough();
+    const updates$ = new Subject<unknown>();
+    const watched = [
+      from(
+        client.watchQuery({
+          query: QuestionnaireChoiceRoundStatsByRoundIdDocument,
+          variables: { roundId: 'r-1' },
+          fetchPolicy: 'cache-and-network',
+        })
+      )
+        .pipe(recoverOnRoundNotFound(client))
+        .subscribe(() => {}),
+      updates$.pipe(recoverOnRoundNotFound(client)).subscribe(() => {}),
+    ];
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    operations = [];
+
+    deleted = true;
+    updates$.next({ data: undefined, error: notFound() });
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    expect(operations).toEqual([]);
+    expect(refetchQueries).toHaveBeenCalledTimes(1);
+    watched.forEach((subscription) => subscription.unsubscribe());
   });
 });

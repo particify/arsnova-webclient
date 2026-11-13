@@ -1,4 +1,5 @@
 import { failedOperation } from '@testing/graphql-fixtures';
+import { gql, InMemoryCache } from '@apollo/client';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { BehaviorSubject, Observable, Subject, of } from 'rxjs';
 import { MatDialogRef } from '@angular/material/dialog';
@@ -21,6 +22,7 @@ import {
   QuestionnairePublishingMode,
   QuestionnaireRoundsByContentIdDocument,
   QuestionnaireRoundsByContentIdGql,
+  RoundFragment,
   StartQuestionnaireContentRoundGql,
 } from '@gql/generated/graphql';
 import { ContentPresentationMenuComponent } from './content-presentation-menu.component';
@@ -239,10 +241,12 @@ describe('ContentPresentationMenuComponent', () => {
       deleteAnswers.mutate.calls.mostRecent().args[0]!;
     (update as unknown as () => void)();
 
-    expect(refetchQueries).toContain({
-      query: QuestionnaireRoundsByContentIdDocument,
-      variables: { contentId: 'content-1' },
-    });
+    expect(refetchQueries).toEqual([
+      {
+        query: QuestionnaireRoundsByContentIdDocument,
+        variables: { contentId: 'content-1' },
+      },
+    ]);
     expect(
       contentResultsService.presentationSelectedRoundIds('content-1')
     ).toBeUndefined();
@@ -274,11 +278,73 @@ describe('ContentPresentationMenuComponent', () => {
       dialogService.openStartNewRoundDialog.calls.mostRecent().args[0];
     confirmAction().subscribe();
     const { update } = startRound.mutate.calls.mostRecent().args[0]!;
-    (update as unknown as () => void)();
+    (update as unknown as (cache: InMemoryCache, result: object) => void)(
+      new InMemoryCache(),
+      {}
+    );
 
     expect(
       contentResultsService.presentationSelectedRoundIds('content-1')
     ).toBeUndefined();
+  });
+
+  it('makes the new round active without reloading contents or questionnaire', () => {
+    setUp(content(true));
+    const activeRound = gql`
+      fragment ActiveRound on Content {
+        id
+        activeRound {
+          id
+        }
+      }
+    `;
+    const cache = new InMemoryCache();
+    cache.writeFragment({
+      fragment: activeRound,
+      data: {
+        __typename: 'Content',
+        id: 'content-1',
+        activeRound: { __typename: 'Round', id: 'round-1' },
+      },
+    });
+
+    component.startNewRound();
+    dialogService.openStartNewRoundDialog.calls
+      .mostRecent()
+      .args[0]()
+      .subscribe();
+    const { refetchQueries, update } =
+      startRound.mutate.calls.mostRecent().args[0]!;
+    (update as unknown as (cache: InMemoryCache, result: object) => void)(
+      cache,
+      {
+        data: {
+          startQuestionnaireContentRound: {
+            __typename: 'Round',
+            id: 'round-2',
+            contentId: 'content-1',
+            roundNo: 2,
+            closed: false,
+            started: false,
+            answeringEndTime: null,
+            answerable: false,
+          } as RoundFragment,
+        },
+      }
+    );
+
+    expect(refetchQueries).toEqual([
+      {
+        query: QuestionnaireRoundsByContentIdDocument,
+        variables: { contentId: 'content-1' },
+      },
+    ]);
+    expect(
+      cache.readFragment<{ activeRound: { id: string } }>({
+        fragment: activeRound,
+        id: 'Content:content-1',
+      })?.activeRound.id
+    ).toBe('round-2');
   });
 
   it('confirms the new round only after the dialog closed with a result', () => {
