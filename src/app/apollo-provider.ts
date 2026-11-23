@@ -19,6 +19,14 @@ import { GraphQLWsLink } from '@apollo/client/link/subscriptions';
 import { createClient } from 'graphql-ws';
 import { OperationTypeNode } from 'graphql';
 import {
+  EMPTY,
+  Observable,
+  catchError,
+  from,
+  switchMap,
+  throwError,
+} from 'rxjs';
+import {
   GlobalStorageService,
   STORAGE_KEYS,
 } from './core/services/util/global-storage.service';
@@ -30,9 +38,20 @@ import {
 const TOKEN_TIMEOUT = 1000;
 const TOKEN_INTERVAL = 200;
 
-function errorLink(
+function isFinalWsAuthFailure(
+  operation: ApolloLink.Operation,
+  connectionService: GraphQlConnectionService
+) {
+  return (
+    operation.operationType === OperationTypeNode.SUBSCRIPTION &&
+    connectionService.isRenewedAuthenticationRejected()
+  );
+}
+
+export function errorLink(
   notificationService: NotificationService,
-  translationService: TranslocoService
+  translationService: TranslocoService,
+  connectionService: GraphQlConnectionService
 ) {
   function showUnknownError() {
     notificationService.showAdvanced(
@@ -57,6 +76,9 @@ function errorLink(
       });
       console.groupEnd();
       forward(operation);
+    } else if (isFinalWsAuthFailure(operation, connectionService)) {
+      console.log(`Live updates failed: ${error.message}`);
+      connectionService.showLiveUpdatesUnavailable();
     } else if (ServerError.is(error)) {
       console.log(`Server error: ${error.message}`);
       if (!silentError) {
@@ -68,6 +90,34 @@ function errorLink(
         showUnknownError();
       }
     }
+  });
+}
+
+/**
+ * Renews the authentication and resubscribes whenever the server has closed
+ * the connection over it, since graphql-ws gives up on that. The subscription
+ * fails if the server rejects the renewed authentication as well.
+ */
+export function wsAuthRetryLink(connectionService: GraphQlConnectionService) {
+  return new ApolloLink((operation, forward) => {
+    const subscribe = (): Observable<ApolloLink.Result> =>
+      forward(operation).pipe(
+        catchError((error) => {
+          if (
+            CombinedGraphQLErrors.is(error) ||
+            !connectionService.isAuthenticationFailure() ||
+            connectionService.isRenewedAuthenticationRejected()
+          ) {
+            return throwError(() => error);
+          }
+          return from(connectionService.reauthenticate()).pipe(
+            switchMap((reauthenticated) =>
+              reauthenticated ? subscribe() : EMPTY
+            )
+          );
+        })
+      );
+    return subscribe();
   });
 }
 
@@ -127,12 +177,12 @@ export const apolloProvider = provideApollo(() => {
   const translationService = inject(TranslocoService);
   return {
     link: ApolloLink.from([
-      errorLink(notificationService, translationService),
+      errorLink(notificationService, translationService, connectionService),
       ApolloLink.split(
         ({ operationType }) => {
           return operationType === OperationTypeNode.SUBSCRIPTION;
         },
-        ws,
+        ApolloLink.from([wsAuthRetryLink(connectionService), ws]),
         httpLink.create({ uri: '/api/graphql' })
       ),
     ]),

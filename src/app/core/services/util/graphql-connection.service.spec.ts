@@ -1,10 +1,15 @@
+import { WritableSignal, signal } from '@angular/core';
 import {
   TestBed,
   fakeAsync,
   flushMicrotasks,
   tick,
 } from '@angular/core/testing';
+import { AuthenticationService } from '@app/core/services/http/authentication.service';
+import { NotificationService } from '@app/core/services/util/notification.service';
+import { TranslocoService } from '@jsverse/transloco';
 import { Apollo } from 'apollo-angular';
+import { Subject, of, throwError } from 'rxjs';
 import {
   GraphQlConnectionService,
   waitBeforeRetry,
@@ -13,17 +18,32 @@ import {
 describe('GraphQlConnectionService', () => {
   let service: GraphQlConnectionService;
   let refetchObservableQueries: jasmine.Spy;
+  let authenticationService: jasmine.SpyObj<AuthenticationService>;
+  let notificationService: jasmine.SpyObj<NotificationService>;
+  let reload: jasmine.Spy;
 
   beforeEach(() => {
     refetchObservableQueries = jasmine
       .createSpy('refetchObservableQueries')
       .and.resolveTo([]);
+    authenticationService = jasmine.createSpyObj('AuthenticationService', [
+      'handleUnauthorizedError',
+    ]);
+    notificationService = jasmine.createSpyObj('NotificationService', ['show']);
+    reload = jasmine.createSpy('reload');
     TestBed.configureTestingModule({
       providers: [
         {
           provide: Apollo,
           useValue: { client: { refetchObservableQueries } },
         },
+        { provide: AuthenticationService, useValue: authenticationService },
+        { provide: NotificationService, useValue: notificationService },
+        {
+          provide: TranslocoService,
+          useValue: { translate: (key: string) => key },
+        },
+        { provide: Window, useValue: { location: { reload } } },
       ],
     });
     spyOn(Math, 'random').and.returnValue(0.5);
@@ -129,5 +149,171 @@ describe('GraphQlConnectionService', () => {
       waitsFor(6, 60_000 + 1650);
       waitsFor(2000, 60_000 + 1650);
     }));
+  });
+
+  describe('authentication failures', () => {
+    it('recognizes a connection closed as unauthorized', () => {
+      interrupt(4401);
+
+      expect(service.isAuthenticationFailure()).toBeTrue();
+    });
+
+    it('forgets the failure once connected again', () => {
+      interrupt(4401);
+      service.handleConnected();
+
+      expect(service.isAuthenticationFailure()).toBeFalse();
+    });
+
+    it('does not take other closures for one', () => {
+      interrupt(4403);
+
+      expect(service.isAuthenticationFailure()).toBeFalse();
+    });
+  });
+
+  describe('reauthenticating', () => {
+    let accessToken: WritableSignal<string | undefined>;
+
+    beforeEach(() => {
+      accessToken = signal<string | undefined>('token');
+      Object.assign(authenticationService, { accessToken });
+      notificationService.show.and.returnValue({
+        onAction: () => new Subject(),
+        afterDismissed: () => new Subject(),
+      } as never);
+    });
+
+    it('renews the authentication once for concurrent callers', async () => {
+      const auth = new Subject<{ accessToken: string }>();
+      authenticationService.handleUnauthorizedError.and.returnValue(auth);
+
+      const results = Promise.all([
+        service.reauthenticate(),
+        service.reauthenticate(),
+      ]);
+      auth.next({ accessToken: 'token' });
+
+      expect(await results).toEqual([true, true]);
+      expect(
+        authenticationService.handleUnauthorizedError
+      ).toHaveBeenCalledTimes(1);
+    });
+
+    it('renews the authentication again on a later failure', async () => {
+      authenticationService.handleUnauthorizedError.and.returnValue(
+        of({ accessToken: 'token' })
+      );
+
+      await service.reauthenticate();
+      await service.reauthenticate();
+
+      expect(
+        authenticationService.handleUnauthorizedError
+      ).toHaveBeenCalledTimes(2);
+    });
+
+    it('takes a rejection right after renewing for final', async () => {
+      authenticationService.handleUnauthorizedError.and.returnValue(
+        of({ accessToken: 'token' })
+      );
+      interrupt(4401);
+      expect(service.isRenewedAuthenticationRejected()).toBeFalse();
+
+      await service.reauthenticate();
+      service.handleClosed({ code: 4401, reason: '' });
+
+      expect(service.isRenewedAuthenticationRejected()).toBeTrue();
+    });
+
+    it('does not take a rejection for final once connected again', async () => {
+      authenticationService.handleUnauthorizedError.and.returnValue(
+        of({ accessToken: 'token' })
+      );
+      interrupt(4401);
+
+      await service.reauthenticate();
+      interrupt(4401);
+
+      expect(service.isRenewedAuthenticationRejected()).toBeFalse();
+    });
+
+    it('resolves false quietly if there is no session', async () => {
+      accessToken.set(undefined);
+      authenticationService.handleUnauthorizedError.and.returnValue(
+        of(undefined)
+      );
+
+      expect(await service.reauthenticate()).toBeFalse();
+      expect(notificationService.show).not.toHaveBeenCalled();
+    });
+
+    it('resolves false quietly if the session has ended', async () => {
+      authenticationService.handleUnauthorizedError.and.callFake(() => {
+        accessToken.set(undefined);
+        return throwError(() => new Error());
+      });
+
+      expect(await service.reauthenticate()).toBeFalse();
+      expect(notificationService.show).not.toHaveBeenCalled();
+    });
+
+    it('tells the user once if renewing fails but the session is kept', async () => {
+      const auth = new Subject<{ accessToken: string }>();
+      authenticationService.handleUnauthorizedError.and.returnValue(auth);
+
+      const results = Promise.all([
+        service.reauthenticate(),
+        service.reauthenticate(),
+      ]);
+      auth.error(new Error());
+
+      expect(await results).toEqual([false, false]);
+      expect(notificationService.show).toHaveBeenCalledOnceWith(
+        'errors.live-updates-unavailable',
+        'errors.reload',
+        { duration: 0 }
+      );
+    });
+  });
+
+  describe('telling the user that live updates are unavailable', () => {
+    let action: Subject<void>;
+    let dismissed: Subject<void>;
+
+    beforeEach(() => {
+      action = new Subject();
+      dismissed = new Subject();
+      notificationService.show.and.returnValue({
+        onAction: () => action,
+        afterDismissed: () => dismissed,
+      } as never);
+    });
+
+    it('shows a single notice however many subscriptions fail', () => {
+      service.showLiveUpdatesUnavailable();
+      service.showLiveUpdatesUnavailable();
+
+      expect(notificationService.show).toHaveBeenCalledOnceWith(
+        'errors.live-updates-unavailable',
+        'errors.reload',
+        { duration: 0 }
+      );
+    });
+
+    it('shows the notice again once dismissed', () => {
+      service.showLiveUpdatesUnavailable();
+      dismissed.next();
+      service.showLiveUpdatesUnavailable();
+
+      expect(notificationService.show).toHaveBeenCalledTimes(2);
+    });
+
+    it('reloads the page on its action', () => {
+      service.showLiveUpdatesUnavailable();
+      action.next();
+
+      expect(reload).toHaveBeenCalled();
+    });
   });
 });

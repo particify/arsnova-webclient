@@ -1,9 +1,24 @@
 import { Injectable, Injector, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { MatSnackBarRef, TextOnlySnackBar } from '@angular/material/snack-bar';
+import { AuthenticationService } from '@app/core/services/http/authentication.service';
+import { NotificationService } from '@app/core/services/util/notification.service';
+import { TranslocoService } from '@jsverse/transloco';
 import { Apollo } from 'apollo-angular';
-import { Subject, asyncScheduler, concatMap, throttleTime, timer } from 'rxjs';
+import {
+  Subject,
+  asyncScheduler,
+  catchError,
+  concatMap,
+  firstValueFrom,
+  map,
+  of,
+  throttleTime,
+  timer,
+} from 'rxjs';
 
 const NORMAL_CLOSURE = 1000;
+const UNAUTHORIZED = 4401;
 const MIN_REFETCH_INTERVAL_MS = 60_000;
 const MAX_REFETCH_DELAY_MS = 10_000;
 const MAX_RETRY_BACKOFF_SECONDS = 60;
@@ -36,11 +51,18 @@ export function waitBeforeRetry(retries: number): Promise<void> {
   providedIn: 'root',
 })
 export class GraphQlConnectionService {
-  // Apollo is created with this service, so it can only be looked up lazily.
+  // Apollo is created with this service, so it and the services depending on
+  // it can only be looked up lazily.
   private readonly injector = inject(Injector);
+  private readonly notificationService = inject(NotificationService);
+  private readonly translateService = inject(TranslocoService);
   private readonly reconnected$ = new Subject<void>();
   private connected = false;
   private interrupted = false;
+  private lastCloseCode?: number;
+  private authenticationRenewed = false;
+  private reauthentication?: Promise<boolean>;
+  private liveUpdatesNotice?: MatSnackBarRef<TextOnlySnackBar>;
 
   constructor() {
     this.reconnected$
@@ -64,6 +86,8 @@ export class GraphQlConnectionService {
    */
   handleConnected(wasRetry = false) {
     this.connected = true;
+    this.lastCloseCode = undefined;
+    this.authenticationRenewed = false;
     if (this.interrupted || wasRetry) {
       this.interrupted = false;
       this.reconnected$.next();
@@ -79,6 +103,70 @@ export class GraphQlConnectionService {
       this.interrupted = true;
     }
     this.connected = false;
+    this.lastCloseCode = closeCode(event);
+  }
+
+  /**
+   * Whether the connection has last been closed because the server rejected
+   * the authentication, which graphql-ws does not retry.
+   */
+  isAuthenticationFailure(): boolean {
+    return this.lastCloseCode === UNAUTHORIZED;
+  }
+
+  /**
+   * Whether the server has rejected the authentication again before a
+   * connection has been established with the renewed one, so that renewing it
+   * once more would not help.
+   */
+  isRenewedAuthenticationRejected(): boolean {
+    return this.authenticationRenewed && this.isAuthenticationFailure();
+  }
+
+  /**
+   * Renews the authentication once for all subscriptions failing together.
+   * Resolves whether it has been renewed. If the session has ended, the user
+   * is sent to the login instead; if renewing failed otherwise, the session is
+   * kept and the user is told that the view no longer updates by itself.
+   */
+  reauthenticate(): Promise<boolean> {
+    const authenticationService = this.injector.get(AuthenticationService);
+    this.reauthentication ??= firstValueFrom(
+      authenticationService.handleUnauthorizedError().pipe(
+        map((auth) => !!auth),
+        catchError(() => {
+          if (authenticationService.accessToken()) {
+            this.showLiveUpdatesUnavailable();
+          }
+          return of(false);
+        })
+      ),
+      { defaultValue: false }
+    )
+      .then((renewed) => (this.authenticationRenewed = renewed))
+      .finally(() => (this.reauthentication = undefined));
+    return this.reauthentication;
+  }
+
+  /**
+   * Tells the user once, however many subscriptions have failed, that the
+   * view no longer updates by itself.
+   */
+  showLiveUpdatesUnavailable() {
+    if (this.liveUpdatesNotice) {
+      return;
+    }
+    this.liveUpdatesNotice = this.notificationService.show(
+      this.translateService.translate('errors.live-updates-unavailable'),
+      this.translateService.translate('errors.reload'),
+      { duration: 0 }
+    );
+    this.liveUpdatesNotice
+      .onAction()
+      .subscribe(() => this.injector.get(Window).location.reload());
+    this.liveUpdatesNotice
+      .afterDismissed()
+      .subscribe(() => (this.liveUpdatesNotice = undefined));
   }
 
   private refetchActiveQueries() {
