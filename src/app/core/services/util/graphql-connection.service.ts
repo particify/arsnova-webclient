@@ -6,11 +6,26 @@ import { Subject, asyncScheduler, concatMap, throttleTime, timer } from 'rxjs';
 const NORMAL_CLOSURE = 1000;
 const MIN_REFETCH_INTERVAL_MS = 60_000;
 const MAX_REFETCH_DELAY_MS = 10_000;
+const MAX_RETRY_BACKOFF_SECONDS = 60;
+const MIN_RETRY_JITTER_MS = 300;
+const MAX_RETRY_JITTER_MS = 3000;
 
 function closeCode(event: unknown): number | undefined {
   return typeof event === 'object' && event !== null && 'code' in event
     ? (event.code as number)
     : undefined;
+}
+
+/**
+ * Waits before reconnecting like graphql-ws does by default, but with the
+ * exponential backoff capped, so that retrying indefinitely stays responsive.
+ */
+export function waitBeforeRetry(retries: number): Promise<void> {
+  const backoff = Math.min(2 ** retries, MAX_RETRY_BACKOFF_SECONDS) * 1000;
+  const jitter =
+    MIN_RETRY_JITTER_MS +
+    Math.floor(Math.random() * (MAX_RETRY_JITTER_MS - MIN_RETRY_JITTER_MS));
+  return new Promise((resolve) => setTimeout(resolve, backoff + jitter));
 }
 
 /**

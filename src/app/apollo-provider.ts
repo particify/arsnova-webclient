@@ -22,7 +22,10 @@ import {
   GlobalStorageService,
   STORAGE_KEYS,
 } from './core/services/util/global-storage.service';
-import { GraphQlConnectionService } from './core/services/util/graphql-connection.service';
+import {
+  GraphQlConnectionService,
+  waitBeforeRetry,
+} from './core/services/util/graphql-connection.service';
 
 const TOKEN_TIMEOUT = 1000;
 const TOKEN_INTERVAL = 200;
@@ -96,6 +99,12 @@ export const apolloProvider = provideApollo(() => {
   const ws = new GraphQLWsLink(
     createClient({
       url: '/api/graphql/ws',
+      retryAttempts: Infinity,
+      retryWait: waitBeforeRetry,
+      // By default, graphql-ws only retries after a closure, but a failed
+      // attempt to connect is reported as an error first. Closures it considers
+      // fatal are not retried either way.
+      shouldRetry: () => true,
       on: {
         connected: (_socket, _payload, wasRetry) => {
           console.log('GraphQLWsLink connected');

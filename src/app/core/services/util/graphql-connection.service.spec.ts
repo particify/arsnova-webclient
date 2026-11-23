@@ -1,6 +1,14 @@
-import { TestBed, fakeAsync, tick } from '@angular/core/testing';
+import {
+  TestBed,
+  fakeAsync,
+  flushMicrotasks,
+  tick,
+} from '@angular/core/testing';
 import { Apollo } from 'apollo-angular';
-import { GraphQlConnectionService } from './graphql-connection.service';
+import {
+  GraphQlConnectionService,
+  waitBeforeRetry,
+} from './graphql-connection.service';
 
 describe('GraphQlConnectionService', () => {
   let service: GraphQlConnectionService;
@@ -97,6 +105,29 @@ describe('GraphQlConnectionService', () => {
       expect(refetchObservableQueries).toHaveBeenCalledTimes(2);
       tick(60_000);
       expect(refetchObservableQueries).toHaveBeenCalledTimes(2);
+    }));
+  });
+
+  describe('waiting before a retry', () => {
+    function waitsFor(retries: number, ms: number) {
+      let done = false;
+      waitBeforeRetry(retries).then(() => (done = true));
+      tick(ms - 1);
+      flushMicrotasks();
+      expect(done).toBeFalse();
+      tick(1);
+      flushMicrotasks();
+      expect(done).toBeTrue();
+    }
+
+    it('doubles the backoff with each retry', fakeAsync(() => {
+      waitsFor(0, 1000 + 1650);
+      waitsFor(3, 8000 + 1650);
+    }));
+
+    it('caps the backoff at a minute', fakeAsync(() => {
+      waitsFor(6, 60_000 + 1650);
+      waitsFor(2000, 60_000 + 1650);
     }));
   });
 });
