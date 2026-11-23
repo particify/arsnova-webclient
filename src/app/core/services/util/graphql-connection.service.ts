@@ -9,6 +9,7 @@ import {
 import { NotificationService } from '@app/core/services/util/notification.service';
 import { TranslocoService } from '@jsverse/transloco';
 import { Apollo } from 'apollo-angular';
+import { jwtDecode } from 'jwt-decode';
 import {
   Subject,
   asyncScheduler,
@@ -25,6 +26,7 @@ const NORMAL_CLOSURE = 1000;
 const UNAUTHORIZED = 4401;
 const TOKEN_TIMEOUT_MS = 1000;
 const TOKEN_INTERVAL_MS = 200;
+const TOKEN_EXPIRY_MARGIN_MS = 60_000;
 const MIN_REFETCH_INTERVAL_MS = 60_000;
 const MAX_REFETCH_DELAY_MS = 10_000;
 const MAX_RETRY_BACKOFF_SECONDS = 60;
@@ -35,6 +37,17 @@ function closeCode(event: unknown): number | undefined {
   return typeof event === 'object' && event !== null && 'code' in event
     ? (event.code as number)
     : undefined;
+}
+
+function expiresSoon(token: string): boolean {
+  try {
+    const { exp } = jwtDecode(token);
+    return (
+      exp !== undefined && exp * 1000 - Date.now() < TOKEN_EXPIRY_MARGIN_MS
+    );
+  } catch {
+    return false;
+  }
 }
 
 /**
@@ -115,14 +128,16 @@ export class GraphQlConnectionService {
 
   /**
    * Fails without an access token instead of authenticating without one, so
-   * that connecting is retried until there is one.
+   * that connecting is retried until there is one. An access token about to
+   * expire is renewed first, since the server would reject it or close the
+   * connection again right away.
    */
   async connectionParams(): Promise<Record<string, string>> {
     const token = await this.waitForAccessToken();
     if (!token) {
       throw new Error('No access token');
     }
-    return { Authorization: `Bearer ${token}` };
+    return { Authorization: `Bearer ${await this.renewIfExpiring(token)}` };
   }
 
   /**
@@ -186,6 +201,20 @@ export class GraphQlConnectionService {
     this.liveUpdatesNotice
       .afterDismissed()
       .subscribe(() => (this.liveUpdatesNotice = undefined));
+  }
+
+  private async renewIfExpiring(token: string): Promise<string> {
+    if (!expiresSoon(token)) {
+      return token;
+    }
+    try {
+      const auth = await firstValueFrom(
+        this.injector.get(AuthenticationService).refreshLogin()
+      );
+      return auth.accessToken;
+    } catch {
+      return token;
+    }
   }
 
   private waitForAccessToken(): Promise<string | null> {

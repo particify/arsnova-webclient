@@ -30,6 +30,7 @@ describe('GraphQlConnectionService', () => {
       .and.resolveTo([]);
     authenticationService = jasmine.createSpyObj('AuthenticationService', [
       'handleUnauthorizedError',
+      'refreshLogin',
     ]);
     globalStorageService = jasmine.createSpyObj('GlobalStorageService', [
       'getItem',
@@ -353,5 +354,56 @@ describe('GraphQlConnectionService', () => {
 
       expect(error?.message).toBe('No access token');
     }));
+  });
+
+  describe('renewing an access token about to expire', () => {
+    function jwtExpiringIn(seconds: number) {
+      const exp = Math.floor(Date.now() / 1000) + seconds;
+      return `e30.${btoa(JSON.stringify({ exp })).replace(/=+$/, '')}.sig`;
+    }
+
+    it('keeps an access token valid for longer', async () => {
+      const token = jwtExpiringIn(600);
+      globalStorageService.getItem.and.returnValue(token);
+
+      expect(await service.connectionParams()).toEqual({
+        Authorization: `Bearer ${token}`,
+      });
+      expect(authenticationService.refreshLogin).not.toHaveBeenCalled();
+    });
+
+    it('renews an access token about to expire', async () => {
+      globalStorageService.getItem.and.returnValue(jwtExpiringIn(30));
+      authenticationService.refreshLogin.and.returnValue(
+        of({ accessToken: 'renewed' })
+      );
+
+      expect(await service.connectionParams()).toEqual({
+        Authorization: 'Bearer renewed',
+      });
+    });
+
+    it('renews an expired access token', async () => {
+      globalStorageService.getItem.and.returnValue(jwtExpiringIn(-30));
+      authenticationService.refreshLogin.and.returnValue(
+        of({ accessToken: 'renewed' })
+      );
+
+      expect(await service.connectionParams()).toEqual({
+        Authorization: 'Bearer renewed',
+      });
+    });
+
+    it('falls back to the stored access token if renewing fails', async () => {
+      const token = jwtExpiringIn(30);
+      globalStorageService.getItem.and.returnValue(token);
+      authenticationService.refreshLogin.and.returnValue(
+        throwError(() => new Error())
+      );
+
+      expect(await service.connectionParams()).toEqual({
+        Authorization: `Bearer ${token}`,
+      });
+    });
   });
 });
