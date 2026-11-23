@@ -22,6 +22,7 @@ import {
   GlobalStorageService,
   STORAGE_KEYS,
 } from './core/services/util/global-storage.service';
+import { GraphQlConnectionService } from './core/services/util/graphql-connection.service';
 
 const TOKEN_TIMEOUT = 1000;
 const TOKEN_INTERVAL = 200;
@@ -89,14 +90,21 @@ function waitForAccessToken(
 }
 
 export const apolloProvider = provideApollo(() => {
+  const connectionService = inject(GraphQlConnectionService);
   const globalStorageService = inject(GlobalStorageService);
   const httpLink = inject(HttpLink);
   const ws = new GraphQLWsLink(
     createClient({
       url: '/api/graphql/ws',
       on: {
-        connected: () => console.log('GraphQLWsLink connected'),
-        closed: () => console.log('GraphQLWsLink closed'),
+        connected: (_socket, _payload, wasRetry) => {
+          console.log('GraphQLWsLink connected');
+          connectionService.handleConnected(wasRetry);
+        },
+        closed: (event) => {
+          console.log('GraphQLWsLink closed');
+          connectionService.handleClosed(event);
+        },
       },
       connectionParams: async () => {
         const token = await waitForAccessToken(globalStorageService);
