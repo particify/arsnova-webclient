@@ -6,6 +6,7 @@ import {
   tick,
 } from '@angular/core/testing';
 import { AuthenticationService } from '@app/core/services/http/authentication.service';
+import { GlobalStorageService } from '@app/core/services/util/global-storage.service';
 import { NotificationService } from '@app/core/services/util/notification.service';
 import { TranslocoService } from '@jsverse/transloco';
 import { Apollo } from 'apollo-angular';
@@ -19,6 +20,7 @@ describe('GraphQlConnectionService', () => {
   let service: GraphQlConnectionService;
   let refetchObservableQueries: jasmine.Spy;
   let authenticationService: jasmine.SpyObj<AuthenticationService>;
+  let globalStorageService: jasmine.SpyObj<GlobalStorageService>;
   let notificationService: jasmine.SpyObj<NotificationService>;
   let reload: jasmine.Spy;
 
@@ -29,6 +31,9 @@ describe('GraphQlConnectionService', () => {
     authenticationService = jasmine.createSpyObj('AuthenticationService', [
       'handleUnauthorizedError',
     ]);
+    globalStorageService = jasmine.createSpyObj('GlobalStorageService', [
+      'getItem',
+    ]);
     notificationService = jasmine.createSpyObj('NotificationService', ['show']);
     reload = jasmine.createSpy('reload');
     TestBed.configureTestingModule({
@@ -38,6 +43,7 @@ describe('GraphQlConnectionService', () => {
           useValue: { client: { refetchObservableQueries } },
         },
         { provide: AuthenticationService, useValue: authenticationService },
+        { provide: GlobalStorageService, useValue: globalStorageService },
         { provide: NotificationService, useValue: notificationService },
         {
           provide: TranslocoService,
@@ -315,5 +321,37 @@ describe('GraphQlConnectionService', () => {
 
       expect(reload).toHaveBeenCalled();
     });
+  });
+
+  describe('connection params', () => {
+    it('authenticates with the access token', async () => {
+      globalStorageService.getItem.and.returnValue('token');
+
+      expect(await service.connectionParams()).toEqual({
+        Authorization: 'Bearer token',
+      });
+    });
+
+    it('waits for an access token to be stored', fakeAsync(() => {
+      globalStorageService.getItem.and.returnValue(undefined);
+      let params: Record<string, string> | undefined;
+      service.connectionParams().then((p) => (params = p));
+
+      tick(400);
+      globalStorageService.getItem.and.returnValue('token');
+      tick(200);
+
+      expect(params).toEqual({ Authorization: 'Bearer token' });
+    }));
+
+    it('fails without an access token', fakeAsync(() => {
+      globalStorageService.getItem.and.returnValue(undefined);
+      let error: Error | undefined;
+      service.connectionParams().catch((e) => (error = e));
+
+      tick(1000);
+
+      expect(error?.message).toBe('No access token');
+    }));
   });
 });

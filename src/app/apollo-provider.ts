@@ -16,7 +16,7 @@ import { TranslocoService } from '@jsverse/transloco';
 import { provideApollo } from 'apollo-angular';
 import { HttpLink } from 'apollo-angular/http';
 import { GraphQLWsLink } from '@apollo/client/link/subscriptions';
-import { createClient } from 'graphql-ws';
+import { ClientOptions, createClient } from 'graphql-ws';
 import { OperationTypeNode } from 'graphql';
 import {
   EMPTY,
@@ -27,16 +27,9 @@ import {
   throwError,
 } from 'rxjs';
 import {
-  GlobalStorageService,
-  STORAGE_KEYS,
-} from './core/services/util/global-storage.service';
-import {
   GraphQlConnectionService,
   waitBeforeRetry,
 } from './core/services/util/graphql-connection.service';
-
-const TOKEN_TIMEOUT = 1000;
-const TOKEN_INTERVAL = 200;
 
 function isFinalWsAuthFailure(
   operation: ApolloLink.Operation,
@@ -121,57 +114,36 @@ export function wsAuthRetryLink(connectionService: GraphQlConnectionService) {
   });
 }
 
-function waitForAccessToken(
-  globalStorageService: GlobalStorageService
-): Promise<string | null> {
-  return new Promise((resolve) => {
-    const start = Date.now();
-    const check = () => {
-      const token = globalStorageService.getItem(STORAGE_KEYS.ACCESS_TOKEN);
-      if (token) {
-        resolve(token);
-        return;
-      }
-      if (Date.now() - start >= TOKEN_TIMEOUT) {
-        resolve(null);
-        return;
-      }
-      setTimeout(check, TOKEN_INTERVAL);
-    };
-    check();
-  });
+export function wsClientOptions(
+  connectionService: GraphQlConnectionService
+): ClientOptions {
+  return {
+    url: '/api/graphql/ws',
+    retryAttempts: Infinity,
+    retryWait: waitBeforeRetry,
+    // By default, graphql-ws only retries after a closure, but a failed
+    // attempt to connect is reported as an error first. Closures it considers
+    // fatal are not retried either way.
+    shouldRetry: () => true,
+    on: {
+      connected: (_socket, _payload, wasRetry) => {
+        console.log('GraphQLWsLink connected');
+        connectionService.handleConnected(wasRetry);
+      },
+      closed: (event) => {
+        console.log('GraphQLWsLink closed');
+        connectionService.handleClosed(event);
+      },
+    },
+    connectionParams: () => connectionService.connectionParams(),
+  };
 }
 
 export const apolloProvider = provideApollo(() => {
   const connectionService = inject(GraphQlConnectionService);
-  const globalStorageService = inject(GlobalStorageService);
   const httpLink = inject(HttpLink);
   const ws = new GraphQLWsLink(
-    createClient({
-      url: '/api/graphql/ws',
-      retryAttempts: Infinity,
-      retryWait: waitBeforeRetry,
-      // By default, graphql-ws only retries after a closure, but a failed
-      // attempt to connect is reported as an error first. Closures it considers
-      // fatal are not retried either way.
-      shouldRetry: () => true,
-      on: {
-        connected: (_socket, _payload, wasRetry) => {
-          console.log('GraphQLWsLink connected');
-          connectionService.handleConnected(wasRetry);
-        },
-        closed: (event) => {
-          console.log('GraphQLWsLink closed');
-          connectionService.handleClosed(event);
-        },
-      },
-      connectionParams: async () => {
-        const token = await waitForAccessToken(globalStorageService);
-        return {
-          Authorization: `Bearer ${token}`,
-        };
-      },
-    })
+    createClient(wsClientOptions(connectionService))
   );
   const notificationService = inject(NotificationService);
   const translationService = inject(TranslocoService);

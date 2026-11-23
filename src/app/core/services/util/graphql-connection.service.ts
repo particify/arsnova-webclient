@@ -2,6 +2,10 @@ import { Injectable, Injector, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatSnackBarRef, TextOnlySnackBar } from '@angular/material/snack-bar';
 import { AuthenticationService } from '@app/core/services/http/authentication.service';
+import {
+  GlobalStorageService,
+  STORAGE_KEYS,
+} from '@app/core/services/util/global-storage.service';
 import { NotificationService } from '@app/core/services/util/notification.service';
 import { TranslocoService } from '@jsverse/transloco';
 import { Apollo } from 'apollo-angular';
@@ -19,6 +23,8 @@ import {
 
 const NORMAL_CLOSURE = 1000;
 const UNAUTHORIZED = 4401;
+const TOKEN_TIMEOUT_MS = 1000;
+const TOKEN_INTERVAL_MS = 200;
 const MIN_REFETCH_INTERVAL_MS = 60_000;
 const MAX_REFETCH_DELAY_MS = 10_000;
 const MAX_RETRY_BACKOFF_SECONDS = 60;
@@ -54,6 +60,7 @@ export class GraphQlConnectionService {
   // Apollo is created with this service, so it and the services depending on
   // it can only be looked up lazily.
   private readonly injector = inject(Injector);
+  private readonly globalStorageService = inject(GlobalStorageService);
   private readonly notificationService = inject(NotificationService);
   private readonly translateService = inject(TranslocoService);
   private readonly reconnected$ = new Subject<void>();
@@ -104,6 +111,18 @@ export class GraphQlConnectionService {
     }
     this.connected = false;
     this.lastCloseCode = closeCode(event);
+  }
+
+  /**
+   * Fails without an access token instead of authenticating without one, so
+   * that connecting is retried until there is one.
+   */
+  async connectionParams(): Promise<Record<string, string>> {
+    const token = await this.waitForAccessToken();
+    if (!token) {
+      throw new Error('No access token');
+    }
+    return { Authorization: `Bearer ${token}` };
   }
 
   /**
@@ -167,6 +186,27 @@ export class GraphQlConnectionService {
     this.liveUpdatesNotice
       .afterDismissed()
       .subscribe(() => (this.liveUpdatesNotice = undefined));
+  }
+
+  private waitForAccessToken(): Promise<string | null> {
+    return new Promise((resolve) => {
+      const start = Date.now();
+      const check = () => {
+        const token = this.globalStorageService.getItem(
+          STORAGE_KEYS.ACCESS_TOKEN
+        );
+        if (token) {
+          resolve(token);
+          return;
+        }
+        if (Date.now() - start >= TOKEN_TIMEOUT_MS) {
+          resolve(null);
+          return;
+        }
+        setTimeout(check, TOKEN_INTERVAL_MS);
+      };
+      check();
+    });
   }
 
   private refetchActiveQueries() {
