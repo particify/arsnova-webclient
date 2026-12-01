@@ -655,7 +655,9 @@ mutation DeleteQuestionnaire($id: ID!) {
 }
 
 mutation DeleteQuestionnaireAnswersByContentId($contentId: UUID!) {
-  deleteQuestionnaireAnswersByContentId(contentId: $contentId)
+  deleteQuestionnaireAnswersByContentId(contentId: $contentId) {
+    ...CreatorContentDetails
+  }
 }
 
 mutation BanQuestionnaireShortAnswerContentKeyword(
@@ -716,7 +718,9 @@ mutation ToggleQuestionnaireTextAnswerHidden(
 }
 
 mutation ResetQuestionnaireResults($id: UUID!) {
-  resetQuestionnaireResults(id: $id)
+  resetQuestionnaireResults(id: $id) {
+    ...CreatorContentDetails
+  }
 }
 
 mutation UpdateQuestionnaire(

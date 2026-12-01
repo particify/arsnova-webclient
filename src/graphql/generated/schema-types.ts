@@ -611,7 +611,7 @@ export type Mutation = {
   deleteQnaReply: Scalars['ID']['output'];
   deleteQnaTag: Scalars['ID']['output'];
   deleteQuestionnaire?: Maybe<Scalars['ID']['output']>;
-  deleteQuestionnaireAnswersByContentId?: Maybe<Scalars['Boolean']['output']>;
+  deleteQuestionnaireAnswersByContentId: Content;
   deleteQuestionnaireContent?: Maybe<Scalars['ID']['output']>;
   deleteRoom: Scalars['UUID']['output'];
   deleteTemplate: Scalars['UUID']['output'];
@@ -632,7 +632,7 @@ export type Mutation = {
   resendVerificationMail?: Maybe<Scalars['Boolean']['output']>;
   resetBannedQuestionnaireShortAnswerContentKeywords?: Maybe<Content>;
   resetBannedQuestionnaireWordcloudContentKeywords?: Maybe<Content>;
-  resetQuestionnaireResults?: Maybe<Scalars['Boolean']['output']>;
+  resetQuestionnaireResults: Array<Content>;
   resetUserPassword?: Maybe<User>;
   revokeRoomMembership: RoomMembership;
   revokeRoomRole: RoomMember;

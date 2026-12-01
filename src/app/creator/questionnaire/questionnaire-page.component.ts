@@ -50,7 +50,7 @@ import { QuestionnaireSettingsComponent } from '@app/standalone/questionnaire-se
 import { TranslocoService, TranslocoPipe } from '@jsverse/transloco';
 import { ContentResultsService } from '@app/standalone/content-results/content-results.service';
 import { mutationHelper } from '@gql/helper/mutation-helper';
-import { evictRounds } from '@gql/helper/evict-round-stats';
+import { evictRoundLists } from '@gql/helper/evict-round-stats';
 import { Apollo, onlyCompleteData } from 'apollo-angular';
 import {
   switchMap,
@@ -614,19 +614,9 @@ export class QuestionnairePageComponent {
             variables: { id: this.questionnaireId() },
             update: () =>
               this.contentResultsService.clearPresentationSelectedRoundIds(),
-            // Every content starts over with a new round, which the refetched
-            // contents reference as their active round.
-            refetchQueries: [
-              {
-                query: QuestionnaireContentsByQuestionnaireIdDocument,
-                variables: { questionnaireId: this.questionnaireId() },
-              },
-            ],
-            awaitRefetchQueries: true,
           })
           .pipe(
-            // The cached rounds and their stats are those of deleted rounds.
-            tap(() => evictRounds(this.apollo.client.cache)),
+            tap(() => evictRoundLists(this.apollo.client.cache)),
             this.mutations.reportErrors()
           )
     );

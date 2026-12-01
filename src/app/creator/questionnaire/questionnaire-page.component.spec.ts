@@ -483,7 +483,7 @@ describe('QuestionnairePageComponent (creator)', () => {
     expect(TestBed.inject(NotificationService).showAdvanced).toHaveBeenCalled();
   });
 
-  it('reloads the contents once the results are reset', () => {
+  it('forgets the presented rounds without reloading the contents', () => {
     setUp();
     const resetResults = TestBed.inject(
       ResetQuestionnaireResultsGql
@@ -500,17 +500,11 @@ describe('QuestionnairePageComponent (creator)', () => {
         .args[4] as () => Observable<unknown>
     )().subscribe();
 
-    const { refetchQueries, awaitRefetchQueries, update } =
+    const { refetchQueries, update } =
       resetResults.mutate.calls.mostRecent().args[0]!;
     (update as unknown as () => void)();
 
-    expect(refetchQueries).toEqual([
-      {
-        query: QuestionnaireContentsByQuestionnaireIdDocument,
-        variables: { questionnaireId: 'q-1' },
-      },
-    ]);
-    expect(awaitRefetchQueries).toBeTrue();
+    expect(refetchQueries).toBeUndefined();
     expect(
       contentResultsService.presentationSelectedRoundIds('c-1')
     ).toBeUndefined();
@@ -519,6 +513,7 @@ describe('QuestionnairePageComponent (creator)', () => {
   describe('reset against the cache', () => {
     let client: ApolloClient;
     let roundId: string;
+    let operationNames: string[];
 
     function round(id: string) {
       return {
@@ -530,6 +525,29 @@ describe('QuestionnairePageComponent (creator)', () => {
         started: true,
         answeringEndTime: null,
         answerable: true,
+      };
+    }
+
+    function content() {
+      return {
+        __typename: 'Content',
+        id: 'c-1',
+        body: 'Quiz question',
+        bodyRendered: null,
+        formatData: {
+          __typename: 'SlideContentFormatData',
+          format: 'SLIDE',
+        },
+        duration: null,
+        abstentionsAllowed: true,
+        hasCorrectAnswer: false,
+        weight: 1,
+        answerCount: 0,
+        abstentionCount: 0,
+        position: 0,
+        correctAnswerCount: 0,
+        hasAnswers: false,
+        activeRound: round(roundId),
       };
     }
 
@@ -547,34 +565,12 @@ describe('QuestionnairePageComponent (creator)', () => {
       QuestionnaireContentsByQuestionnaireId: () => ({
         questionnaireContentsByQuestionnaireId: {
           __typename: 'ContentConnection',
-          edges: [
-            {
-              __typename: 'ContentEdge',
-              node: {
-                __typename: 'Content',
-                id: 'c-1',
-                body: 'Quiz question',
-                bodyRendered: null,
-                formatData: {
-                  __typename: 'SlideContentFormatData',
-                  format: 'SLIDE',
-                },
-                duration: null,
-                abstentionsAllowed: true,
-                hasCorrectAnswer: false,
-                weight: 1,
-                answerCount: 0,
-                abstentionCount: 0,
-                position: 0,
-                correctAnswerCount: 0,
-                hasAnswers: false,
-                activeRound: round(roundId),
-              },
-            },
-          ],
+          edges: [{ __typename: 'ContentEdge', node: content() }],
         },
       }),
-      ResetQuestionnaireResults: () => ({ resetQuestionnaireResults: true }),
+      ResetQuestionnaireResults: () => ({
+        resetQuestionnaireResults: [content()],
+      }),
     };
 
     async function roundIds() {
@@ -621,12 +617,13 @@ describe('QuestionnairePageComponent (creator)', () => {
     beforeEach(async () => {
       setUp();
       roundId = 'round-old';
+      operationNames = [];
       client = TestBed.inject(Apollo).client;
       client.setLink(
-        new ApolloLink(
-          (operation) =>
-            of({ data: responses[operation.operationName!]() }) as never
-        )
+        new ApolloLink((operation) => {
+          operationNames.push(operation.operationName!);
+          return of({ data: responses[operation.operationName!]() }) as never;
+        })
       );
       // The presentation showed the results of the content before it was left.
       expect(await roundIds()).toEqual(['round-old']);
@@ -643,10 +640,65 @@ describe('QuestionnairePageComponent (creator)', () => {
       expect(await roundIds()).toEqual(['round-new']);
     });
 
-    it('forgets the stats of the deleted rounds', async () => {
+    it('keeps the stats of the deleted rounds and replaces the rounds', async () => {
       await reset();
 
-      expect(cachedStats('round-old')).toBeNull();
+      expect(cachedStats('round-old')).not.toBeNull();
+      expect(await roundIds()).toEqual(['round-new']);
+    });
+
+    it('reloads the rounds on screen without requesting a deleted round', async () => {
+      const watched = [
+        client
+          .watchQuery({
+            query: QuestionnaireRoundsByContentIdDocument,
+            variables: { contentId: 'c-1' },
+            fetchPolicy: 'cache-and-network',
+          })
+          .subscribe(() => {}),
+        client
+          .watchQuery({
+            query: QuestionnaireChoiceRoundStatsByRoundIdDocument,
+            variables: { roundId: 'round-old' },
+            fetchPolicy: 'cache-and-network',
+          })
+          .subscribe(() => {}),
+      ];
+      await new Promise((resolve) => setTimeout(resolve));
+      operationNames = [];
+
+      await reset();
+      await new Promise((resolve) => setTimeout(resolve));
+
+      expect(operationNames.sort()).toEqual([
+        'QuestionnaireRoundsByContentId',
+        'ResetQuestionnaireResults',
+      ]);
+      watched.forEach((subscription) => subscription.unsubscribe());
+    });
+
+    it('points the cached contents at their new rounds without reloading them', async () => {
+      await client.query({
+        query: QuestionnaireContentsByQuestionnaireIdDocument,
+        variables: { questionnaireId: 'q-1' },
+      });
+      operationNames = [];
+
+      await reset();
+
+      expect(operationNames).toEqual(['ResetQuestionnaireResults']);
+      expect(
+        client.cache.readFragment<{ activeRound: { id: string } }>({
+          fragment: gql`
+            fragment ActiveRound on Content {
+              activeRound {
+                id
+              }
+            }
+          `,
+          id: 'Content:c-1',
+        })?.activeRound.id
+      ).toBe('round-new');
     });
   });
 
