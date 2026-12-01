@@ -23,9 +23,30 @@ export type AdminAnnouncementStats = {
   totalCount: Scalars['Int']['output'];
 };
 
+export type AdminAnswerStats = {
+  __typename?: 'AdminAnswerStats';
+  countsByType: Array<ContentTypeCount>;
+  totalCount: Scalars['Int']['output'];
+};
+
+export type AdminContentStats = {
+  __typename?: 'AdminContentStats';
+  countsByType: Array<ContentTypeCount>;
+  totalCount: Scalars['Int']['output'];
+};
+
 export type AdminQnaStats = {
   __typename?: 'AdminQnaStats';
   postCount: Scalars['Int']['output'];
+};
+
+export type AdminQuestionnaireStats = {
+  __typename?: 'AdminQuestionnaireStats';
+  countsByPublishingMode: Array<QuestionnairePublishingModeCount>;
+  countsByType: Array<QuestionnaireTypeCount>;
+  fromTemplateCount: Scalars['Int']['output'];
+  publishedCount: Scalars['Int']['output'];
+  totalCount: Scalars['Int']['output'];
 };
 
 export type AdminRoom = {
@@ -73,6 +94,14 @@ export type AdminRoomStats = {
   managingUserCount: Scalars['Int']['output'];
   membershipCount: Scalars['Int']['output'];
   participantCount: Scalars['Int']['output'];
+  totalCount: Scalars['Int']['output'];
+};
+
+export type AdminTemplateStats = {
+  __typename?: 'AdminTemplateStats';
+  contentCount: Scalars['Int']['output'];
+  countsByLanguage: Array<TemplateLanguageCount>;
+  countsByLicense: Array<TemplateLicenseCount>;
   totalCount: Scalars['Int']['output'];
 };
 
@@ -283,6 +312,12 @@ export enum ContentType {
   Text = 'TEXT',
   Wordcloud = 'WORDCLOUD',
 }
+
+export type ContentTypeCount = {
+  __typename?: 'ContentTypeCount';
+  count: Scalars['Int']['output'];
+  type: ContentType;
+};
 
 export type ContentWithAnswer = {
   __typename?: 'ContentWithAnswer';
@@ -1316,13 +1351,17 @@ export type Query = {
   __typename?: 'Query';
   adminActiveRoomStats?: Maybe<AdminActiveRoomStats>;
   adminAnnouncementStats?: Maybe<AdminAnnouncementStats>;
+  adminAnswerStats?: Maybe<AdminAnswerStats>;
+  adminContentStats?: Maybe<AdminContentStats>;
   adminQnaStats?: Maybe<AdminQnaStats>;
+  adminQuestionnaireStats?: Maybe<AdminQuestionnaireStats>;
   adminRoomActivityStats: AdminRoomActivityStats;
   adminRoomById?: Maybe<AdminRoom>;
   adminRoomManagingMembersByRoomId?: Maybe<Array<RoomMember>>;
   adminRoomMembershipsByUserId?: Maybe<RoomMembershipConnection>;
   adminRoomStats?: Maybe<AdminRoomStats>;
   adminRooms?: Maybe<AdminRoomConnection>;
+  adminTemplateStats?: Maybe<AdminTemplateStats>;
   adminUserById?: Maybe<AdminUser>;
   adminUserStats?: Maybe<AdminUserStats>;
   adminUsers?: Maybe<AdminUserConnection>;
@@ -1669,12 +1708,24 @@ export enum QuestionnairePublishingMode {
   UpTo = 'UP_TO',
 }
 
+export type QuestionnairePublishingModeCount = {
+  __typename?: 'QuestionnairePublishingModeCount';
+  count: Scalars['Int']['output'];
+  mode: QuestionnairePublishingMode;
+};
+
 export enum QuestionnaireType {
   Flashcards = 'FLASHCARDS',
   Mixed = 'MIXED',
   Quiz = 'QUIZ',
   Survey = 'SURVEY',
 }
+
+export type QuestionnaireTypeCount = {
+  __typename?: 'QuestionnaireTypeCount';
+  count: Scalars['Int']['output'];
+  type: QuestionnaireType;
+};
 
 export type Reply = {
   __typename?: 'Reply';
@@ -2037,11 +2088,23 @@ export type TemplateEdge = {
   node: Template;
 };
 
+export type TemplateLanguageCount = {
+  __typename?: 'TemplateLanguageCount';
+  count: Scalars['Int']['output'];
+  language: Scalars['String']['output'];
+};
+
 export type TemplateLicense = {
   __typename?: 'TemplateLicense';
   id: Scalars['ID']['output'];
   name: Scalars['String']['output'];
   url?: Maybe<Scalars['String']['output']>;
+};
+
+export type TemplateLicenseCount = {
+  __typename?: 'TemplateLicenseCount';
+  count: Scalars['Int']['output'];
+  license?: Maybe<TemplateLicense>;
 };
 
 export type TemplateQueryInput = {

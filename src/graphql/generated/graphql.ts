@@ -307,11 +307,59 @@ export type AdminStatsQuery = {
     managingUserCount: number;
     participantCount: number;
   } | null;
-  adminAnnouncementStats: {
-    __typename: 'AdminAnnouncementStats';
+  adminQuestionnaireStats: {
+    __typename: 'AdminQuestionnaireStats';
     totalCount: number;
+    publishedCount: number;
+    fromTemplateCount: number;
+    countsByType: Array<{
+      __typename: 'QuestionnaireTypeCount';
+      type: Types.QuestionnaireType;
+      count: number;
+    }>;
+    countsByPublishingMode: Array<{
+      __typename: 'QuestionnairePublishingModeCount';
+      mode: Types.QuestionnairePublishingMode;
+      count: number;
+    }>;
   } | null;
-  adminQnaStats: { __typename: 'AdminQnaStats'; postCount: number } | null;
+  adminContentStats: {
+    __typename: 'AdminContentStats';
+    totalCount: number;
+    countsByType: Array<{
+      __typename: 'ContentTypeCount';
+      type: Types.ContentType;
+      count: number;
+    }>;
+  } | null;
+  adminAnswerStats: {
+    __typename: 'AdminAnswerStats';
+    totalCount: number;
+    countsByType: Array<{
+      __typename: 'ContentTypeCount';
+      type: Types.ContentType;
+      count: number;
+    }>;
+  } | null;
+  adminTemplateStats: {
+    __typename: 'AdminTemplateStats';
+    totalCount: number;
+    contentCount: number;
+    countsByLanguage: Array<{
+      __typename: 'TemplateLanguageCount';
+      language: string;
+      count: number;
+    }>;
+    countsByLicense: Array<{
+      __typename: 'TemplateLicenseCount';
+      count: number;
+      license: {
+        __typename: 'TemplateLicense';
+        id: string;
+        name: string;
+      } | null;
+    }>;
+  } | null;
   adminViolationReportStats: {
     __typename: 'AdminViolationReportStats';
     totalCount: number;
@@ -327,6 +375,11 @@ export type AdminStatsQuery = {
       count: number;
     }>;
   } | null;
+  adminAnnouncementStats: {
+    __typename: 'AdminAnnouncementStats';
+    totalCount: number;
+  } | null;
+  adminQnaStats: { __typename: 'AdminQnaStats'; postCount: number } | null;
 };
 
 export type AdminRoomActivityStatsQueryVariables = Exact<{
@@ -8487,11 +8540,47 @@ export const AdminStatsDocument = gql`
       managingUserCount
       participantCount
     }
-    adminAnnouncementStats {
+    adminQuestionnaireStats {
       totalCount
+      publishedCount
+      fromTemplateCount
+      countsByType {
+        type
+        count
+      }
+      countsByPublishingMode {
+        mode
+        count
+      }
     }
-    adminQnaStats {
-      postCount
+    adminContentStats {
+      totalCount
+      countsByType {
+        type
+        count
+      }
+    }
+    adminAnswerStats {
+      totalCount
+      countsByType {
+        type
+        count
+      }
+    }
+    adminTemplateStats {
+      totalCount
+      contentCount
+      countsByLanguage {
+        language
+        count
+      }
+      countsByLicense {
+        license {
+          id
+          name
+        }
+        count
+      }
     }
     adminViolationReportStats {
       totalCount
@@ -8504,6 +8593,12 @@ export const AdminStatsDocument = gql`
         decision
         count
       }
+    }
+    adminAnnouncementStats {
+      totalCount
+    }
+    adminQnaStats {
+      postCount
     }
   }
 `;

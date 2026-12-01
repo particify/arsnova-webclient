@@ -17,7 +17,6 @@ export class SystemInfoService extends AbstractHttpService<void> {
   serviceApiUrl = {
     health: '/health',
     management: '/management',
-    core3Stats: '/management/stats',
     websocket: '/websocket',
   };
 
@@ -32,16 +31,6 @@ export class SystemInfoService extends AbstractHttpService<void> {
       this.serviceApiUrl.health;
     /* Do not use default error handling here - 503 is expected if system health is not OK. */
     return this.http.get<SystemHealth>(connectionUrl, httpOptions);
-  }
-
-  getCore3Stats(tenantId?: string): Observable<{ [key: string]: any }> {
-    let connectionUrl = this.apiUrl.base + this.serviceApiUrl.core3Stats;
-    if (tenantId) {
-      connectionUrl += '?tenantId=' + tenantId;
-    }
-    return this.http
-      .get<Map<string, any>>(connectionUrl, httpOptions)
-      .pipe(catchError(this.handleError<Map<string, any>>('getCore3Stats')));
   }
 
   /**

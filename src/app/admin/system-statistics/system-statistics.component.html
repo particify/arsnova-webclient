@@ -10,13 +10,13 @@
     <h2>
       {{ 'admin.admin-area.more-data' | transloco }}
     </h2>
-    @if (!isLoading) {
+    @if (tabs(); as tabs) {
       <mat-tab-group [dynamicHeight]="true" [animationDuration]="0">
-        @for (tab of tabs; track tab; let i = $index) {
-          <mat-tab [label]="'admin.admin-area.' + tab | transloco">
+        @for (tab of tabs; track tab.key) {
+          <mat-tab [label]="'admin.admin-area.' + tab.key | transloco">
             <mat-card class="stats-card" appearance="outlined">
               <app-entity-properties
-                [entity]="getStats(tabs[i])"
+                [entity]="tab.stats"
                 [translateKeys]="true"
               ></app-entity-properties>
             </mat-card>
