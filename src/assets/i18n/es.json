@@ -288,7 +288,9 @@
     "establishing-connection": "Estableciendo conexión …",
     "invalid-request": "Su solicitud no es válida.",
     "action-not-allowed": "Acción no permitida.",
-    "not-found": "No disponible"
+    "not-found": "No disponible",
+    "live-updates-unavailable": "Las actualizaciones en directo están interrumpidas.",
+    "reload": "Recargar"
   },
   "title": {
     "register": "Registrarse",

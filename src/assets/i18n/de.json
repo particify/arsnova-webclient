@@ -288,7 +288,9 @@
     "establishing-connection": "Verbindung wird aufgebaut …",
     "invalid-request": "Deine Anfrage ist ungültig.",
     "action-not-allowed": "Aktion nicht erlaubt.",
-    "not-found": "Nicht gefunden"
+    "not-found": "Nicht gefunden",
+    "live-updates-unavailable": "Live-Aktualisierungen sind unterbrochen.",
+    "reload": "Neu laden"
   },
   "title": {
     "register": "Registrieren",

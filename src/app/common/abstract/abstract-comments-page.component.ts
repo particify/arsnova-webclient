@@ -334,7 +334,10 @@ export class AbstractCommentsPageComponent {
       .subscribe({ variables: { qnaId } })
       .pipe(takeUntilDestroyed(this.destroyed$))
       .subscribe();
-    this.postMarkedFavorite.subscribe({ variables: { qnaId } }).subscribe();
+    this.postMarkedFavorite
+      .subscribe({ variables: { qnaId } })
+      .pipe(takeUntilDestroyed(this.destroyed$))
+      .subscribe();
     this.postMarkedCorrect
       .subscribe({ variables: { qnaId } })
       .pipe(takeUntilDestroyed(this.destroyed$))

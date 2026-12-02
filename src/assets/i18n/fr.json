@@ -461,7 +461,9 @@
     "http-too-many-requests": "Trop de demandes de la part de ton réseau.",
     "establishing-connection": "Établir une connexion …",
     "action-not-allowed": "Action non autorisée.",
-    "not-found": "Introuvable"
+    "not-found": "Introuvable",
+    "live-updates-unavailable": "Les mises à jour en direct sont interrompues.",
+    "reload": "Recharger"
   },
   "survey": {
     "a11y-message": "Tu es maintenant en mode rétroaction en direct.",

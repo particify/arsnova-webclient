@@ -314,7 +314,9 @@
     "establishing-connection": "Stabilire la connessione …",
     "invalid-request": "La tua richiesta non è valida.",
     "action-not-allowed": "Azione non consentita.",
-    "not-found": "Non è previsto"
+    "not-found": "Non è previsto",
+    "live-updates-unavailable": "Gli aggiornamenti in tempo reale sono interrotti.",
+    "reload": "Ricarica"
   },
   "title": {
     "user": "Le mie stanze",
