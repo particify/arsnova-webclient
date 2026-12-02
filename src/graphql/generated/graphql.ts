@@ -1,3 +1,9 @@
+import type * as Types from './schema-types';
+
+import { gql } from 'apollo-angular';
+import { Injectable } from '@angular/core';
+import * as Apollo from 'apollo-angular';
+export * from './schema-types';
 /** Internal type. DO NOT USE DIRECTLY. */
 type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
 /** Internal type. DO NOT USE DIRECTLY. */
@@ -6,12 +12,6 @@ export type Incremental<T> =
   | {
       [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never;
     };
-import type * as Types from './schema-types';
-
-import { gql } from 'apollo-angular';
-import { Injectable } from '@angular/core';
-import * as Apollo from 'apollo-angular';
-export * from './schema-types';
 export type AdminUserDetailsFragment = {
   __typename: 'AdminUser';
   id: string;
@@ -7906,7 +7906,6 @@ export const PostDetailsFragmentDoc = gql`
     userVote
     moderationState
   }
-  ${ReplyDetailsFragmentDoc}
 `;
 export const QuestionnaireSummaryFragmentDoc = gql`
   fragment QuestionnaireSummary on Questionnaire {
@@ -7953,7 +7952,6 @@ export const QuestionnaireDetailsFragmentDoc = gql`
     leaderboardEnabled
     contentCount
   }
-  ${RoundFragmentDoc}
 `;
 export const ContentDetailsFragmentDoc = gql`
   fragment ContentDetails on Content {
@@ -8033,7 +8031,6 @@ export const ContentDetailsFragmentDoc = gql`
     abstentionCount
     position
   }
-  ${RoundFragmentDoc}
 `;
 export const CreatorContentDetailsFragmentDoc = gql`
   fragment CreatorContentDetails on Content {
@@ -8041,7 +8038,6 @@ export const CreatorContentDetailsFragmentDoc = gql`
     correctAnswerCount
     hasAnswers
   }
-  ${ContentDetailsFragmentDoc}
 `;
 export const AnswerFragmentDoc = gql`
   fragment Answer on Answer {
@@ -8178,7 +8174,6 @@ export const LeaderboardEntryFragmentDoc = gql`
       correct
     }
   }
-  ${RoomUserAliasFragmentDoc}
 `;
 export const LeaderboardPageFragmentDoc = gql`
   fragment LeaderboardPage on LeaderboardPage {
@@ -8190,7 +8185,6 @@ export const LeaderboardPageFragmentDoc = gql`
     }
     totalCount
   }
-  ${LeaderboardEntryFragmentDoc}
 `;
 export const RoomDetailsFragmentFragmentDoc = gql`
   fragment RoomDetailsFragment on Room {
@@ -8219,8 +8213,6 @@ export const RoomMembershipFragmentDoc = gql`
     }
     role
   }
-  ${RoomDetailsFragmentFragmentDoc}
-  ${RoomStatsFragmentDoc}
 `;
 export const RoomMemberFragmentDoc = gql`
   fragment RoomMember on RoomMember {
@@ -8267,8 +8259,6 @@ export const TemplateDetailsFragmentDoc = gql`
       ...TemplateTag
     }
   }
-  ${TemplateLicenseFragmentDoc}
-  ${TemplateTagFragmentDoc}
 `;
 export const ViolationReportDetailsFragmentDoc = gql`
   fragment ViolationReportDetails on ViolationReport {
@@ -8726,6 +8716,8 @@ export const AdminRoomMembershipsByUserIdDocument = gql`
     }
   }
   ${RoomMembershipFragmentDoc}
+  ${RoomDetailsFragmentFragmentDoc}
+  ${RoomStatsFragmentDoc}
 `;
 
 @Injectable({
@@ -9110,6 +9102,7 @@ export const QnaPostsByQnaIdDocument = gql`
     }
   }
   ${PostDetailsFragmentDoc}
+  ${ReplyDetailsFragmentDoc}
 `;
 
 @Injectable({
@@ -9744,6 +9737,7 @@ export const QuestionnaireByIdDocument = gql`
     }
   }
   ${QuestionnaireDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -9770,6 +9764,8 @@ export const QuestionnaireContentsByQuestionnaireIdDocument = gql`
     }
   }
   ${CreatorContentDetailsFragmentDoc}
+  ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -9800,6 +9796,7 @@ export const QuestionnairePublishedContentsByQuestionnaireIdDocument = gql`
     }
   }
   ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -9822,6 +9819,7 @@ export const CreateQuestionnaireDocument = gql`
     }
   }
   ${QuestionnaireDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -9846,6 +9844,7 @@ export const CreateQuestionnaireFromTemplateDocument = gql`
     }
   }
   ${QuestionnaireDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -9868,6 +9867,7 @@ export const ToggleQuestionnairePublishedDocument = gql`
     }
   }
   ${QuestionnaireDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -9890,6 +9890,8 @@ export const CreateQuestionnaireBinaryContentDocument = gql`
     }
   }
   ${CreatorContentDetailsFragmentDoc}
+  ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -9912,6 +9914,8 @@ export const UpdateQuestionnaireBinaryContentDocument = gql`
     }
   }
   ${CreatorContentDetailsFragmentDoc}
+  ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -9934,6 +9938,8 @@ export const CreateQuestionnaireChoiceContentDocument = gql`
     }
   }
   ${CreatorContentDetailsFragmentDoc}
+  ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -9956,6 +9962,8 @@ export const UpdateQuestionnaireChoiceContentDocument = gql`
     }
   }
   ${CreatorContentDetailsFragmentDoc}
+  ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -9980,6 +9988,8 @@ export const CreateQuestionnaireNumericContentDocument = gql`
     }
   }
   ${CreatorContentDetailsFragmentDoc}
+  ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -10004,6 +10014,8 @@ export const UpdateQuestionnaireNumericContentDocument = gql`
     }
   }
   ${CreatorContentDetailsFragmentDoc}
+  ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -10028,6 +10040,8 @@ export const CreateQuestionnairePrioritizationContentDocument = gql`
     }
   }
   ${CreatorContentDetailsFragmentDoc}
+  ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -10052,6 +10066,8 @@ export const UpdateQuestionnairePrioritizationContentDocument = gql`
     }
   }
   ${CreatorContentDetailsFragmentDoc}
+  ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -10074,6 +10090,8 @@ export const CreateQuestionnaireScaleContentDocument = gql`
     }
   }
   ${CreatorContentDetailsFragmentDoc}
+  ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -10096,6 +10114,8 @@ export const UpdateQuestionnaireScaleContentDocument = gql`
     }
   }
   ${CreatorContentDetailsFragmentDoc}
+  ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -10120,6 +10140,8 @@ export const CreateQuestionnaireShortAnswerContentDocument = gql`
     }
   }
   ${CreatorContentDetailsFragmentDoc}
+  ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -10144,6 +10166,8 @@ export const UpdateQuestionnaireShortAnswerContentDocument = gql`
     }
   }
   ${CreatorContentDetailsFragmentDoc}
+  ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -10166,6 +10190,8 @@ export const CreateQuestionnaireSortContentDocument = gql`
     }
   }
   ${CreatorContentDetailsFragmentDoc}
+  ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -10188,6 +10214,8 @@ export const UpdateQuestionnaireSortContentDocument = gql`
     }
   }
   ${CreatorContentDetailsFragmentDoc}
+  ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -10212,6 +10240,8 @@ export const CreateQuestionnaireWordcloudContentDocument = gql`
     }
   }
   ${CreatorContentDetailsFragmentDoc}
+  ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -10236,6 +10266,8 @@ export const UpdateQuestionnaireWordcloudContentDocument = gql`
     }
   }
   ${CreatorContentDetailsFragmentDoc}
+  ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -10258,6 +10290,8 @@ export const CreateQuestionnaireTextContentDocument = gql`
     }
   }
   ${CreatorContentDetailsFragmentDoc}
+  ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -10280,6 +10314,8 @@ export const UpdateQuestionnaireTextContentDocument = gql`
     }
   }
   ${CreatorContentDetailsFragmentDoc}
+  ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -10304,6 +10340,8 @@ export const CreateQuestionnaireFlashcardContentDocument = gql`
     }
   }
   ${CreatorContentDetailsFragmentDoc}
+  ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -10328,6 +10366,8 @@ export const UpdateQuestionnaireFlashcardContentDocument = gql`
     }
   }
   ${CreatorContentDetailsFragmentDoc}
+  ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -10350,6 +10390,8 @@ export const CreateQuestionnaireSlideContentDocument = gql`
     }
   }
   ${CreatorContentDetailsFragmentDoc}
+  ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -10372,6 +10414,8 @@ export const UpdateQuestionnaireSlideContentDocument = gql`
     }
   }
   ${CreatorContentDetailsFragmentDoc}
+  ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -10394,6 +10438,8 @@ export const QuestionnaireContentByIdDocument = gql`
     }
   }
   ${CreatorContentDetailsFragmentDoc}
+  ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -10496,6 +10542,8 @@ export const QuestionnaireLeaderboardByQuestionnaireIdDocument = gql`
     }
   }
   ${LeaderboardPageFragmentDoc}
+  ${LeaderboardEntryFragmentDoc}
+  ${RoomUserAliasFragmentDoc}
 `;
 
 @Injectable({
@@ -11003,6 +11051,8 @@ export const DeleteQuestionnaireAnswersByContentIdDocument = gql`
     }
   }
   ${CreatorContentDetailsFragmentDoc}
+  ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -11031,6 +11081,7 @@ export const BanQuestionnaireShortAnswerContentKeywordDocument = gql`
     }
   }
   ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -11059,6 +11110,8 @@ export const BanQuestionnaireWordcloudContentKeywordDocument = gql`
     }
   }
   ${CreatorContentDetailsFragmentDoc}
+  ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -11083,6 +11136,7 @@ export const ResetBannedQuestionnaireShortAnswerContentKeywordsDocument = gql`
     }
   }
   ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -11105,6 +11159,8 @@ export const ResetBannedQuestionnaireWordcloudContentKeywordsDocument = gql`
     }
   }
   ${CreatorContentDetailsFragmentDoc}
+  ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -11133,6 +11189,7 @@ export const ToggleQuestionnaireTextContentAnswersPublishedDocument = gql`
     }
   }
   ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -11180,6 +11237,8 @@ export const ResetQuestionnaireResultsDocument = gql`
     }
   }
   ${CreatorContentDetailsFragmentDoc}
+  ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -11220,6 +11279,7 @@ export const UpdateQuestionnaireDocument = gql`
     }
   }
   ${QuestionnaireDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -11242,6 +11302,8 @@ export const DuplicateQuestionnaireContentDocument = gql`
     }
   }
   ${CreatorContentDetailsFragmentDoc}
+  ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -11270,6 +11332,8 @@ export const CopyQuestionnaireContentToQuestionnaireDocument = gql`
     }
   }
   ${CreatorContentDetailsFragmentDoc}
+  ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -11298,6 +11362,8 @@ export const MoveQuestionnaireContentToQuestionnaireDocument = gql`
     }
   }
   ${CreatorContentDetailsFragmentDoc}
+  ${ContentDetailsFragmentDoc}
+  ${RoundFragmentDoc}
 `;
 
 @Injectable({
@@ -11638,6 +11704,8 @@ export const QuestionnaireLeaderboardUpdatedDocument = gql`
     }
   }
   ${LeaderboardPageFragmentDoc}
+  ${LeaderboardEntryFragmentDoc}
+  ${RoomUserAliasFragmentDoc}
 `;
 
 @Injectable({
@@ -11921,6 +11989,8 @@ export const RoomMembershipByIdDocument = gql`
     }
   }
   ${RoomMembershipFragmentDoc}
+  ${RoomDetailsFragmentFragmentDoc}
+  ${RoomStatsFragmentDoc}
 `;
 
 @Injectable({
@@ -11943,6 +12013,8 @@ export const RoomMembershipByShortIdDocument = gql`
     }
   }
   ${RoomMembershipFragmentDoc}
+  ${RoomDetailsFragmentFragmentDoc}
+  ${RoomStatsFragmentDoc}
 `;
 
 @Injectable({
@@ -11976,6 +12048,8 @@ export const RoomMembershipsDocument = gql`
     }
   }
   ${RoomMembershipFragmentDoc}
+  ${RoomDetailsFragmentFragmentDoc}
+  ${RoomStatsFragmentDoc}
 `;
 
 @Injectable({
@@ -12009,6 +12083,8 @@ export const RoomsByUserIdDocument = gql`
     }
   }
   ${RoomMembershipFragmentDoc}
+  ${RoomDetailsFragmentFragmentDoc}
+  ${RoomStatsFragmentDoc}
 `;
 
 @Injectable({
@@ -12055,6 +12131,8 @@ export const JoinRoomDocument = gql`
     }
   }
   ${RoomMembershipFragmentDoc}
+  ${RoomDetailsFragmentFragmentDoc}
+  ${RoomStatsFragmentDoc}
 `;
 
 @Injectable({
@@ -12434,6 +12512,8 @@ export const PublishedTemplatesDocument = gql`
     }
   }
   ${TemplateDetailsFragmentDoc}
+  ${TemplateLicenseFragmentDoc}
+  ${TemplateTagFragmentDoc}
 `;
 
 @Injectable({
@@ -12467,6 +12547,8 @@ export const CurrentUserTemplatesDocument = gql`
     }
   }
   ${TemplateDetailsFragmentDoc}
+  ${TemplateLicenseFragmentDoc}
+  ${TemplateTagFragmentDoc}
 `;
 
 @Injectable({
@@ -12489,6 +12571,8 @@ export const TemplateByIdDocument = gql`
     }
   }
   ${TemplateDetailsFragmentDoc}
+  ${TemplateLicenseFragmentDoc}
+  ${TemplateTagFragmentDoc}
 `;
 
 @Injectable({
@@ -12675,6 +12759,8 @@ export const CreateTemplateFromQuestionnaireDocument = gql`
     }
   }
   ${TemplateDetailsFragmentDoc}
+  ${TemplateLicenseFragmentDoc}
+  ${TemplateTagFragmentDoc}
 `;
 
 @Injectable({
@@ -12716,6 +12802,8 @@ export const UpdateTemplateDocument = gql`
     }
   }
   ${TemplateDetailsFragmentDoc}
+  ${TemplateLicenseFragmentDoc}
+  ${TemplateTagFragmentDoc}
 `;
 
 @Injectable({
