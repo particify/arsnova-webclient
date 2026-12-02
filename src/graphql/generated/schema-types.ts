@@ -2357,6 +2357,7 @@ export type ViolationReportReasonCount = {
   reason: ViolationReportReason;
 };
 
+/**  Each module owning reportable entities adds its value with `extend enum`. */
 export enum ViolationReportTargetType {
   Room = 'ROOM',
   Template = 'TEMPLATE',
