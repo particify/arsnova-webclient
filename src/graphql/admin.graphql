@@ -128,11 +128,47 @@ query AdminStats {
     managingUserCount
     participantCount
   }
-  adminAnnouncementStats {
+  adminQuestionnaireStats {
     totalCount
+    publishedCount
+    fromTemplateCount
+    countsByType {
+      type
+      count
+    }
+    countsByPublishingMode {
+      mode
+      count
+    }
   }
-  adminQnaStats {
-    postCount
+  adminContentStats {
+    totalCount
+    countsByType {
+      type
+      count
+    }
+  }
+  adminAnswerStats {
+    totalCount
+    countsByType {
+      type
+      count
+    }
+  }
+  adminTemplateStats {
+    totalCount
+    contentCount
+    countsByLanguage {
+      language
+      count
+    }
+    countsByLicense {
+      license {
+        id
+        name
+      }
+      count
+    }
   }
   adminViolationReportStats {
     totalCount
@@ -145,6 +181,12 @@ query AdminStats {
       decision
       count
     }
+  }
+  adminAnnouncementStats {
+    totalCount
+  }
+  adminQnaStats {
+    postCount
   }
 }
 

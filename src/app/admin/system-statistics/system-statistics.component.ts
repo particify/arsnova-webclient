@@ -1,14 +1,4 @@
-import {
-  Component,
-  Input,
-  OnInit,
-  computed,
-  effect,
-  inject,
-  ChangeDetectionStrategy,
-} from '@angular/core';
-import { SystemInfoService } from '@app/core/services/http/system-info.service';
-import { ActivatedRoute } from '@angular/router';
+import { Component, computed, inject } from '@angular/core';
 import { FlexModule } from '@angular/flex-layout';
 import { AdminPageHeaderComponent } from '@app/admin/admin-page-header/admin-page-header.component';
 import { ExtensionPointComponent } from '@projects/extension-point/src/lib/extension-point.component';
@@ -16,48 +6,54 @@ import { MatTabGroup, MatTab } from '@angular/material/tabs';
 import { MatCard } from '@angular/material/card';
 import { EntityPropertiesComponent } from '@app/admin/entity-properties/entity-properties.component';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { AdminStatsGql, AdminStatsQuery } from '@gql/generated/graphql';
-import { debounceTime, map, Subject } from 'rxjs';
+import { AdminStatsGql } from '@gql/generated/graphql';
+import { catchError, map, of } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { CoreModule } from '@app/core/core.module';
 import { StatisticsSummaryComponent } from '@app/admin/statistics-summary/statistics-summary.component';
 
-export interface AdminStats {
-  userProfile?: object;
-  room?: object;
-  contentGroup?: object;
-  content?: { [index: string]: number; totalCount: number };
-  answer?: { [index: string]: number; totalCount: number };
-  contentGroupTemplate?: object;
-  contentTemplate?: object;
-  violationReport?: object;
-  announcement?: object;
-  comment?: object;
+export interface AdminStatsTab {
+  key: string;
+  stats: object;
 }
 
-type ViolationReportStats = NonNullable<
-  AdminStatsQuery['adminViolationReportStats']
->;
+/** The only null row key is a missing template license. */
+const NO_LICENSE_KEY = 'no-license';
 
-/** Keeps the shape of the v3 stats, whose keys have translations. */
-function toViolationReportStats(stats: ViolationReportStats): object {
-  return {
-    totalCount: stats.totalCount,
-    undecidedCount: stats.undecidedCount,
-    countByReason: Object.fromEntries(
-      stats.countsByReason.map((c) => [c.reason, c.count])
-    ),
-    countByDecision: Object.fromEntries(
-      stats.countsByDecision.map((c) => [c.decision, c.count])
-    ),
-  };
+function toRowKey(value: unknown): string {
+  if (value === null) {
+    return NO_LICENSE_KEY;
+  }
+  return typeof value === 'object'
+    ? (value as { name: string }).name
+    : `${value}`;
+}
+
+/** Turns a `{<key>, count}` row into a `[key, count]` entry. */
+function toCountEntry(row: Record<string, unknown>): [string, unknown] {
+  const [, key] =
+    Object.entries(row).find(([k]) => k !== 'count' && k !== '__typename') ??
+    [];
+  return [toRowKey(key), row['count']];
+}
+
+/** Replaces every list of `{<key>, count}` rows with a `{key: count}` map. */
+function normalize(value: unknown): unknown {
+  if (Array.isArray(value)) {
+    return Object.fromEntries(value.map(toCountEntry));
+  }
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.entries(value).map(([key, v]) => [key, normalize(v)])
+    );
+  }
+  return value;
 }
 
 @Component({
   selector: 'app-system-statistics',
   templateUrl: './system-statistics.component.html',
   styleUrls: ['../admin-styles.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FlexModule,
     AdminPageHeaderComponent,
@@ -71,99 +67,28 @@ function toViolationReportStats(stats: ViolationReportStats): object {
     StatisticsSummaryComponent,
   ],
 })
-export class SystemStatisticsComponent implements OnInit {
-  protected systemInfoService = inject(SystemInfoService);
-  private route = inject(ActivatedRoute);
-  private core4AdminStats = inject(AdminStatsGql);
+export class SystemStatisticsComponent {
+  private readonly adminStatsGql = inject(AdminStatsGql);
 
-  // Route data input below
-  @Input({ required: true }) tenantId!: string;
-
-  core3Stats: AdminStats = {};
-  core4Stats: AdminStats = {};
-  stats: AdminStats = {};
-  isLoading = true;
-  showDetails = false;
-  tabs: string[] = [];
-
-  adminStats = toSignal(this.core4AdminStats.fetch().pipe(map((s) => s.data)));
-  roomStats = computed(() => this.adminStats()?.adminRoomStats);
-  userStats = computed(() => this.adminStats()?.adminUserStats);
-  announcementStats = computed(() => this.adminStats()?.adminAnnouncementStats);
-  qnaStats = computed(() => this.adminStats()?.adminQnaStats);
-  violationReportStats = computed(
-    () => this.adminStats()?.adminViolationReportStats
+  private readonly adminStats = toSignal(
+    this.adminStatsGql.fetch().pipe(
+      map((result) => result.data),
+      /* A failed request must not break the rest of the page. */
+      catchError(() => of(undefined))
+    )
   );
 
-  shouldInitTabs$ = new Subject<void>();
-
-  constructor() {
-    this.shouldInitTabs$
-      .pipe(debounceTime(100))
-      .subscribe(() => this.initTabs());
-    effect(() => {
-      const userStats = this.userStats();
-      const roomStats = this.roomStats();
-      const announcementStats = this.announcementStats();
-      const qnaStats = this.qnaStats();
-      const violationReportStats = this.violationReportStats();
-      if (userStats) {
-        this.core4Stats.userProfile = userStats;
-      }
-      if (roomStats) {
-        this.core4Stats.room = roomStats;
-      }
-      if (announcementStats) {
-        this.core4Stats.announcement = announcementStats;
-      }
-      if (qnaStats) {
-        this.core4Stats.comment = qnaStats;
-      }
-      if (violationReportStats) {
-        this.core4Stats.violationReport =
-          toViolationReportStats(violationReportStats);
-      }
-      this.shouldInitTabs$.next();
-    });
-  }
-
-  ngOnInit() {
-    this.loadStats(this.tenantId);
-    this.route.params.subscribe((params) => {
-      const newTenantId = params.tenantId;
-      if (newTenantId !== this.tenantId) {
-        this.tenantId = newTenantId;
-        this.loadStats(this.tenantId);
-      }
-    });
-  }
-
-  loadStats(tenantId: string) {
-    this.systemInfoService.getCore3Stats(tenantId).subscribe({
-      next: (stats) => {
-        this.core3Stats.contentGroup = stats.contentGroup;
-        this.core3Stats.content = stats.content;
-        this.core3Stats.answer = stats.answer;
-        this.core3Stats.contentGroupTemplate = stats.contentGroupTemplate;
-        this.core3Stats.contentTemplate = stats.contentTemplate;
-        this.shouldInitTabs$.next();
-      },
-    });
-  }
-
-  initTabs() {
-    this.isLoading = true;
-    this.stats = { ...this.core4Stats, ...this.core3Stats };
-    this.tabs = [];
-    Object.keys(this.stats).forEach((key) => {
-      if (this.stats[key as keyof AdminStats]) {
-        this.tabs.push(key);
-      }
-    });
-    this.isLoading = false;
-  }
-
-  getStats(key: string): object {
-    return this.stats[key as keyof AdminStats] ?? {};
-  }
+  /** One tab per statistics field, in the order of the query document. */
+  protected readonly tabs = computed<AdminStatsTab[] | undefined>(() => {
+    const data = this.adminStats();
+    if (!data) {
+      return;
+    }
+    return Object.entries<unknown>(data)
+      .filter(
+        (entry): entry is [string, object] =>
+          !!entry[1] && typeof entry[1] === 'object'
+      )
+      .map(([key, stats]) => ({ key, stats: normalize(stats) as object }));
+  });
 }
