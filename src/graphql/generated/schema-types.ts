@@ -1368,7 +1368,6 @@ export type Query = {
   adminViolationReportStats?: Maybe<AdminViolationReportStats>;
   adminViolationReportsByDecided?: Maybe<ViolationReportConnection>;
   announcementsByRoomId?: Maybe<AnnouncementConnection>;
-  announcementsByUserId?: Maybe<AnnouncementConnection>;
   announcementsForCurrentUser?: Maybe<AnnouncementConnection>;
   announcementsMetaForCurrentUser?: Maybe<AnnouncementsMeta>;
   currentUser?: Maybe<User>;
@@ -1474,14 +1473,6 @@ export type QueryAnnouncementsByRoomIdArgs = {
   first?: InputMaybe<Scalars['Int']['input']>;
   last?: InputMaybe<Scalars['Int']['input']>;
   roomId: Scalars['UUID']['input'];
-};
-
-export type QueryAnnouncementsByUserIdArgs = {
-  after?: InputMaybe<Scalars['String']['input']>;
-  before?: InputMaybe<Scalars['String']['input']>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  userId: Scalars['UUID']['input'];
 };
 
 export type QueryAnnouncementsForCurrentUserArgs = {
