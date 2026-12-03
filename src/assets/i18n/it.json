@@ -219,7 +219,7 @@
     "verify-now": "Verifica ora",
     "set-new-password-for-account": "Imposta una nuova password per il tuo conto.",
     "please-check-password": "Controlla la tua password.",
-    "password-changed": "La tua nuova password è stata impostata.",
+    "password-changed": "La tua nuova password è stata impostata. Effettua nuovamente il login.",
     "set-password": "Imposta password",
     "set-password-for-account": "Non è necessario: puoi continuare ad accedere come fai adesso.",
     "set-password-hint": "Qui puoi anche impostare una password separata, così potrai accedere direttamente senza dover effettuare il login da un sito esterno. Ti invieremo un’e-mail con un codice di verifica.",

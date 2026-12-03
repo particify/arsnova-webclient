@@ -383,10 +383,11 @@ export class AuthenticationService extends AbstractHttpService<AuthenticatedUser
   }
 
   /**
-   * Resets the local authentication state.
+   * Resets the local authentication state. The logout runs whether or not the
+   * returned observable is subscribed to; it emits once the state is reset.
    */
-  logout() {
-    this.http
+  logout(): Observable<void> {
+    const loggedOut = this.http
       .post(this.buildUri(this.serviceApiUrl.logout), {})
       .pipe(
         catchError((e) => {
@@ -395,11 +396,12 @@ export class AuthenticationService extends AbstractHttpService<AuthenticatedUser
             return of(undefined);
           }
           throw e;
-        })
-      )
-      .subscribe(() => {
-        this.logoutLocally();
-      });
+        }),
+        map(() => this.logoutLocally()),
+        shareReplay(1)
+      );
+    loggedOut.subscribe();
+    return loggedOut;
   }
 
   private logoutLocally() {

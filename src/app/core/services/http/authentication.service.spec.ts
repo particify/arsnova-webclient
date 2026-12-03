@@ -322,6 +322,22 @@ describe('AuthenticationService', () => {
       expect(globalStorageService.getItem(STORAGE_KEYS.USER)).toBeUndefined();
       expectNoRedirectToLogin();
     });
+
+    it('should emit only once the local authentication state is reset', () => {
+      const loggedOut = jasmine.createSpy('loggedOut');
+      service
+        .logout()
+        .subscribe(() =>
+          loggedOut(globalStorageService.getItem(STORAGE_KEYS.USER))
+        );
+      expect(loggedOut).not.toHaveBeenCalled();
+
+      httpTestingController
+        .expectOne({ url: LOGOUT_URI, method: 'POST' })
+        .flush(null);
+
+      expect(loggedOut).toHaveBeenCalledOnceWith(undefined);
+    });
   });
 
   describe('store reset', () => {

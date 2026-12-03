@@ -12,6 +12,7 @@ import {
   AuthenticationProviderRole,
   AuthenticationProviderType,
 } from '@app/core/models/api-config';
+import { AuthenticationService } from '@app/core/services/http/authentication.service';
 import { DialogService } from '@app/core/services/util/dialog.service';
 import {
   AdvancedSnackBarTypes,
@@ -29,7 +30,7 @@ import {
 import { getTranslocoModule } from '@testing/transloco-testing.module';
 import { configureTestModule } from '@testing/test.setup';
 import { CombinedGraphQLErrors } from '@apollo/client';
-import { NEVER, of, throwError } from 'rxjs';
+import { NEVER, Subject, of, throwError } from 'rxjs';
 
 /**
  * Id of an additional username/password provider, e.g. an LDAP registration. The backend keys
@@ -73,6 +74,11 @@ describe('UserProfileComponent', () => {
   let fixture: ComponentFixture<UserProfileComponent>;
 
   const router = jasmine.createSpyObj('Router', ['navigate', 'navigateByUrl']);
+  const authenticationService = jasmine.createSpyObj('AuthenticationService', [
+    'getAuthenticatedUserChanges',
+    'logout',
+  ]);
+  authenticationService.getAuthenticatedUserChanges.and.returnValue(NEVER);
   const location = jasmine.createSpyObj('Location', ['replaceState']);
   const notificationService = jasmine.createSpyObj('NotificationService', [
     'showAdvanced',
@@ -143,6 +149,7 @@ describe('UserProfileComponent', () => {
           provide: RequestUserPasswordSetupGql,
           useValue: requestUserPasswordSetup,
         },
+        { provide: AuthenticationService, useValue: authenticationService },
         { provide: Router, useValue: router },
         { provide: Location, useValue: location },
         { provide: NotificationService, useValue: notificationService },
@@ -179,6 +186,9 @@ describe('UserProfileComponent', () => {
 
   beforeEach(() => {
     router.navigate.calls.reset();
+    router.navigateByUrl.calls.reset();
+    authenticationService.logout.calls.reset();
+    authenticationService.logout.and.returnValue(of(undefined));
     notificationService.showAdvanced.calls.reset();
     notificationService.showOnRequestClientError.calls.reset();
     updateUserPassword.mutate.calls.reset();
@@ -290,6 +300,27 @@ describe('UserProfileComponent', () => {
       expect(requestUserPasswordSetup.mutate).not.toHaveBeenCalled();
     });
 
+    it('should show the prefilled login form once logged out after the change', async () => {
+      await createComponent([LOCAL_PROVIDER]);
+      enterPasswords();
+      const loggedOut = new Subject<void>();
+      authenticationService.logout.and.returnValue(loggedOut);
+
+      component.updatePassword();
+
+      expect(authenticationService.logout).toHaveBeenCalled();
+      // The login form would redirect a user who is still logged in.
+      expect(router.navigateByUrl).not.toHaveBeenCalled();
+      loggedOut.next();
+      expect(notificationService.showAdvanced).toHaveBeenCalledWith(
+        'user-profile.password-changed',
+        AdvancedSnackBarTypes.SUCCESS
+      );
+      expect(router.navigateByUrl).toHaveBeenCalledWith('login', {
+        state: { data: { username: MAIL_ADDRESS, password: NEW_PASSWORD } },
+      });
+    });
+
     it('should report a password the backend rejects as too weak', async () => {
       await createComponent([LOCAL_PROVIDER]);
       enterPasswords();
@@ -378,6 +409,7 @@ describe('UserProfileComponent', () => {
         'password.password-too-weak',
         AdvancedSnackBarTypes.FAILED
       );
+      expect(authenticationService.logout).not.toHaveBeenCalled();
     });
 
     it('should request a password setup mail for an account without a password', async () => {
@@ -391,6 +423,7 @@ describe('UserProfileComponent', () => {
         'password-reset',
         MAIL_ADDRESS,
       ]);
+      expect(authenticationService.logout).not.toHaveBeenCalled();
     });
   });
 });

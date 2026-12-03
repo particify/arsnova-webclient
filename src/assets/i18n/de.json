@@ -192,7 +192,7 @@
     "current-password": "Aktuelles Passwort",
     "current-password-missing": "Bitte gib dein aktuelles Passwort ein.",
     "please-check-password": "Bitte überprüfe dein neues Passwort.",
-    "password-changed": "Dein Passwort wurde aktualisiert.",
+    "password-changed": "Dein Passwort wurde aktualisiert. Bitte melde dich erneut an.",
     "password-setup-mail-sent": "Wir haben dir eine E-Mail mit einem Bestätigungscode gesendet.",
     "verify-new-mail-address": "Bitte bestätige deine neue E-Mail-Adresse.",
     "verification-mail-has-been-sent": "Wir haben dir eine E-Mail zur Verifizierung gesendet.",

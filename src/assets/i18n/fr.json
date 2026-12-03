@@ -322,7 +322,7 @@
     "current-password-missing": "Le mot de passe actuel est manquant.",
     "please-check-password": "Vérifie ton nouveau mot de passe.",
     "change-email-address": "Changer d'adresse e-mail",
-    "password-changed": "Votre nouveau mot de passe a été modifié.",
+    "password-changed": "Ton nouveau mot de passe a été modifié. Connecte-toi à nouveau.",
     "verify-now": "Vérifier maintenant",
     "verify-new-mail-address": "Merci de vérifier ta nouvelle adresse e-mail.",
     "set-new-password-for-account": "Définis un nouveau mot de passe pour ton compte.",
