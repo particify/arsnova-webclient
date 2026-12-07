@@ -5559,12 +5559,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"altcha@npm:3.7.0":
-  version: 3.7.0
-  resolution: "altcha@npm:3.7.0"
+"altcha@npm:3.8.0":
+  version: 3.8.0
+  resolution: "altcha@npm:3.8.0"
   dependencies:
     hash-wasm: "npm:^4.12.0"
-  checksum: 10c0/df897cd1e1bb2d3464cdfd026f36c9494b2bde278999e7154d618235bdd8afc0e49d196685320e1a45624d824bb16dfdbe0997b1e06334e00ed66916631e9bbc
+  checksum: 10c0/a8f925319e9d70cd44cbf88570aaed42fa8e3cd9f4eee6ee309574c18488cced6de00d734d369119155f5e628e6e3b0190ac597b3fbe2321624eb110032a1473
   languageName: node
   linkType: hard
 
@@ -5869,7 +5869,7 @@ __metadata:
     "@typescript-eslint/eslint-plugin": "npm:8.74.0"
     "@typescript-eslint/parser": "npm:8.74.0"
     "@typescript-eslint/utils": "npm:8.74.0"
-    altcha: "npm:3.7.0"
+    altcha: "npm:3.8.0"
     angular-eslint: "npm:22.8.0"
     angular-material-css-vars: "npm:11.0.0"
     apollo-angular: "npm:14.2.0"
