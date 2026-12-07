@@ -107,7 +107,7 @@
     "karma-viewport": "1.0.9",
     "ng-packagr": "21.2.7",
     "postcss": "8.5.34",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "sass-embedded": "1.108.2",
     "storybook": "10.6.10",
     "stylelint": "18.1.0",
