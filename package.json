@@ -92,7 +92,7 @@
     "angular-eslint": "22.8.0",
     "css-loader": "7.1.5",
     "eslint": "10.16.0",
-    "eslint-import-resolver-typescript": "4.4.5",
+    "eslint-import-resolver-typescript": "4.4.6",
     "eslint-plugin-import": "2.32.0",
     "eslint-plugin-jsdoc": "64.5.4",
     "eslint-plugin-prefer-arrow": "1.2.3",
