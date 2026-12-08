@@ -85,7 +85,12 @@ describe('QuestionnairePageComponent (creator)', () => {
 
   function attributionsResult(
     contentIds: string[],
-    license: { id: string; name: string } | null = {
+    license: {
+      attributionRequired: boolean;
+      id: string;
+      name: string;
+    } | null = {
+      attributionRequired: true,
       id: 'CC-BY-4.0',
       name: 'CC BY 4.0',
     }
@@ -277,6 +282,20 @@ describe('QuestionnairePageComponent (creator)', () => {
     setUp();
     emitContents(contents);
     attributions$.next(attributionsResult(['c-1', 'c-2'], null));
+
+    expect(component.attributionsExist()).toBeFalse();
+  });
+
+  it('offers no attributions for contents under a licence asking for none', () => {
+    setUp();
+    emitContents(contents);
+    attributions$.next(
+      attributionsResult(['c-1', 'c-2'], {
+        attributionRequired: false,
+        id: 'CC0-1.0',
+        name: 'CC0 1.0',
+      })
+    );
 
     expect(component.attributionsExist()).toBeFalse();
   });

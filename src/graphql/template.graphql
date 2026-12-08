@@ -1,4 +1,5 @@
 fragment TemplateLicense on TemplateLicense {
+  attributionRequired
   id
   name
   url

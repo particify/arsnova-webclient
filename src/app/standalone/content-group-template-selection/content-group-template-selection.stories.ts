@@ -42,6 +42,7 @@ function template(
     language: 'en',
     license: {
       __typename: 'TemplateLicense',
+      attributionRequired: true,
       id: 'CC-BY-4.0',
       name: 'CC BY 4.0',
       url: 'https://creativecommons.org/licenses/by/4.0/',
@@ -63,6 +64,7 @@ const templates = [
     attribution: null,
     license: {
       __typename: 'TemplateLicense',
+      attributionRequired: false,
       id: 'CC0-1.0',
       name: 'CC0 1.0',
       url: 'https://creativecommons.org/publicdomain/zero/1.0/',

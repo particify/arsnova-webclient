@@ -399,31 +399,51 @@ describe('QuestionnairePageComponent (live sync)', () => {
               contentId: 'c-0',
               templateId: 't-1',
               attribution: null,
-              license: { id: 'CC-BY-4.0', name: 'CC BY 4.0' },
+              license: {
+                attributionRequired: true,
+                id: 'CC-BY-4.0',
+                name: 'CC BY 4.0',
+              },
               upstreamAttributions: [],
             },
             {
               contentId: 'c-1',
               templateId: 't-1',
               attribution: 'Ada Lovelace',
-              license: { id: 'CC0-1.0', name: 'CC0 1.0' },
+              license: {
+                attributionRequired: false,
+                id: 'CC0-1.0',
+                name: 'CC0 1.0',
+              },
               upstreamAttributions: [],
             },
             {
               contentId: 'c-3',
               templateId: 't-2',
               attribution: 'Ada Lovelace',
-              license: { id: 'CC-BY-4.0', name: 'CC BY 4.0' },
+              license: {
+                attributionRequired: true,
+                id: 'CC-BY-4.0',
+                name: 'CC BY 4.0',
+              },
               upstreamAttributions: [
                 {
                   templateId: 't-1',
                   attribution: 'Grace Hopper',
-                  license: { id: 'CC-BY-4.0', name: 'CC BY 4.0' },
+                  license: {
+                    attributionRequired: true,
+                    id: 'CC-BY-4.0',
+                    name: 'CC BY 4.0',
+                  },
                 },
                 {
                   templateId: 't-0',
                   attribution: 'Alan Turing',
-                  license: { id: 'CC0-1.0', name: 'CC0 1.0' },
+                  license: {
+                    attributionRequired: false,
+                    id: 'CC0-1.0',
+                    name: 'CC0 1.0',
+                  },
                 },
               ],
             },
