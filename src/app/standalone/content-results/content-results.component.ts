@@ -263,7 +263,7 @@ export class ContentResultsComponent {
 
   constructor() {
     effect(() => {
-      if (!this.active()) {
+      if (!this.active() || !this.contentResultsService.settingsLoaded()) {
         return;
       }
       const directShow = this.directShow();
