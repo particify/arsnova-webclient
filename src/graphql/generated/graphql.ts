@@ -6802,7 +6802,11 @@ export type RoomLanguageByShortIdQueryVariables = Exact<{
 }>;
 
 export type RoomLanguageByShortIdQuery = {
-  roomByShortId: { __typename: 'Room'; language: string | null } | null;
+  roomByShortId: {
+    __typename: 'Room';
+    id: string;
+    language: string | null;
+  } | null;
 };
 
 export type RoomByIdQueryVariables = Exact<{
@@ -6827,7 +6831,11 @@ export type RoomFocusModeEnabledByIdQueryVariables = Exact<{
 }>;
 
 export type RoomFocusModeEnabledByIdQuery = {
-  roomById: { __typename: 'Room'; focusModeEnabled: boolean | null } | null;
+  roomById: {
+    __typename: 'Room';
+    id: string;
+    focusModeEnabled: boolean | null;
+  } | null;
 };
 
 export type RoomByShortIdQueryVariables = Exact<{
@@ -7020,6 +7028,7 @@ export type RoomStatsByIdQueryVariables = Exact<{
 export type RoomStatsByIdQuery = {
   roomById: {
     __typename: 'Room';
+    id: string;
     stats: {
       __typename: 'RoomStats';
       id: string;
@@ -11869,6 +11878,7 @@ export class RoomIdByShortIdGql extends Apollo.Query<
 export const RoomLanguageByShortIdDocument = gql`
   query RoomLanguageByShortId($shortId: String!) {
     roomByShortId(shortId: $shortId) {
+      id
       language
     }
   }
@@ -11912,6 +11922,7 @@ export class RoomByIdGql extends Apollo.Query<
 export const RoomFocusModeEnabledByIdDocument = gql`
   query RoomFocusModeEnabledById($id: ID!) {
     roomById(id: $id) {
+      id
       focusModeEnabled
     }
   }
@@ -12103,6 +12114,7 @@ export class RoomsByUserIdGql extends Apollo.Query<
 export const RoomStatsByIdDocument = gql`
   query RoomStatsById($id: ID!) {
     roomById(id: $id) {
+      id
       stats {
         ...RoomStats
       }

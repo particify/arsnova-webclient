@@ -79,7 +79,9 @@ describe('ControlBarComponent', () => {
     }
     const roomStatsById = jasmine.createSpyObj('RoomStatsByIdGql', ['watch']);
     roomStatsById.watch.and.returnValue({
-      valueChanges: of({ data: { roomById: { stats: {} } } }),
+      valueChanges: of({
+        data: { roomById: { __typename: 'Room', id: 'room-1', stats: {} } },
+      }),
     });
     const focusModeService = jasmine.createSpyObj('FocusModeService', [
       'getState',

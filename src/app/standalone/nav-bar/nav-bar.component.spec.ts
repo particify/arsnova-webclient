@@ -87,7 +87,13 @@ describe('NavBarComponent', () => {
     const roomStatsById = jasmine.createSpyObj('RoomStatsByIdGql', ['watch']);
     roomStatsById.watch.and.returnValue({
       valueChanges: of({
-        data: { roomById: { stats: { activeMemberCount: 42 } } },
+        data: {
+          roomById: {
+            __typename: 'Room',
+            id: 'room-1',
+            stats: { activeMemberCount: 42 },
+          },
+        },
       }),
     });
     roomSettingsService = jasmine.createSpyObj('RoomSettingsService', [
