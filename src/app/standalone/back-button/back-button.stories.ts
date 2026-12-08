@@ -1,4 +1,4 @@
-import { Meta, moduleMetadata, StoryObj } from '@storybook/angular';
+import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { BackButtonComponent } from './back-button.component';
 import { ActivatedRoute } from '@angular/router';
 

@@ -1,4 +1,4 @@
-import { Meta, moduleMetadata, StoryObj } from '@storybook/angular';
+import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
 import { ActivatedRoute } from '@angular/router';
 import { CommentComponent } from '@app/standalone/comment/comment.component';

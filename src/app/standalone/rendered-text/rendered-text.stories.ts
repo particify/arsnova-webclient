@@ -1,4 +1,4 @@
-import { Meta, moduleMetadata, StoryObj } from '@storybook/angular';
+import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
 import { FormattingService } from '@app/core/services/http/formatting.service';
 import { Observable, of } from 'rxjs';

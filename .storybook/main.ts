@@ -1,4 +1,4 @@
-import type { StorybookConfig } from '@storybook/angular';
+import type { StorybookConfig } from '@storybook/angular-vite';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { UserConfig, mergeConfig } from 'vite';
@@ -16,7 +16,7 @@ const config: StorybookConfig = {
   staticDirs: [{ from: '../src/assets', to: '/assets' }],
   addons: [getAbsolutePath('@storybook/addon-docs')],
   framework: getAbsolutePath(
-    '@analogjs/storybook-angular'
+    '@storybook/angular-vite'
   ) as StorybookConfig['framework'],
   async viteFinal(config: UserConfig) {
     return mergeConfig(config, {

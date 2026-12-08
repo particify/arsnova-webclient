@@ -1,4 +1,4 @@
-import { Meta, moduleMetadata, StoryObj } from '@storybook/angular';
+import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
 import { LoadingButtonComponent } from '@app/standalone/loading-button/loading-button.component';
 import { RoutingService } from '@app/core/services/util/routing.service';

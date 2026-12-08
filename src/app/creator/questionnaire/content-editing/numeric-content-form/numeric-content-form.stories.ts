@@ -1,4 +1,4 @@
-import { Meta, moduleMetadata, StoryObj } from '@storybook/angular';
+import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { QuestionnairePageService } from '@app/creator/questionnaire/questionnaire-page.service';
 import {
   ContentType,

@@ -1,4 +1,4 @@
-import { Meta, moduleMetadata, StoryObj } from '@storybook/angular';
+import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { CountdownTimerComponent } from '@app/standalone/countdown-timer/countdown-timer.component';
 
 export default {

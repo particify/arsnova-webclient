@@ -1,4 +1,4 @@
-import { Meta, moduleMetadata, StoryObj } from '@storybook/angular';
+import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { QuestionnaireInfoComponent } from './questionnaire-info.component';
 import { QuestionnaireType } from '@gql/generated/graphql';
 

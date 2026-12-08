@@ -1,4 +1,4 @@
-import { Meta, moduleMetadata, StoryObj } from '@storybook/angular';
+import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { of } from 'rxjs';
 import { CommentsPageComponent } from '@app/participant/comments/comments-page.component';
 import { AuthenticationService } from '@app/core/services/http/authentication.service';

@@ -1,4 +1,4 @@
-import { Meta, moduleMetadata, StoryObj } from '@storybook/angular';
+import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
 import { AnswerListComponent } from '@app/standalone/answer-list/answer-list.component';
 import { ActivatedRoute } from '@angular/router';

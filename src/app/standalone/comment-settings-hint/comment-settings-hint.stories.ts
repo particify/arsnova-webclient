@@ -1,4 +1,4 @@
-import { Meta, moduleMetadata, StoryObj } from '@storybook/angular';
+import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { CommentSettingsHintComponent } from './comment-settings-hint.component';
 import { QnaState } from '@gql/generated/graphql';
 

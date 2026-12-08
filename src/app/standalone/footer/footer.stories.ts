@@ -1,4 +1,4 @@
-import { Meta, moduleMetadata, StoryObj } from '@storybook/angular';
+import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { FooterComponent } from '@app/standalone/footer/footer.component';
 import { ExtensionPointModule } from '@projects/extension-point/src/public-api';
 import { FeatureFlagService } from '@app/core/services/util/feature-flag.service';

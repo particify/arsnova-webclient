@@ -13,7 +13,7 @@ import { LanguageService } from '@app/core/services/util/language.service';
 import { ThemeService } from '@app/core/theme/theme.service';
 import { TranslocoRootModule } from '@app/transloco-root.module';
 import { ENVIRONMENT } from '@environments/environment-token';
-import { applicationConfig, type Preview } from '@storybook/angular';
+import { applicationConfig, type Preview } from '@storybook/angular-vite';
 import { MaterialCssVarsService } from 'angular-material-css-vars';
 import { of } from 'rxjs';
 import { RouterTestingModule } from '@angular/router/testing';
