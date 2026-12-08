@@ -1,0 +1,142 @@
+@use '../../../../variables' as *;
+
+$page-width: 672px;
+
+// The routed host sits in a flex container and would otherwise size to its content.
+:host {
+  box-sizing: border-box;
+  display: block;
+  min-width: 0;
+  width: 100%;
+}
+
+.start-page {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+  margin: 0 auto;
+  max-width: $page-width;
+  padding: $spacing-5 $spacing-2;
+  width: 100%;
+}
+
+.heading {
+  font-size: $xl-font-size;
+  font-weight: normal;
+  margin: 0;
+  text-align: center;
+}
+
+.subheading {
+  color: var(--on-surface-light);
+  font-size: $s-font-size;
+  margin: 0;
+  text-align: center;
+}
+
+.features {
+  display: grid;
+  gap: $spacing-2;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: $spacing-2;
+}
+
+@include gt-xs {
+  .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+// Cards are sized by the grid, not by the global card width.
+.feature {
+  align-items: center;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  flex-direction: row;
+  gap: $spacing-2;
+  max-width: none;
+  min-width: 0;
+  padding: $spacing-2;
+  user-select: none;
+  width: auto;
+
+  &:hover,
+  &:focus-within {
+    border-color: var(--grey);
+  }
+
+  &.disabled {
+    cursor: default;
+    pointer-events: none;
+  }
+}
+
+.feature-tile {
+  align-items: center;
+  border-radius: 8px;
+  display: flex;
+  flex: 0 0 44px;
+  height: 44px;
+  justify-content: center;
+  width: 44px;
+}
+
+.feature-survey {
+  background-color: var(--survey-variant);
+  color: var(--survey);
+}
+
+.feature-quiz {
+  background-color: var(--quiz-variant);
+  color: var(--quiz);
+}
+
+.feature-qna {
+  background-color: var(--mixed-variant);
+  color: var(--mixed);
+}
+
+.feature-live-feedback {
+  background-color: var(--flashcards-variant);
+  color: var(--flashcards);
+}
+
+.feature-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: $spacing * 0.5;
+  min-width: 0;
+}
+
+.feature-title {
+  font-size: $m-font-size;
+}
+
+.feature-description {
+  color: var(--on-surface-light);
+  font-size: $s-font-size;
+  overflow-wrap: break-word;
+}
+
+.feature-progress {
+  flex: 0 0 auto;
+}
+
+.error {
+  align-items: center;
+  color: var(--warn);
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing;
+  justify-content: center;
+}
+
+.skip {
+  align-items: center;
+  display: flex;
+  gap: $spacing;
+  justify-content: center;
+}

@@ -47,7 +47,13 @@
         <div fxLayout="row" fxLayoutGap="10px" fxLayoutAlign="start center">
           <div class="mobile-action-container">
             @if (!isPreview) {
-              <button mat-icon-button [matMenuTriggerFor]="roomMenu">
+              <button
+                mat-icon-button
+                [matMenuTriggerFor]="roomMenu"
+                #roomMenuTrigger="matMenuTrigger"
+                [appOnboardingAnchor]="OnboardingAnchor.SHARE"
+                [appOnboardingAnchorActivate]="openShareFromRoomMenu"
+              >
                 <mat-icon>more_vert</mat-icon>
               </button>
             }
@@ -73,11 +79,13 @@
               {{ 'header.preview' | transloco }}
             </button>
             <app-share-room
+              #roomMenuShare
               [roomName]="room.name"
               [roomId]="room.id"
               [isOwner]="hasRole(UserRole.OWNER)"
               [disabled]="isPreview"
               [useMenuButton]="true"
+              (opened)="shareOpenedFromRoomMenu()"
             ></app-share-room>
             @if (hasRole(UserRole.OWNER)) {
               <button mat-menu-item tabindex="0" (click)="goToSettings()">
@@ -108,6 +116,7 @@
               [roomId]="room.id"
               [isOwner]="hasRole(UserRole.OWNER)"
               [disabled]="isPreview"
+              [appOnboardingAnchor]="OnboardingAnchor.SHARE"
             ></app-share-room>
             @if (hasRole(UserRole.OWNER) || hasRole(UserRole.EDITOR)) {
               <button

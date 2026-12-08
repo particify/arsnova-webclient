@@ -5,6 +5,7 @@ import {
   inject,
   input,
   ChangeDetectionStrategy,
+  effect,
 } from '@angular/core';
 import { catchError, filter, map, of, switchMap } from 'rxjs';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
@@ -19,6 +20,7 @@ import {
 } from '@app/core/services/util/notification.service';
 import { DisabledIfReadonlyDirective } from '@app/core/directives/disabled-if-readonly.directive';
 import {
+  OnboardingFeature,
   PauseQnaGql,
   QnaPostCountSummaryGql,
   QnasByRoomIdGql,
@@ -27,6 +29,7 @@ import {
   StopQnaGql,
 } from '@gql/generated/graphql';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { OnboardingService } from '@app/core/services/util/onboarding.service';
 
 @Component({
   selector: 'app-comments-card',
@@ -51,12 +54,14 @@ export class CommentsCardComponent {
   private stopQna = inject(StopQnaGql);
   private translateService = inject(TranslocoService);
   private postCounts = inject(QnaPostCountSummaryGql);
+  private onboardingService = inject(OnboardingService);
 
   @Input({ required: true }) description!: string;
   @Input() pausedDescription?: string;
   @Input() showCount = false;
   @Input() clickable = false;
   @Input() showControls = false;
+  @Input() tipAnchor?: string;
 
   roomId = input.required<string>();
   qnaResult = toSignal(
@@ -107,6 +112,17 @@ export class CommentsCardComponent {
   });
 
   QnaState = QnaState;
+
+  constructor() {
+    // Starting the Q&A here skips its page's tip.
+    effect(() => {
+      if (this.showControls && this.state() === QnaState.Started) {
+        this.onboardingService.report(this.roomId(), OnboardingFeature.Qna, {
+          started: true,
+        });
+      }
+    });
+  }
 
   enableComments() {
     const id = this.qnaId();

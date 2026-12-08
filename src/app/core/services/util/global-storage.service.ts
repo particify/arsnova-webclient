@@ -42,6 +42,7 @@ export const STORAGE_KEYS: { [key: string]: symbol } = {
   SHOW_SHARE_OVERLAY: Symbol(),
   VERIFICATION_COOLDOWN_EXPIRATION: Symbol(),
   EXPAND_ROOM_DESCRIPTION: Symbol(),
+  ONBOARDING: Symbol(),
 };
 
 /**
@@ -143,6 +144,12 @@ export const STORAGE_CONFIG: StorageItem[] = [
     name: 'EXPAND_ROOM_DESCRIPTION',
     category: StorageItemCategory.REQUIRED,
     backend: StorageBackend.SESSIONSTORAGE,
+  },
+  {
+    key: STORAGE_KEYS.ONBOARDING,
+    name: 'ONBOARDING',
+    category: StorageItemCategory.FUNCTIONAL,
+    backend: StorageBackend.LOCALSTORAGE,
   },
   // Used by extensions
   {

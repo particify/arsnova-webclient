@@ -98,6 +98,12 @@ import { QuestionnaireInfoComponent } from '@app/standalone/questionnaire-info/q
 import { ContentListComponent } from './content-list/content-list.component';
 import { QuestionnairePageService } from './questionnaire-page.service';
 import { RoutingService } from '@app/core/services/util/routing.service';
+import {
+  featureOfQuestionnaireType,
+  OnboardingAnchor,
+} from '@app/core/models/onboarding';
+import { OnboardingService } from '@app/core/services/util/onboarding.service';
+import { OnboardingAnchorDirective } from '@app/standalone/onboarding/onboarding-anchor.directive';
 
 const STATUS_OKAY = 50;
 const STATUS_BETTER = 62.5;
@@ -159,6 +165,7 @@ function sum(values: number[]): number {
   imports: [
     FlexModule,
     LoadingIndicatorComponent,
+    OnboardingAnchorDirective,
     MatButton,
     HotkeyDirective,
     RouterLink,
@@ -218,6 +225,7 @@ export class QuestionnairePageComponent {
   private readonly attributionsByQuestionnaireId = inject(
     TemplateContentAttributionsByQuestionnaireIdGql
   );
+  private readonly onboardingService = inject(OnboardingService);
 
   readonly userRole = input.required<UserRole>();
   readonly roomId = input.required<string>();
@@ -344,6 +352,7 @@ export class QuestionnairePageComponent {
     );
   });
   QuestionnaireType = QuestionnaireType;
+  OnboardingAnchor = OnboardingAnchor;
   readonly showLeaderboard = signal(false);
   showAttributions = false;
   readonly creationMode = signal(false);
@@ -388,6 +397,7 @@ export class QuestionnairePageComponent {
         );
       }
     });
+    effect(() => this.reportOnboarding());
     this.breakpointObserver
       .observe(['(min-width: 1000px)'])
       .pipe(takeUntilDestroyed(this.destroyRef))
@@ -402,6 +412,21 @@ export class QuestionnairePageComponent {
           }
         }
       });
+  }
+
+  private reportOnboarding() {
+    const questionnaire = this.questionnaire();
+    const feature = featureOfQuestionnaireType(questionnaire?.type);
+    if (!questionnaire || !feature || this.loadingContents() !== false) {
+      return;
+    }
+    this.onboardingService.report(this.roomId(), feature, {
+      opened: true,
+      started: questionnaire.published,
+      liveMode: this.isLiveMode(),
+      played: !!questionnaire.activeRound,
+      responded: this.contents().some((c) => (c.answerCount ?? 0) > 0),
+    });
   }
 
   private determinateRouteState() {

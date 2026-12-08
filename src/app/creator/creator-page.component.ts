@@ -23,6 +23,7 @@ import { RouterOutlet } from '@angular/router';
 import { FooterComponent } from '@app/standalone/footer/footer.component';
 import { RoomSettings } from '@app/core/models/room-settings';
 import { RoomSettingsService } from '@app/core/services/http/room-settings.service';
+import { OnboardingTipHostComponent } from '@app/standalone/onboarding/onboarding-tip-host/onboarding-tip-host.component';
 
 @Component({
   selector: 'app-creator-page',
@@ -38,6 +39,7 @@ import { RoomSettingsService } from '@app/core/services/http/room-settings.servi
     MatDrawerContent,
     RouterOutlet,
     FooterComponent,
+    OnboardingTipHostComponent,
   ],
 })
 export class CreatorPageComponent implements OnInit {
@@ -67,6 +69,11 @@ export class CreatorPageComponent implements OnInit {
     this.roomSettingsService.getByRoomId(this.room.id).subscribe((settings) => {
       this.roomSettings = settings;
     });
+  }
+
+  /** Onboarding tips are for the owner and never in another role's view. */
+  isOwner(): boolean {
+    return this.userRole === UserRole.OWNER && this.viewRole === UserRole.OWNER;
   }
 
   updateLayout(outlet: RouterOutlet): void {

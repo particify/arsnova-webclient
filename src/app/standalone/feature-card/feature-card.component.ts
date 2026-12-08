@@ -1,9 +1,10 @@
 import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CoreModule } from '@app/core/core.module';
+import { OnboardingAnchorDirective } from '@app/standalone/onboarding/onboarding-anchor.directive';
 
 @Component({
-  imports: [CoreModule, RouterModule],
+  imports: [CoreModule, OnboardingAnchorDirective, RouterModule],
   selector: 'app-feature-card',
   templateUrl: './feature-card.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -20,4 +21,6 @@ export class FeatureCardComponent {
   @Input() countHint?: string;
   @Input() color?: string;
   @Input() stateText?: string;
+  /** Lets an onboarding tip point at the button opening the feature. */
+  @Input() tipAnchor?: string;
 }

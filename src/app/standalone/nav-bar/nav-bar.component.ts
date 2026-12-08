@@ -52,6 +52,8 @@ import { RoomSettings } from '@app/core/models/room-settings';
 import { refetchOn } from '@gql/helper/refetch-on';
 import { EventService } from '@app/core/services/util/event.service';
 import { RoomDeletionStarted } from '@app/core/models/events/room-deletion-started';
+import { OnboardingAnchor } from '@app/core/models/onboarding';
+import { OnboardingAnchorDirective } from '@app/standalone/onboarding/onboarding-anchor.directive';
 
 export class NavBarItem {
   name: string;
@@ -101,6 +103,7 @@ function releasedContentCount(questionnaire: QuestionnaireSummaryFragment) {
     MatMenuItem,
     TextOverflowClipComponent,
     TranslocoPipe,
+    OnboardingAnchorDirective,
   ],
 })
 export class NavBarComponent implements OnInit, OnDestroy {
@@ -120,6 +123,7 @@ export class NavBarComponent implements OnInit, OnDestroy {
   protected readonly questionnairesChanged = inject(QuestionnairesChangedGql);
   private readonly roomEvents = inject(EventService);
 
+  readonly OnboardingAnchor = OnboardingAnchor;
   readonly roomId = input.required<string>();
   readonly qnaEnabled = input<boolean>();
   readonly userRole = input.required<UserRole>();

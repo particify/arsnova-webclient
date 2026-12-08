@@ -363,6 +363,7 @@
     "content-edit": "Modifier le contenu",
     "live-feedback": "Retour d'information en direct",
     "templates": "Modèles publics",
+    "start": "Commencer",
     "register": "Registre",
     "login": "Connexion",
     "user": "Mes chambres",
@@ -708,5 +709,149 @@
   },
   "timer": {
     "time-is-up": "Le temps est écoulé"
+  },
+  "onboarding": {
+    "start": {
+      "creating": "Préparation de ta salle …",
+      "error": "Ta salle n'a pas pu être préparée.",
+      "features": {
+        "live-feedback": {
+          "description": "Suis rythme et compréhension en continu",
+          "title": "Commentaires en direct"
+        },
+        "qna": {
+          "description": "Donne la parole à tout le monde anonymement",
+          "title": "Questions/Réponses"
+        },
+        "quiz": {
+          "description": "Teste les connaissances et repère les lacunes",
+          "title": "Quiz"
+        },
+        "survey": {
+          "description": "Recueille des avis et montre les résultats en direct",
+          "title": "Sondage"
+        }
+      },
+      "heading": "Par quoi veux-tu commencer ?",
+      "retry": "Réessayer",
+      "room-name": "Ma salle",
+      "skip": "Passer – commencer avec une salle vide",
+      "subheading": "Nous préparons une salle pour toi et te montrons pas à pas comment elle fonctionne. Tu pourras ensuite essayer tout le reste dans ta salle."
+    },
+    "tips": {
+      "close": "Fermer",
+      "counter": "{{step}} sur {{total}}",
+      "live-feedback": {
+        "back": {
+          "action": "Retour à la salle",
+          "body": "Voilà comment fonctionnent les commentaires en direct.",
+          "emphasis": "Tu trouveras toutes les autres fonctions dans ta salle.",
+          "title": "Ton premier vote est arrivé"
+        },
+        "open": {
+          "action": "Ouvrir les commentaires en direct",
+          "body": "Ici, les participant·es te donnent un aperçu rapide du rythme, de la compréhension et plus encore.",
+          "emphasis": "Ouvre-les pour les lancer.",
+          "title": "Tes commentaires en direct sont prêts"
+        },
+        "share": {
+          "action": "Ouvrir Partager",
+          "body": "Scanne le code QR avec ton téléphone ou ouvre le lien dans une fenêtre privée.",
+          "emphasis": "Donne ton avis – il apparaît ici en direct.",
+          "title": "Essaie en tant que participant·e"
+        },
+        "start": {
+          "action": "Démarrer les commentaires en direct",
+          "body": "Tant qu'ils sont arrêtés, les participant·es ne peuvent pas voter.",
+          "emphasis": "Démarre-les pour recueillir leur avis.",
+          "title": "Démarre les commentaires en direct"
+        }
+      },
+      "qna": {
+        "back": {
+          "action": "Retour à la salle",
+          "body": "Voilà comment fonctionnent les Questions/Réponses.",
+          "emphasis": "Tu trouveras toutes les autres fonctions dans ta salle.",
+          "title": "Ton premier message est arrivé"
+        },
+        "open": {
+          "action": "Ouvrir Questions/Réponses",
+          "body": "Ici, les participant·es postent leurs questions et votent pour elles.",
+          "emphasis": "Ouvre-les pour les lancer.",
+          "title": "Tes Questions/Réponses sont prêtes"
+        },
+        "share": {
+          "action": "Ouvrir Partager",
+          "body": "Scanne le code QR avec ton téléphone ou ouvre le lien dans une fenêtre privée.",
+          "emphasis": "Pose une question – elle apparaît ici en direct.",
+          "title": "Essaie en tant que participant·e"
+        },
+        "start": {
+          "action": "Démarrer Questions/Réponses",
+          "body": "Tant qu'elles sont arrêtées, les participant·es peuvent lire mais pas poster.",
+          "emphasis": "Démarre-les pour qu'on puisse te poser des questions.",
+          "title": "Démarre les Questions/Réponses"
+        }
+      },
+      "quiz": {
+        "back": {
+          "action": "Retour à la salle",
+          "body": "Voilà comment fonctionne le quiz.",
+          "emphasis": "Tu trouveras toutes les autres fonctions dans ta salle.",
+          "title": "Ta première réponse est arrivée"
+        },
+        "open": {
+          "action": "Ouvrir le quiz",
+          "body": "Nous avons ajouté quelques questions avec des bonnes et des mauvaises réponses.",
+          "emphasis": "Ouvre la série de questions pour les voir.",
+          "title": "Ton quiz est prêt"
+        },
+        "play": {
+          "action": "Démarrer le contenu",
+          "body": "Dans un quiz en direct, c'est toi qui décides quelle question est ouverte.",
+          "emphasis": "Démarre-la pour que les participant·es puissent répondre.",
+          "title": "Démarre la première question"
+        },
+        "share": {
+          "action": "Ouvrir Partager",
+          "body": "Scanne le code QR avec ton téléphone ou ouvre le lien dans une fenêtre privée.",
+          "emphasis": "Réponds à la question – les résultats apparaissent ici en direct.",
+          "title": "Essaie en tant que participant·e"
+        },
+        "start": {
+          "action": "Publier",
+          "body": "Tant qu'il est verrouillé, les participant·es ne le voient pas.",
+          "emphasis": "Publie-le pour qu'on puisse y participer.",
+          "title": "Publie le quiz"
+        }
+      },
+      "skip": "Passer les conseils",
+      "survey": {
+        "back": {
+          "action": "Retour à la salle",
+          "body": "Voilà comment fonctionne le sondage.",
+          "emphasis": "Tu trouveras toutes les autres fonctions dans ta salle.",
+          "title": "Ta première réponse est arrivée"
+        },
+        "open": {
+          "action": "Ouvrir le sondage",
+          "body": "Nous avons ajouté quelques questions pour bien commencer.",
+          "emphasis": "Ouvre la série de questions pour les voir.",
+          "title": "Ton sondage est prêt"
+        },
+        "share": {
+          "action": "Ouvrir Partager",
+          "body": "Scanne le code QR avec ton téléphone ou ouvre le lien dans une fenêtre privée.",
+          "emphasis": "Réponds à une question – les résultats apparaissent ici en direct.",
+          "title": "Essaie en tant que participant·e"
+        },
+        "start": {
+          "action": "Publier",
+          "body": "Tant qu'il est verrouillé, les participant·es ne le voient pas.",
+          "emphasis": "Publie-le pour qu'on puisse y répondre.",
+          "title": "Publie le sondage"
+        }
+      }
+    }
   }
 }

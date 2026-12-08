@@ -26,6 +26,7 @@ import {
   ToggleQuestionnairePublishedGql,
 } from '@gql/generated/graphql';
 import { mutationHelper } from '@gql/helper/mutation-helper';
+import { OnboardingAnchorDirective } from '@app/standalone/onboarding/onboarding-anchor.directive';
 
 @Component({
   imports: [
@@ -38,6 +39,7 @@ import { mutationHelper } from '@gql/helper/mutation-helper';
     MatButtonModule,
     MatRippleModule,
     QuestionnaireInfoComponent,
+    OnboardingAnchorDirective,
   ],
   providers: [provideTranslocoScope('creator')],
   selector: 'app-questionnaire',
@@ -58,6 +60,7 @@ export class QuestionnaireComponent {
   readonly questionnaire = input.required<QuestionnaireSummaryFragment>();
   readonly isParticipant = input<boolean>(false);
   readonly showRipple = input<boolean>(false);
+  readonly tipAnchor = input<string>();
 
   viewContents() {
     this.router.navigate(['.', 'questionnaire', this.questionnaire().id], {

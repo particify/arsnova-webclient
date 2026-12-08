@@ -183,6 +183,7 @@ describe('QuestionnairePageComponent (creator)', () => {
       'openExportDialog',
     ]);
     globalStorageService = jasmine.createSpyObj('GlobalStorageService', [
+      'getItem',
       'setItem',
       'removeItem',
     ]);

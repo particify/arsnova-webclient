@@ -334,6 +334,7 @@
     "presentation-mode": "Presentazione",
     "account": "Il mio account",
     "templates": "Modelli",
+    "start": "Inizia",
     "verify-mail-address": "Verifica dell'e-mail",
     "accept-invitation": "Accetta l'invito"
   },
@@ -708,5 +709,149 @@
     "invite": "Invita",
     "user-not-found": "Non è stato trovato nessun utente con questo nome utente.",
     "role": "Ruolo"
+  },
+  "onboarding": {
+    "start": {
+      "creating": "Stiamo preparando la tua stanza …",
+      "error": "Non è stato possibile preparare la tua stanza.",
+      "features": {
+        "live-feedback": {
+          "description": "Tieni d'occhio ritmo e comprensione",
+          "title": "Feedback in tempo reale"
+        },
+        "qna": {
+          "description": "Fai parlare tutti in forma anonima",
+          "title": "Domande e risposte"
+        },
+        "quiz": {
+          "description": "Verifica le conoscenze e scopri le lacune",
+          "title": "Quiz"
+        },
+        "survey": {
+          "description": "Raccogli opinioni e mostra i risultati dal vivo",
+          "title": "Sondaggio"
+        }
+      },
+      "heading": "Da cosa vuoi iniziare?",
+      "retry": "Riprova",
+      "room-name": "La mia stanza",
+      "skip": "Salta – inizia con una stanza vuota",
+      "subheading": "Prepariamo una stanza per te e ti mostriamo passo dopo passo come funziona. Dopo potrai provare tutto il resto nella tua stanza."
+    },
+    "tips": {
+      "close": "Chiudi",
+      "counter": "{{step}} di {{total}}",
+      "live-feedback": {
+        "back": {
+          "action": "Torna alla stanza",
+          "body": "Ecco come funziona il feedback in tempo reale.",
+          "emphasis": "Trovi tutte le altre funzioni nella tua stanza.",
+          "title": "È arrivato il tuo primo voto"
+        },
+        "open": {
+          "action": "Apri il feedback in tempo reale",
+          "body": "Qui i partecipanti ti danno un'idea rapida di ritmo, comprensione e altro.",
+          "emphasis": "Aprilo per avviarlo.",
+          "title": "Il tuo feedback in tempo reale è pronto"
+        },
+        "share": {
+          "action": "Apri Condividi",
+          "body": "Scansiona il codice QR con il telefono o apri il link in una finestra privata.",
+          "emphasis": "Esprimi il tuo voto – appare qui in tempo reale.",
+          "title": "Provalo come partecipante"
+        },
+        "start": {
+          "action": "Avvia il feedback in tempo reale",
+          "body": "Finché è fermo, i partecipanti non possono votare.",
+          "emphasis": "Avvialo perché possano dare il loro feedback.",
+          "title": "Avvia il feedback in tempo reale"
+        }
+      },
+      "qna": {
+        "back": {
+          "action": "Torna alla stanza",
+          "body": "Ecco come funzionano le Domande e risposte.",
+          "emphasis": "Trovi tutte le altre funzioni nella tua stanza.",
+          "title": "È arrivato il tuo primo messaggio"
+        },
+        "open": {
+          "action": "Apri Domande e risposte",
+          "body": "Qui i partecipanti pubblicano le loro domande e le votano.",
+          "emphasis": "Aprile per avviarle.",
+          "title": "Le tue Domande e risposte sono pronte"
+        },
+        "share": {
+          "action": "Apri Condividi",
+          "body": "Scansiona il codice QR con il telefono o apri il link in una finestra privata.",
+          "emphasis": "Scrivi una domanda – appare qui in tempo reale.",
+          "title": "Provalo come partecipante"
+        },
+        "start": {
+          "action": "Avvia Domande e risposte",
+          "body": "Finché sono ferme, i partecipanti possono leggere ma non scrivere.",
+          "emphasis": "Avviale perché possano fare domande.",
+          "title": "Avvia le Domande e risposte"
+        }
+      },
+      "quiz": {
+        "back": {
+          "action": "Torna alla stanza",
+          "body": "Ecco come funziona il quiz.",
+          "emphasis": "Trovi tutte le altre funzioni nella tua stanza.",
+          "title": "È arrivata la tua prima risposta"
+        },
+        "open": {
+          "action": "Apri il quiz",
+          "body": "Abbiamo aggiunto alcune domande con risposte giuste e sbagliate.",
+          "emphasis": "Apri la serie di domande per vederle.",
+          "title": "Il tuo quiz è pronto"
+        },
+        "play": {
+          "action": "Inizio del contenuto",
+          "body": "In un quiz dal vivo decidi tu quale domanda è aperta.",
+          "emphasis": "Avviala perché i partecipanti possano rispondere.",
+          "title": "Avvia la prima domanda"
+        },
+        "share": {
+          "action": "Apri Condividi",
+          "body": "Scansiona il codice QR con il telefono o apri il link in una finestra privata.",
+          "emphasis": "Rispondi alla domanda – i risultati appaiono qui in tempo reale.",
+          "title": "Provalo come partecipante"
+        },
+        "start": {
+          "action": "Pubblicare",
+          "body": "Finché è bloccato, i partecipanti non lo vedono.",
+          "emphasis": "Pubblicalo perché possano partecipare.",
+          "title": "Pubblica il quiz"
+        }
+      },
+      "skip": "Salta i suggerimenti",
+      "survey": {
+        "back": {
+          "action": "Torna alla stanza",
+          "body": "Ecco come funziona il sondaggio.",
+          "emphasis": "Trovi tutte le altre funzioni nella tua stanza.",
+          "title": "È arrivata la tua prima risposta"
+        },
+        "open": {
+          "action": "Apri il sondaggio",
+          "body": "Abbiamo aggiunto alcune domande per iniziare.",
+          "emphasis": "Apri la serie di domande per vederle.",
+          "title": "Il tuo sondaggio è pronto"
+        },
+        "share": {
+          "action": "Apri Condividi",
+          "body": "Scansiona il codice QR con il telefono o apri il link in una finestra privata.",
+          "emphasis": "Rispondi a una domanda – i risultati appaiono qui in tempo reale.",
+          "title": "Provalo come partecipante"
+        },
+        "start": {
+          "action": "Pubblicare",
+          "body": "Finché è bloccato, i partecipanti non lo vedono.",
+          "emphasis": "Pubblicalo perché possano rispondere.",
+          "title": "Pubblica il sondaggio"
+        }
+      }
+    }
   }
 }

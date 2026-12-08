@@ -309,7 +309,8 @@
     "admin": "Administration",
     "presentation-mode": "Präsentation",
     "account": "Mein Account",
-    "templates": "Vorlagen"
+    "templates": "Vorlagen",
+    "start": "Los geht's"
   },
   "comment-export": {
     "answer": "Antwort",
@@ -708,5 +709,149 @@
     "invite": "Einladen",
     "user-not-found": "Kein Nutzer mit dieser Kennung gefunden.",
     "role": "Rolle"
+  },
+  "onboarding": {
+    "start": {
+      "creating": "Dein Raum wird eingerichtet …",
+      "error": "Dein Raum konnte nicht eingerichtet werden.",
+      "features": {
+        "live-feedback": {
+          "description": "Behalte Tempo und Verständnis jederzeit im Blick",
+          "title": "Live Feedback"
+        },
+        "qna": {
+          "description": "Lass alle anonym zu Wort kommen",
+          "title": "Q&A"
+        },
+        "quiz": {
+          "description": "Prüfe Wissen und erkenne Lücken sofort",
+          "title": "Quiz"
+        },
+        "survey": {
+          "description": "Hol Meinungen ein und zeig die Ergebnisse live",
+          "title": "Umfrage"
+        }
+      },
+      "heading": "Womit möchtest du loslegen?",
+      "retry": "Erneut versuchen",
+      "room-name": "Mein Raum",
+      "skip": "Überspringen – mit einem leeren Raum starten",
+      "subheading": "Wir richten dir einen Raum ein und zeigen dir Schritt für Schritt, wie es funktioniert. Alles andere kannst du danach jederzeit im Raum ausprobieren."
+    },
+    "tips": {
+      "close": "Schließen",
+      "counter": "{{step}} von {{total}}",
+      "live-feedback": {
+        "back": {
+          "action": "Zurück zum Raum",
+          "body": "So funktioniert das Live Feedback.",
+          "emphasis": "Im Raum findest du alle weiteren Funktionen.",
+          "title": "Deine erste Stimme ist da"
+        },
+        "open": {
+          "action": "Live Feedback öffnen",
+          "body": "Hier geben dir Teilnehmende ein Stimmungsbild – etwa zu Tempo oder Verständnis.",
+          "emphasis": "Öffne es, um loszulegen.",
+          "title": "Dein Live Feedback ist bereit"
+        },
+        "share": {
+          "action": "Teilen öffnen",
+          "body": "Scanne den QR-Code mit deinem Handy oder öffne den Link in einem privaten Fenster.",
+          "emphasis": "Gib deine Stimme ab – sie erscheint hier live.",
+          "title": "Probier es selbst aus"
+        },
+        "start": {
+          "action": "Live Feedback starten",
+          "body": "Solange es gestoppt ist, können Teilnehmende nicht abstimmen.",
+          "emphasis": "Starte es, damit sie Feedback geben können.",
+          "title": "Starte das Live Feedback"
+        }
+      },
+      "qna": {
+        "back": {
+          "action": "Zurück zum Raum",
+          "body": "So funktioniert die Q&A.",
+          "emphasis": "Im Raum findest du alle weiteren Funktionen.",
+          "title": "Dein erster Beitrag ist da"
+        },
+        "open": {
+          "action": "Q&A öffnen",
+          "body": "Hier posten Teilnehmende ihre Fragen und stimmen darüber ab.",
+          "emphasis": "Öffne sie, um loszulegen.",
+          "title": "Deine Q&A ist bereit"
+        },
+        "share": {
+          "action": "Teilen öffnen",
+          "body": "Scanne den QR-Code mit deinem Handy oder öffne den Link in einem privaten Fenster.",
+          "emphasis": "Poste eine Frage – sie erscheint hier live.",
+          "title": "Probier es selbst aus"
+        },
+        "start": {
+          "action": "Q&A starten",
+          "body": "Solange sie gestoppt ist, können Teilnehmende lesen, aber nicht posten.",
+          "emphasis": "Starte sie, damit sie fragen können.",
+          "title": "Starte die Q&A"
+        }
+      },
+      "quiz": {
+        "back": {
+          "action": "Zurück zum Raum",
+          "body": "So funktioniert das Quiz.",
+          "emphasis": "Im Raum findest du alle weiteren Funktionen.",
+          "title": "Deine erste Antwort ist da"
+        },
+        "open": {
+          "action": "Quiz öffnen",
+          "body": "Wir haben ein paar Fragen mit richtigen und falschen Antworten angelegt.",
+          "emphasis": "Öffne die Fragenserie, um sie anzusehen.",
+          "title": "Dein Quiz ist bereit"
+        },
+        "play": {
+          "action": "Inhalt starten",
+          "body": "In einem Live-Quiz bestimmst du, welche Frage offen ist.",
+          "emphasis": "Starte sie, damit Teilnehmende antworten können.",
+          "title": "Starte die erste Frage"
+        },
+        "share": {
+          "action": "Teilen öffnen",
+          "body": "Scanne den QR-Code mit deinem Handy oder öffne den Link in einem privaten Fenster.",
+          "emphasis": "Beantworte die Frage – das Ergebnis erscheint hier live.",
+          "title": "Probier es selbst aus"
+        },
+        "start": {
+          "action": "Freischalten",
+          "body": "Solange es gesperrt ist, sehen Teilnehmende es nicht.",
+          "emphasis": "Schalte es frei, damit sie mitmachen können.",
+          "title": "Schalte das Quiz frei"
+        }
+      },
+      "skip": "Tipps überspringen",
+      "survey": {
+        "back": {
+          "action": "Zurück zum Raum",
+          "body": "So funktioniert die Umfrage.",
+          "emphasis": "Im Raum findest du alle weiteren Funktionen.",
+          "title": "Deine erste Antwort ist da"
+        },
+        "open": {
+          "action": "Umfrage öffnen",
+          "body": "Wir haben ein paar Fragen für dich angelegt.",
+          "emphasis": "Öffne die Fragenserie, um sie anzusehen.",
+          "title": "Deine Umfrage ist bereit"
+        },
+        "share": {
+          "action": "Teilen öffnen",
+          "body": "Scanne den QR-Code mit deinem Handy oder öffne den Link in einem privaten Fenster.",
+          "emphasis": "Beantworte eine Frage – das Ergebnis erscheint hier live.",
+          "title": "Probier es selbst aus"
+        },
+        "start": {
+          "action": "Freischalten",
+          "body": "Solange sie gesperrt ist, sehen Teilnehmende sie nicht.",
+          "emphasis": "Schalte sie frei, damit sie antworten können.",
+          "title": "Schalte die Umfrage frei"
+        }
+      }
+    }
   }
 }

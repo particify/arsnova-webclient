@@ -579,6 +579,14 @@ export type LanguagesQuery = {
   }>;
 };
 
+export type CreateOnboardingRoomMutationVariables = Exact<{
+  input: Types.CreateOnboardingRoomInput;
+}>;
+
+export type CreateOnboardingRoomMutation = {
+  createOnboardingRoom: { __typename: 'Room'; id: string; shortId: string };
+};
+
 export type PostDetailsFragment = {
   __typename: 'Post';
   id: string;
@@ -8925,6 +8933,28 @@ export class LanguagesGql extends Apollo.Query<
   LanguagesQueryVariables
 > {
   document = LanguagesDocument;
+
+  constructor(apollo: Apollo.Apollo) {
+    super(apollo);
+  }
+}
+export const CreateOnboardingRoomDocument = gql`
+  mutation CreateOnboardingRoom($input: CreateOnboardingRoomInput!) {
+    createOnboardingRoom(input: $input) {
+      id
+      shortId
+    }
+  }
+`;
+
+@Injectable({
+  providedIn: 'root',
+})
+export class CreateOnboardingRoomGql extends Apollo.Mutation<
+  CreateOnboardingRoomMutation,
+  CreateOnboardingRoomMutationVariables
+> {
+  document = CreateOnboardingRoomDocument;
 
   constructor(apollo: Apollo.Apollo) {
     super(apollo);

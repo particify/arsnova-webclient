@@ -33,6 +33,9 @@
         </div>
         <app-footer class="footer"></app-footer>
       </mat-drawer-content>
+      @if (isOwner()) {
+        <app-onboarding-tip-host [roomId]="roomId()"></app-onboarding-tip-host>
+      }
     </mat-drawer-container>
   </div>
 </div>

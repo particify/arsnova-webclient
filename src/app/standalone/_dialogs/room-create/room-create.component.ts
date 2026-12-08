@@ -16,11 +16,7 @@ import {
 import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { Router } from '@angular/router';
-import {
-  AuthenticationProvider,
-  AuthenticationProviderRole,
-  AuthenticationProviderType,
-} from '@app/core/models/api-config';
+import { AuthenticationProvider } from '@app/core/models/api-config';
 import { AuthenticatedUser } from '@app/core/models/authenticated-user';
 import { RoomCreated } from '@app/core/models/events/room-created';
 import { HintType } from '@app/core/models/hint-type.enum';
@@ -39,6 +35,7 @@ import {
 import { FormComponent } from '@app/standalone/form/form.component';
 import { HintComponent } from '@app/standalone/hint/hint.component';
 import { LoadingButtonComponent } from '@app/standalone/loading-button/loading-button.component';
+import { canCreateRoom } from '@app/core/utils/room-creation';
 import { CreateRoomGql, DuplicateRoomGql } from '@gql/generated/graphql';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { first, take } from 'rxjs';
@@ -85,7 +82,7 @@ export class RoomCreateComponent extends FormComponent implements OnInit {
   newRoom = new Room();
   auth?: AuthenticatedUser;
   HintType = HintType;
-  anonymousProvider?: AuthenticationProvider;
+  authenticationProviders: AuthenticationProvider[] = [];
   createDuplication = false;
 
   ngOnInit() {
@@ -100,9 +97,7 @@ export class RoomCreateComponent extends FormComponent implements OnInit {
       .getApiConfig$()
       .pipe(first())
       .subscribe((config) => {
-        this.anonymousProvider = config.authenticationProviders.filter(
-          (p) => p.type === AuthenticationProviderType.ANONYMOUS
-        )[0];
+        this.authenticationProviders = config.authenticationProviders;
         this.authenticationService
           .getCurrentAuthentication()
           .subscribe((auth) => {
@@ -124,13 +119,7 @@ export class RoomCreateComponent extends FormComponent implements OnInit {
   }
 
   canCreateRoom(auth?: AuthenticatedUser): boolean {
-    return (
-      (this.anonymousProvider &&
-        this.anonymousProvider.allowedRoles.includes(
-          AuthenticationProviderRole.MODERATOR
-        )) ||
-      !!auth?.verified
-    );
+    return canCreateRoom(this.authenticationProviders, auth);
   }
 
   checkNameAndLogin() {

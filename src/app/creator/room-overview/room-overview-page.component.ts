@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
   inject,
   input,
 } from '@angular/core';
@@ -50,6 +51,12 @@ import {
   getContentTypeIcons,
   getQuestionnaireTypeIcons,
 } from '@app/core/utils/questionnaire-format';
+import {
+  featureOfQuestionnaireType,
+  OnboardingAnchor,
+  seriesRowAnchor,
+} from '@app/core/models/onboarding';
+import { OnboardingService } from '@app/core/services/util/onboarding.service';
 
 @Component({
   selector: 'app-creator-overview',
@@ -86,6 +93,7 @@ export class RoomOverviewPageComponent extends AbstractRoomOverviewPageComponent
   protected readonly globalStorageService = inject(GlobalStorageService);
   private readonly questionnairesByRoomId = inject(QuestionnairesByRoomIdGql);
   private readonly questionnairesChanged = inject(QuestionnairesChangedGql);
+  private readonly onboardingService = inject(OnboardingService);
 
   readonly questionnairesResult = toSignal(
     toObservable(this.roomId).pipe(
@@ -117,6 +125,8 @@ export class RoomOverviewPageComponent extends AbstractRoomOverviewPageComponent
     Map<ContentType, string>
   >();
   readonly hintType = HintType.INFO;
+  readonly OnboardingAnchor = OnboardingAnchor;
+  readonly seriesRowAnchor = seriesRowAnchor;
   expandDescription: boolean;
 
   constructor() {
@@ -133,6 +143,8 @@ export class RoomOverviewPageComponent extends AbstractRoomOverviewPageComponent
       });
       this.questionnaireContentFormatIcons.set(key, groupTypeIcons);
     });
+    effect(() => this.reportPublishedQuestionnaires());
+    effect(() => this.onboardingService.overviewOpened(this.roomId()));
     const expandDescription = this.globalStorageService.getItem(
       STORAGE_KEYS.EXPAND_ROOM_DESCRIPTION
     );
@@ -141,6 +153,18 @@ export class RoomOverviewPageComponent extends AbstractRoomOverviewPageComponent
       this.globalStorageService.removeItem(
         STORAGE_KEYS.EXPAND_ROOM_DESCRIPTION
       );
+    }
+  }
+
+  /** Publishing a series here skips its page's tip. */
+  private reportPublishedQuestionnaires() {
+    for (const questionnaire of this.questionnaires()) {
+      const feature = featureOfQuestionnaireType(questionnaire.type);
+      if (feature && questionnaire.published) {
+        this.onboardingService.report(this.roomId(), feature, {
+          started: true,
+        });
+      }
     }
   }
 

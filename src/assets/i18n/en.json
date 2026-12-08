@@ -309,7 +309,8 @@
     "admin": "Administration",
     "presentation-mode": "Presentation",
     "account": "My account",
-    "templates": "Templates"
+    "templates": "Templates",
+    "start": "Get started"
   },
   "comment-export": {
     "answer": "Answer",
@@ -708,5 +709,149 @@
     "invite": "Invite",
     "user-not-found": "No user was found with this username.",
     "role": "Role"
+  },
+  "onboarding": {
+    "start": {
+      "creating": "Setting up your room …",
+      "error": "Your room could not be set up.",
+      "features": {
+        "live-feedback": {
+          "description": "Keep an eye on pace and understanding at all times",
+          "title": "Live Feedback"
+        },
+        "qna": {
+          "description": "Let everyone have their say anonymously",
+          "title": "Q&A"
+        },
+        "quiz": {
+          "description": "Test knowledge and spot gaps right away",
+          "title": "Quiz"
+        },
+        "survey": {
+          "description": "Gather opinions and show the results live",
+          "title": "Survey"
+        }
+      },
+      "heading": "What would you like to start with?",
+      "retry": "Try again",
+      "room-name": "My room",
+      "skip": "Skip – start with an empty room",
+      "subheading": "We set up a room for you and show you how it works, step by step. You can try everything else in your room afterwards."
+    },
+    "tips": {
+      "close": "Close",
+      "counter": "{{step}} of {{total}}",
+      "live-feedback": {
+        "back": {
+          "action": "Back to the room",
+          "body": "That is how live feedback works.",
+          "emphasis": "You'll find all other features in your room.",
+          "title": "Your first vote is in"
+        },
+        "open": {
+          "action": "Open live feedback",
+          "body": "Here participants give you a quick read on pace, understanding and more.",
+          "emphasis": "Open it to get it going.",
+          "title": "Your live feedback is ready"
+        },
+        "share": {
+          "action": "Open Share",
+          "body": "Scan the QR code with your phone, or open the link in a private window.",
+          "emphasis": "Cast your vote – it appears here live.",
+          "title": "Try it as a participant"
+        },
+        "start": {
+          "action": "Start live feedback",
+          "body": "While it is stopped, participants cannot vote.",
+          "emphasis": "Start it so they can give feedback.",
+          "title": "Start the live feedback"
+        }
+      },
+      "qna": {
+        "back": {
+          "action": "Back to the room",
+          "body": "That is how the Q&A works.",
+          "emphasis": "You'll find all other features in your room.",
+          "title": "Your first post is in"
+        },
+        "open": {
+          "action": "Open Q&A",
+          "body": "Participants post their questions here and vote on them.",
+          "emphasis": "Open it to get it going.",
+          "title": "Your Q&A is ready"
+        },
+        "share": {
+          "action": "Open Share",
+          "body": "Scan the QR code with your phone, or open the link in a private window.",
+          "emphasis": "Post a question – it appears here live.",
+          "title": "Try it as a participant"
+        },
+        "start": {
+          "action": "Start Q&A",
+          "body": "While it is stopped, participants can read but not post.",
+          "emphasis": "Start it so they can ask.",
+          "title": "Start the Q&A"
+        }
+      },
+      "quiz": {
+        "back": {
+          "action": "Back to the room",
+          "body": "That is how the quiz works.",
+          "emphasis": "You'll find all other features in your room.",
+          "title": "Your first answer is in"
+        },
+        "open": {
+          "action": "Open quiz",
+          "body": "We added a few questions with right and wrong answers.",
+          "emphasis": "Open the question series to see them.",
+          "title": "Your quiz is ready"
+        },
+        "play": {
+          "action": "Start content",
+          "body": "In a live quiz, you decide which question is open.",
+          "emphasis": "Start it so participants can answer.",
+          "title": "Start the first question"
+        },
+        "share": {
+          "action": "Open Share",
+          "body": "Scan the QR code with your phone, or open the link in a private window.",
+          "emphasis": "Answer the question – the results appear here live.",
+          "title": "Try it as a participant"
+        },
+        "start": {
+          "action": "Publish",
+          "body": "While it is locked, participants cannot see it.",
+          "emphasis": "Publish it so they can join in.",
+          "title": "Publish the quiz"
+        }
+      },
+      "skip": "Skip tips",
+      "survey": {
+        "back": {
+          "action": "Back to the room",
+          "body": "That is how the survey works.",
+          "emphasis": "You'll find all other features in your room.",
+          "title": "Your first answer is in"
+        },
+        "open": {
+          "action": "Open survey",
+          "body": "We added a few questions to get you started.",
+          "emphasis": "Open the question series to see them.",
+          "title": "Your survey is ready"
+        },
+        "share": {
+          "action": "Open Share",
+          "body": "Scan the QR code with your phone, or open the link in a private window.",
+          "emphasis": "Answer a question – the results appear here live.",
+          "title": "Try it as a participant"
+        },
+        "start": {
+          "action": "Publish",
+          "body": "While it is locked, participants cannot see it.",
+          "emphasis": "Publish it so they can answer.",
+          "title": "Publish the survey"
+        }
+      }
+    }
   }
 }

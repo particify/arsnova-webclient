@@ -30,6 +30,7 @@
             [description]="'creator.room-page.comments-description' | transloco"
             [showCount]="true"
             [showControls]="true"
+            [tipAnchor]="OnboardingAnchor.QNA_OPEN"
           >
           </app-comments-card>
           <app-feature-card
@@ -89,6 +90,7 @@
                       ) {
                         <app-questionnaire
                           [questionnaire]="questionnaire"
+                          [tipAnchor]="seriesRowAnchor(questionnaire.id)"
                         ></app-questionnaire>
                       }
                     </div>
@@ -184,6 +186,7 @@
             "
             [showCount]="true"
             [showControls]="true"
+            [tipAnchor]="OnboardingAnchor.LIVE_FEEDBACK_OPEN"
           >
           </app-live-feedback-card>
           <app-announcements-card

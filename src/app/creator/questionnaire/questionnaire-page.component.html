@@ -183,7 +183,12 @@
               <span class="hint-sm">{{
                 'creator.content.group-is-hidden-for-participants' | transloco
               }}</span>
-              <button mat-stroked-button color="primary" (click)="publish()">
+              <button
+                mat-stroked-button
+                color="primary"
+                (click)="publish()"
+                [appOnboardingAnchor]="OnboardingAnchor.SERIES_PUBLISH"
+              >
                 <mat-icon>lock_open</mat-icon
                 >{{ 'creator.content.publish' | transloco }}
               </button>

@@ -201,4 +201,14 @@ describe('ShareRoomComponent', () => {
 
     expect(event.stopPropagation).toHaveBeenCalled();
   });
+
+  it('opens its menu on request', async () => {
+    setUp(false);
+    let opened = 0;
+    fixture.componentInstance.opened.subscribe(() => opened++);
+    fixture.componentInstance.open();
+    const menu = await loader.getHarness(MatMenuHarness);
+    expect(await menu.isOpen()).toBeTrue();
+    expect(opened).toBe(1);
+  });
 });
