@@ -2,12 +2,15 @@ import { test, expect } from '@playwright/test';
 import { RegistrationPage } from '@e2e/fixtures/shared/registration';
 import { RoomListPage } from '@e2e/fixtures/shared/room-list';
 
+// Has to satisfy the password policy.
+const PASSWORD = 'Vq7#mLx2!pRz9wKd';
+
 test.describe('registration', () => {
   test('register via direct entry', async ({ page }) => {
     await page.goto('register');
     await expect(page.getByText('Create your ARSnova account')).toBeVisible();
     await page.getByLabel('E-mail address').fill('test@test.de');
-    await page.getByLabel('New password').fill('Test1234?');
+    await page.getByLabel('New password').fill(PASSWORD);
     await expect(page.getByLabel('New password')).toHaveAttribute(
       'type',
       'password'
@@ -33,10 +36,7 @@ test.describe('registration', () => {
     const roomList = new RoomListPage(page);
     // A unique address keeps this test independent of the one above and of
     // earlier runs against the same backend.
-    await registration.register(
-      `registration-${Date.now()}@test.de`,
-      'Test1234?'
-    );
+    await registration.register(`registration-${Date.now()}@test.de`, PASSWORD);
     await registration.cancelVerification();
     await expect(roomList.getNoRoomsHint()).toBeVisible();
     await expect(roomList.getErrorMessage()).toBeHidden();
