@@ -39,10 +39,10 @@ import {
 } from '@app/core/services/util/presentation.service';
 import {
   ContentType,
+  CreatorQuestionnaireContentUpdatedGql,
   PublishQuestionnaireUpToContentGql,
   QuestionnaireDetailsFragment,
   QuestionnaireByIdGql,
-  QuestionnaireContentUpdatedGql,
   QuestionnairePublishingMode,
   StartQuestionnaireContentGql,
   StopQuestionnaireContentGql,
@@ -155,12 +155,12 @@ export class ContentsPageComponent {
   readonly language = input.required<string>();
 
   private readonly questionnaireContentUpdated = inject(
-    QuestionnaireContentUpdatedGql
+    CreatorQuestionnaireContentUpdatedGql
   );
 
   /**
-   * Feeds incoming answer counts into the cache, which the presented contents
-   * and so the answer counter are watched from.
+   * Feeds incoming answer counts, the correct answer count among them, into
+   * the cache, which the presented contents are watched from.
    */
   private readonly contentUpdates = toSignal(
     toObservable(this.questionnaireId).pipe(

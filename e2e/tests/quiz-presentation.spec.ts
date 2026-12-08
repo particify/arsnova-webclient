@@ -97,6 +97,35 @@ test.describe('Presentation of a quiz', () => {
     await presentationModePage.exitPresentation();
   });
 
+  test('should follow live answers with the correct answer percentage', async ({
+    baseURL,
+    browser,
+  }) => {
+    const contexts = [await browser.newContext(), await browser.newContext()];
+    const [first, second] = await Promise.all(
+      contexts.map(async (context) => {
+        const participant = new ParticipantContentGroupPage(
+          await context.newPage(),
+          baseURL
+        );
+        await participant.goto(shortId, 'My quiz');
+        await participant.joinQuiz();
+        return participant;
+      })
+    );
+    await presentationModePage.startContent();
+    await presentationModePage.showResults();
+    await presentationModePage.showCorrectResults();
+    const correctAnswerInfo = presentationModePage.getCorrectAnswerInfo();
+    await expect(correctAnswerInfo).toHaveText(/^0\s%/);
+    await first.answerContent(['b']);
+    await expect(correctAnswerInfo).toHaveText(/^100\s%/);
+    await second.answerContent(['c']);
+    await expect(correctAnswerInfo).toHaveText(/^50\s%/);
+    await Promise.all(contexts.map((context) => context.close()));
+    await presentationModePage.exitPresentation();
+  });
+
   test('should start and stop second content before first one is started', async ({
     page,
     baseURL,
