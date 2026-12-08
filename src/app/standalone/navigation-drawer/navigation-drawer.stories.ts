@@ -9,7 +9,7 @@ import {
   Meta,
   moduleMetadata,
   StoryObj,
-} from '@storybook/angular';
+} from '@storybook/angular-vite';
 import { ActivatedRoute } from '@angular/router';
 
 export default {

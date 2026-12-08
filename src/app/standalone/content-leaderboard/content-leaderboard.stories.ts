@@ -1,4 +1,4 @@
-import { Meta, moduleMetadata, StoryObj } from '@storybook/angular';
+import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
 import { ContentLeaderboardComponent } from '@app/standalone/content-leaderboard/content-leaderboard.component';
 

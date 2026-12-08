@@ -1,4 +1,4 @@
-import { Meta, moduleMetadata, StoryObj } from '@storybook/angular';
+import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { AppComponent } from '@app/app.component';
 import { ConsentService } from '@app/core/services/util/consent.service';
 import { AuthenticationService } from '@app/core/services/http/authentication.service';

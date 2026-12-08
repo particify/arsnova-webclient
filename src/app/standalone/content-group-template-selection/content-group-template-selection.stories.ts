@@ -1,4 +1,4 @@
-import { Meta, moduleMetadata, StoryObj } from '@storybook/angular';
+import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { ContentGroupTemplateSelectionComponent } from './content-group-template-selection.component';
 import { ActivatedRoute } from '@angular/router';
 import { of } from 'rxjs';

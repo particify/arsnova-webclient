@@ -1,6 +1,6 @@
 import { LoadingIndicatorComponent } from '@app/standalone/loading-indicator/loading-indicator.component';
 
-import { Meta, moduleMetadata, StoryObj } from '@storybook/angular';
+import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
 export default {
   component: LoadingIndicatorComponent,

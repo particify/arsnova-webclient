@@ -1,6 +1,6 @@
 import { LoadingButtonComponent } from './loading-button.component';
 
-import { Meta, moduleMetadata, StoryObj } from '@storybook/angular';
+import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { HotkeyAction } from '@app/core/directives/hotkey.directive';
 
 export default {

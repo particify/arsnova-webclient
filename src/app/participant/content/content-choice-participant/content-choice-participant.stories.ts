@@ -1,4 +1,4 @@
-import { Meta, moduleMetadata, StoryObj } from '@storybook/angular';
+import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { ContentChoiceParticipantComponent } from './content-choice-participant.component';
 import {
   AnswerResultState,

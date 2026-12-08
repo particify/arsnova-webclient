@@ -1,7 +1,7 @@
 import { CdkStepperModule } from '@angular/cdk/stepper';
 import { AfterViewInit, Component, input, viewChild } from '@angular/core';
 import { AnswerResultState, ContentAnswerResult } from '@gql/generated/graphql';
-import { Meta, moduleMetadata, StoryObj } from '@storybook/angular';
+import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { StepperComponent } from './stepper.component';
 
 @Component({

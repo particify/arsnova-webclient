@@ -100,17 +100,15 @@
           }
         },
         "storybook": {
-          "builder": "@analogjs/storybook-angular:start-storybook",
+          "builder": "@storybook/angular-vite:start-storybook",
           "options": {
-            "compodoc": false,
             "port": 6006,
             "styles": ["src/fonts.scss", ".storybook/custom-styles.scss"]
           }
         },
         "build-storybook": {
-          "builder": "@analogjs/storybook-angular:build-storybook",
+          "builder": "@storybook/angular-vite:build-storybook",
           "options": {
-            "compodoc": false,
             "outputDir": "dist/storybook/arsnova-webclient",
             "styles": ["src/fonts.scss", ".storybook/custom-styles.scss"]
           }

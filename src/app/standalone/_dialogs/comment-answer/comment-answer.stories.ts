@@ -1,4 +1,4 @@
-import { Meta, moduleMetadata, StoryObj } from '@storybook/angular';
+import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
 import { CommentAnswerComponent } from './comment-answer.component';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';

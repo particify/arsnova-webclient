@@ -1,4 +1,4 @@
-import { Meta, moduleMetadata, StoryObj } from '@storybook/angular';
+import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { HintComponent } from '@app/standalone/hint/hint.component';
 import { HintType } from '@app/core/models/hint-type.enum';
 
