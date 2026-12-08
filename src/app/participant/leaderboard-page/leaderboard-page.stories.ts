@@ -1,4 +1,4 @@
-import { Meta, moduleMetadata, StoryObj } from '@storybook/angular';
+import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
 import { OrdinalPipe } from '@app/core/pipes/ordinal.pipe';
 import { NEVER, of } from 'rxjs';

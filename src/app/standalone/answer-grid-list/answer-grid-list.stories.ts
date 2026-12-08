@@ -1,4 +1,4 @@
-import { Meta, moduleMetadata, StoryObj } from '@storybook/angular';
+import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
 import { AnswerGridListComponent } from '@app/standalone/answer-grid-list/answer-grid-list.component';
 import { TextCount } from '@app/core/models/text-count';

@@ -1,4 +1,4 @@
-import { Meta, moduleMetadata, StoryObj } from '@storybook/angular';
+import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { CopyUrlComponent } from '@app/standalone/copy-url/copy-url.component';
 
 export default {

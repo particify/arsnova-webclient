@@ -1,4 +1,4 @@
-import { Meta, moduleMetadata, StoryObj } from '@storybook/angular';
+import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
 import { LiveFeedbackComponent } from '@app/standalone/live-feedback/live-feedback.component';
 import { LiveFeedbackType } from '@app/core/models/live-feedback-type.enum';

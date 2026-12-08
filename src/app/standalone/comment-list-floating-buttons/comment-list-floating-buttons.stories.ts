@@ -1,4 +1,4 @@
-import { Meta, moduleMetadata, StoryObj } from '@storybook/angular';
+import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { CommentListFloatingButtonsComponent } from './comment-list-floating-buttons.component';
 
 export default {

@@ -1,4 +1,4 @@
-import { Meta, moduleMetadata, StoryObj } from '@storybook/angular';
+import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 import { ContentPreviewComponent } from './content-preview.component';
 import { LikertScaleService } from '@app/core/services/util/likert-scale.service';
 import { FormattingService } from '@app/core/services/http/formatting.service';

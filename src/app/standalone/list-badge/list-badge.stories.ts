@@ -1,5 +1,5 @@
 import { ListBadgeComponent } from '@app/standalone/list-badge/list-badge.component';
-import { Meta, moduleMetadata, StoryObj } from '@storybook/angular';
+import { Meta, moduleMetadata, StoryObj } from '@storybook/angular-vite';
 
 export default {
   component: ListBadgeComponent,
