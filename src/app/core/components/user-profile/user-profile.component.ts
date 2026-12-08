@@ -309,7 +309,6 @@ export class UserProfileComponent extends FormComponent {
     );
     dialogRef.afterClosed().subscribe((result?: { success: boolean }) => {
       if (result?.success) {
-        this.globalHintsService.removeHint('verify-mail-update-hint');
         this.mailAddress.set(mailAddress);
         this.unverifiedMailAddress.set(undefined);
       }

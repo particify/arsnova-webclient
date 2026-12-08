@@ -140,31 +140,7 @@ export class AppComponent implements OnInit, AfterViewInit {
         this.userCharacter = this.auth?.displayId
           ?.slice(0, 1)
           .toLocaleUpperCase();
-        if (auth && auth.unverifiedMailAddress) {
-          if (auth.verified) {
-            this.globalHintsService.addHint({
-              id: 'verify-mail-update-hint',
-              type: GlobalHintType.CUSTOM,
-              icon: 'mail',
-              message: 'user-profile.verify-new-mail-address',
-              action: () => this.openVerifyDialog(),
-              actionLabel: 'user-activation.verify-mail',
-              dismissible: true,
-              translate: true,
-            });
-          } else {
-            this.globalHintsService.addHint({
-              id: 'verify-hint',
-              type: GlobalHintType.CUSTOM,
-              icon: 'verified',
-              message: 'user-activation.verify-mail-to-use-all-features',
-              action: () => this.openVerifyDialog(),
-              actionLabel: 'user-activation.verify-mail',
-              dismissible: true,
-              translate: true,
-            });
-          }
-        }
+        this.updateVerificationHints(auth);
       });
     this.currentLang = this.translationService.getActiveLang();
     this.translationService.langChanges$.subscribe((key) => {
@@ -176,13 +152,40 @@ export class AppComponent implements OnInit, AfterViewInit {
     this.uiService.setScrollbarWidthVariable();
   }
 
+  private updateVerificationHints(auth?: AuthenticatedUser) {
+    const pending = !!auth?.unverifiedMailAddress;
+    if (pending && !auth?.verified) {
+      this.globalHintsService.addHint({
+        id: 'verify-hint',
+        type: GlobalHintType.CUSTOM,
+        icon: 'verified',
+        message: 'user-activation.verify-mail-to-use-all-features',
+        action: () => this.openVerifyDialog(),
+        actionLabel: 'user-activation.verify-mail',
+        dismissible: true,
+        translate: true,
+      });
+    } else {
+      this.globalHintsService.removeHint('verify-hint');
+    }
+    if (pending && auth?.verified) {
+      this.globalHintsService.addHint({
+        id: 'verify-mail-update-hint',
+        type: GlobalHintType.CUSTOM,
+        icon: 'mail',
+        message: 'user-profile.verify-new-mail-address',
+        action: () => this.openVerifyDialog(),
+        actionLabel: 'user-activation.verify-mail',
+        dismissible: true,
+        translate: true,
+      });
+    } else {
+      this.globalHintsService.removeHint('verify-mail-update-hint');
+    }
+  }
+
   openVerifyDialog() {
-    const dialogRef = this.dialogService.openUserActivationDialog();
-    dialogRef.afterClosed().subscribe((result?: { success: boolean }) => {
-      if (result?.success) {
-        this.globalHintsService.removeHint('verify-hint');
-      }
-    });
+    this.dialogService.openUserActivationDialog();
   }
 
   ngAfterViewInit(): void {

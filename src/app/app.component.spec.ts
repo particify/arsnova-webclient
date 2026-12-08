@@ -1,9 +1,9 @@
 import { getTranslocoModule } from '@testing/transloco-testing.module';
-import { ComponentFixture, waitForAsync } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { AppComponent } from './app.component';
 import { ApiConfigService } from '@app/core/services/http/api-config.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { of } from 'rxjs';
+import { Subject, of } from 'rxjs';
 import { TrackingService } from '@app/core/services/util/tracking.service';
 import { ConsentService } from '@app/core/services/util/consent.service';
 import { UpdateService } from '@app/core/services/util/update.service';
@@ -36,6 +36,7 @@ import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { LanguageCategory } from '@app/core/models/language-category.enum';
 import { By } from '@angular/platform-browser';
 import { configureTestModule } from '@testing/test.setup';
+import { GlobalHintsService } from '@app/standalone/global-hints/global-hints.service';
 
 describe('AppComponent', () => {
   let component: AppComponent;
@@ -403,5 +404,73 @@ describe('AppComponent', () => {
     );
     await loginBtn.click();
     expect(routerSpy.navigateByUrl).toHaveBeenCalledWith('login');
+  });
+
+  describe('verification hints', () => {
+    const UNVERIFIED = new AuthenticatedUser(
+      '1234',
+      false,
+      'a@b.cd',
+      undefined,
+      'a@b.cd'
+    );
+    const VERIFIED = new AuthenticatedUser('5678', true, 'e@f.gh');
+    const MAIL_UPDATE_PENDING = new AuthenticatedUser(
+      '5678',
+      true,
+      'e@f.gh',
+      undefined,
+      'i@j.kl'
+    );
+    let auth$: Subject<AuthenticatedUser | null>;
+
+    const hintIds = () =>
+      TestBed.inject(GlobalHintsService)
+        .hints()
+        .map((h) => h.id);
+
+    beforeEach(() => {
+      auth$ = new Subject();
+      authenticationService.getAuthenticatedUserChanges.and.returnValue(auth$);
+      TestBed.createComponent(AppComponent).detectChanges();
+    });
+
+    afterEach(() => {
+      authenticationService.getAuthenticatedUserChanges.and.returnValue(
+        of({ loginId: 'test@test.de' })
+      );
+    });
+
+    it('should remove the verification hint when a verified user logs in', () => {
+      auth$.next(UNVERIFIED);
+      expect(hintIds()).toEqual(['verify-hint']);
+      auth$.next(VERIFIED);
+      expect(hintIds()).toEqual([]);
+      auth$.next(null);
+      expect(hintIds()).toEqual([]);
+    });
+
+    it('should remove the verification hint on logout', () => {
+      auth$.next(UNVERIFIED);
+      auth$.next(null);
+      expect(hintIds()).toEqual([]);
+    });
+
+    it('should remove the mail update hint when the new address is verified', () => {
+      auth$.next(MAIL_UPDATE_PENDING);
+      expect(hintIds()).toEqual(['verify-mail-update-hint']);
+      auth$.next(VERIFIED);
+      expect(hintIds()).toEqual([]);
+      auth$.next(null);
+      expect(hintIds()).toEqual([]);
+    });
+
+    it('should switch between the hints when the account changes', () => {
+      auth$.next(UNVERIFIED);
+      auth$.next(MAIL_UPDATE_PENDING);
+      expect(hintIds()).toEqual(['verify-mail-update-hint']);
+      auth$.next(UNVERIFIED);
+      expect(hintIds()).toEqual(['verify-hint']);
+    });
   });
 });

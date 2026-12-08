@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { LoginPage, VERIFIED_USER } from '@e2e/fixtures/shared/login';
 import { RegistrationPage } from '@e2e/fixtures/shared/registration';
 import { RoomListPage } from '@e2e/fixtures/shared/room-list';
 
@@ -40,6 +41,21 @@ test.describe('registration', () => {
     await registration.cancelVerification();
     await expect(roomList.getNoRoomsHint()).toBeVisible();
     await expect(roomList.getErrorMessage()).toBeHidden();
+  });
+
+  test('hide the verification hint after login with a verified account', async ({
+    page,
+  }) => {
+    const registration = new RegistrationPage(page);
+    await registration.register(
+      `verification-hint-${Date.now()}@test.de`,
+      PASSWORD
+    );
+    await registration.cancelVerification();
+    const hint = page.getByText('verify your e-mail address');
+    await expect(hint).toBeVisible();
+    await new LoginPage(page).login(VERIFIED_USER);
+    await expect(hint).toBeHidden();
   });
 
   test('navigate to login', async ({ page }) => {
