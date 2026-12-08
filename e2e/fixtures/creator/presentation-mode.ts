@@ -144,6 +144,11 @@ export class PresentationModePage {
     await this.page.getByRole('button', { name: 'Correct' }).click();
   }
 
+  /** The line stating the share of correct answers, led by the percentage. */
+  getCorrectAnswerInfo(): Locator {
+    return this.page.getByText('have answered correctly').locator('..');
+  }
+
   async showLeaderboard() {
     await this.hoverControlBar();
     await this.page.getByRole('button', { name: 'leaderboard' }).click();

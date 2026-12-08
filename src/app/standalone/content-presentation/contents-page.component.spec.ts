@@ -20,6 +20,8 @@ import { ContentPresentationService } from '@app/presentation/content-presentati
 import {
   Content,
   ContentType,
+  CreatorQuestionnaireContentUpdatedDocument,
+  CreatorQuestionnaireContentUpdatedGql,
   PublishQuestionnaireUpToContentGql,
   Questionnaire,
   QuestionnaireByIdGql,
@@ -42,6 +44,7 @@ describe('ContentsPageComponent', () => {
   let fixture: ComponentFixture<ContentsPageComponent>;
   let component: ContentsPageComponent;
   let gql: Map<Type<unknown>, jasmine.Spy>;
+  let creatorContentUpdated: jasmine.SpyObj<CreatorQuestionnaireContentUpdatedGql>;
   let contentUpdated: jasmine.SpyObj<QuestionnaireContentUpdatedGql>;
 
   const contents = ['c-0', 'c-1', 'c-2'].map(
@@ -127,10 +130,15 @@ describe('ContentsPageComponent', () => {
     const attributionsGql = jasmine.createSpyObj('AttributionsGql', ['watch']);
     attributions$ = new BehaviorSubject<unknown>(attributions);
     attributionsGql.watch.and.returnValue({ valueChanges: attributions$ });
+    creatorContentUpdated = jasmine.createSpyObj(
+      'CreatorQuestionnaireContentUpdatedGql',
+      ['subscribe']
+    );
+    creatorContentUpdated.subscribe.and.returnValue(of({ data: undefined }));
     contentUpdated = jasmine.createSpyObj('QuestionnaireContentUpdatedGql', [
       'subscribe',
     ]);
-    contentUpdated.subscribe.and.returnValue(of({ data: undefined }));
+    contentUpdated.subscribe.and.returnValue(NEVER);
     presentationService = jasmine.createSpyObj('PresentationService', [
       'getScale',
       'getStepState',
@@ -152,6 +160,10 @@ describe('ContentsPageComponent', () => {
         {
           provide: QuestionnaireContentsByQuestionnaireIdGql,
           useValue: contentsGql,
+        },
+        {
+          provide: CreatorQuestionnaireContentUpdatedGql,
+          useValue: creatorContentUpdated,
         },
         { provide: QuestionnaireContentUpdatedGql, useValue: contentUpdated },
         {
@@ -287,9 +299,38 @@ describe('ContentsPageComponent', () => {
   it('subscribes to the content updates of the questionnaire', () => {
     setUp();
 
-    expect(contentUpdated.subscribe).toHaveBeenCalledOnceWith({
+    expect(creatorContentUpdated.subscribe).toHaveBeenCalledOnceWith({
       variables: { questionnaireId: 'q-1' },
     });
+    expect(contentUpdated.subscribe).not.toHaveBeenCalled();
+  });
+
+  it('updates the correct answer count of a content from a pushed update', () => {
+    const cache = new InMemoryCache().restore({
+      'Content:c-1': {
+        __typename: 'Content',
+        id: 'c-1',
+        correctAnswerCount: 0,
+      },
+    });
+
+    cache.writeQuery({
+      query: CreatorQuestionnaireContentUpdatedDocument,
+      variables: { questionnaireId: 'q-1' },
+      data: {
+        questionnaireContentUpdated: {
+          __typename: 'Content',
+          id: 'c-1',
+          answerCount: 1,
+          abstentionCount: 0,
+          correctAnswerCount: 1,
+          hasAnswers: true,
+          activeRound: null,
+        },
+      },
+    });
+
+    expect(cache.extract()['Content:c-1']?.['correctAnswerCount']).toBe(1);
   });
 
   it('publishes up to the content on display', () => {
@@ -610,7 +651,7 @@ describe('ContentsPageComponent (last visited questionnaire)', () => {
     ]);
     questionnaireById.watch.and.returnValue({ valueChanges: NEVER });
     const contentUpdated = jasmine.createSpyObj(
-      'QuestionnaireContentUpdatedGql',
+      'CreatorQuestionnaireContentUpdatedGql',
       ['subscribe']
     );
     contentUpdated.subscribe.and.returnValue(NEVER);
@@ -633,7 +674,10 @@ describe('ContentsPageComponent (last visited questionnaire)', () => {
         { provide: ActivatedRoute, useValue: { snapshot: { params: {} } } },
         { provide: GlobalStorageService, useValue: globalStorageService },
         { provide: QuestionnaireByIdGql, useValue: questionnaireById },
-        { provide: QuestionnaireContentUpdatedGql, useValue: contentUpdated },
+        {
+          provide: CreatorQuestionnaireContentUpdatedGql,
+          useValue: contentUpdated,
+        },
         {
           provide: TemplateContentAttributionsByQuestionnaireIdGql,
           useValue: attributionsGql,
