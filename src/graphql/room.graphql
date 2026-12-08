@@ -47,6 +47,7 @@ query RoomIdByShortId($shortId: String!) {
 
 query RoomLanguageByShortId($shortId: String!) {
   roomByShortId(shortId: $shortId) {
+    id
     language
   }
 }
@@ -59,6 +60,7 @@ query RoomById($id: ID!) {
 
 query RoomFocusModeEnabledById($id: ID!) {
   roomById(id: $id) {
+    id
     focusModeEnabled
   }
 }
@@ -146,6 +148,7 @@ query RoomsByUserId($userId: UUID!, $cursor: String) {
 
 query RoomStatsById($id: ID!) {
   roomById(id: $id) {
+    id
     stats {
       ...RoomStats
     }
