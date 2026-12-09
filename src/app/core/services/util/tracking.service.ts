@@ -14,8 +14,22 @@ import { environment } from '@environments/environment';
 import { ConsentChangedEvent } from '@app/core/models/events/consent-changed';
 import { GlobalStorageService, STORAGE_KEYS } from './global-storage.service';
 import { AppErrorHandler } from '@app/app-error-handler';
+import { OnboardingRoomCreated } from '@app/core/models/events/onboarding-room-created';
+import { OnboardingFeature } from '@gql/generated/graphql';
 
 const HEARTBEAT_INVERVAL = 150;
+
+const ONBOARDING_FEATURE_EVENT_NAMES: Record<OnboardingFeature, string> = {
+  [OnboardingFeature.LiveFeedback]: 'Live feedback',
+  [OnboardingFeature.Qna]: 'Q&A',
+  [OnboardingFeature.Quiz]: 'Quiz',
+  [OnboardingFeature.Survey]: 'Survey',
+};
+
+/** The feature chosen on the start page, `Skip` for an empty room. */
+function onboardingRoomEventName(feature: OnboardingFeature | null): string {
+  return feature ? ONBOARDING_FEATURE_EVENT_NAMES[feature] : 'Skip';
+}
 
 /* This enum maps to Matomo dimension IDs for visits. */
 enum VisitDimension {
@@ -295,6 +309,15 @@ export class TrackingService {
       .on<any>('RoomCreated')
       .subscribe(() =>
         this.addEvent(EventCategory.USER_DATA_ROOM, 'Room created')
+      );
+    this.eventService
+      .on<OnboardingRoomCreated['payload']>('OnboardingRoomCreated')
+      .subscribe((e) =>
+        this.addEvent(
+          EventCategory.USER_DATA_ROOM,
+          'Onboarding room created',
+          onboardingRoomEventName(e.feature)
+        )
       );
     this.eventService
       .on<any>('CommentCreated')

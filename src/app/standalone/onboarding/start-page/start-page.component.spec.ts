@@ -135,10 +135,10 @@ describe('StartPageComponent', () => {
         },
       },
     });
-    expect(eventService.broadcast).toHaveBeenCalledWith('RoomCreated', {
-      id: room.id,
-      shortId: room.shortId,
-    });
+    expect(eventService.broadcast).toHaveBeenCalledOnceWith(
+      'OnboardingRoomCreated',
+      { id: room.id, shortId: room.shortId, feature: OnboardingFeature.Qna }
+    );
     expect(onboardingService.start).toHaveBeenCalledOnceWith(
       room.id,
       OnboardingFeature.Qna
@@ -190,6 +190,10 @@ describe('StartPageComponent', () => {
     expect(createRoom.mutate).toHaveBeenCalled();
     expect(createOnboardingRoom.mutate).not.toHaveBeenCalled();
     expect(onboardingService.start).not.toHaveBeenCalled();
+    expect(eventService.broadcast).toHaveBeenCalledOnceWith(
+      'OnboardingRoomCreated',
+      { id: room.id, shortId: room.shortId, feature: null }
+    );
     expect(router.navigate).toHaveBeenCalledWith(['edit', room.shortId]);
   });
 
