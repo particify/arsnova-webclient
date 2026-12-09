@@ -7094,14 +7094,6 @@ export type DuplicateRoomMutation = {
   duplicateRoom: { __typename: 'Room'; id: string; shortId: string };
 };
 
-export type DuplicateDemoRoomMutationVariables = Exact<{
-  [key: string]: never;
-}>;
-
-export type DuplicateDemoRoomMutation = {
-  duplicateDemoRoom: { __typename: 'Room'; id: string; shortId: string };
-};
-
 export type UpdateRoomDetailsMutationVariables = Exact<{
   id: string;
   name: string;
@@ -12259,28 +12251,6 @@ export class DuplicateRoomGql extends Apollo.Mutation<
   DuplicateRoomMutationVariables
 > {
   document = DuplicateRoomDocument;
-
-  constructor(apollo: Apollo.Apollo) {
-    super(apollo);
-  }
-}
-export const DuplicateDemoRoomDocument = gql`
-  mutation DuplicateDemoRoom {
-    duplicateDemoRoom {
-      id
-      shortId
-    }
-  }
-`;
-
-@Injectable({
-  providedIn: 'root',
-})
-export class DuplicateDemoRoomGql extends Apollo.Mutation<
-  DuplicateDemoRoomMutation,
-  DuplicateDemoRoomMutationVariables
-> {
-  document = DuplicateDemoRoomDocument;
 
   constructor(apollo: Apollo.Apollo) {
     super(apollo);

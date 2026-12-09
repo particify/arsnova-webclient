@@ -16,7 +16,6 @@ import { WsConnectorService } from '@app/core/services/websockets/ws-connector.s
 import { NotificationService } from '@app/core/services/util/notification.service';
 import { DialogService } from '@app/core/services/util/dialog.service';
 import { AuthenticationGuard } from '@app/core/guards/authentication.guard';
-import { DemoRoomGuard } from '@app/core/guards/demo-room.guard';
 import { RoomMembershipService } from '@app/core/services/room-membership.service';
 import { EventService } from '@app/core/services/util/event.service';
 import { RoomService } from '@app/core/services/http/room.service';
@@ -42,7 +41,6 @@ import { FeedbackService } from '@app/core/services/http/feedback.service';
 import { CachingService } from '@app/core/services/util/caching.service';
 import { LocalFileService } from '@app/core/services/util/local-file.service';
 import { LikertScaleService } from '@app/core/services/util/likert-scale.service';
-import { DemoService } from '@app/core/services/demo.service';
 import { HotkeyService } from '@app/core/services/util/hotkey.service';
 import { PresentationService } from '@app/core/services/util/presentation.service';
 import { RemoteService } from '@app/core/services/util/remote.service';
@@ -149,7 +147,6 @@ export const AppConfig: ApplicationConfig = {
     DialogService,
     AuthenticationService,
     AuthenticationGuard,
-    DemoRoomGuard,
     RoomMembershipService,
     EventService,
     RoomService,
@@ -171,7 +168,6 @@ export const AppConfig: ApplicationConfig = {
     CachingService,
     LocalFileService,
     LikertScaleService,
-    DemoService,
     WsRoomEventDispatcherService,
     HotkeyService,
     PresentationService,

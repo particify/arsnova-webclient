@@ -15,7 +15,6 @@ import { RequestPasswordResetComponent } from '@app/core/components/request-pass
 import { ApiConfigResolver } from '@app/core/resolver/api-config.resolver';
 import { HeaderComponent } from '@app/core/components/header/header.component';
 import { FooterComponent } from '@app/standalone/footer/footer.component';
-import { DemoRoomGuard } from '@app/core/guards/demo-room.guard';
 import { UserProfileComponent } from '@app/core/components/user-profile/user-profile.component';
 import { RedeemTokenComponent } from '@app/core/components/redeem-token/redeem-token.component';
 import { ParentRoute } from '@app/core/models/parent-route';
@@ -167,8 +166,7 @@ const routes: Routes = [
   },
   {
     path: 'demo',
-    canActivate: [DemoRoomGuard],
-    component: UserHomeComponent,
+    redirectTo: 'start',
   },
   {
     path: 'participant',
