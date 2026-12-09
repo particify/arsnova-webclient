@@ -6,6 +6,11 @@
         mat-button
         color="{{ i === currentRouteIndex ? 'primary' : '' }}"
         [id]="barItem.name + '-button'"
+        [appOnboardingAnchor]="
+          barItem.name === 'overview'
+            ? OnboardingAnchor.OVERVIEW_NAV
+            : undefined
+        "
         [ngClass]="{
           current: i === currentRouteIndex,
           'reduce-bottom-padding':

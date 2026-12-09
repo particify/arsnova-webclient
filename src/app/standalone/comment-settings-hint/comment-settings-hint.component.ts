@@ -12,6 +12,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { FormService } from '@app/core/services/util/form.service';
 import { LoadingButtonComponent } from '@app/standalone/loading-button/loading-button.component';
+import { OnboardingAnchorDirective } from '@app/standalone/onboarding/onboarding-anchor.directive';
 import { QnaState } from '@gql/generated/graphql';
 import { TranslocoModule, provideTranslocoScope } from '@jsverse/transloco';
 
@@ -23,6 +24,7 @@ import { TranslocoModule, provideTranslocoScope } from '@jsverse/transloco';
     MatButtonModule,
     MatIconModule,
     LoadingButtonComponent,
+    OnboardingAnchorDirective,
   ],
   providers: [provideTranslocoScope('creator')],
   selector: 'app-comment-settings-hint',
@@ -35,6 +37,7 @@ export class CommentSettingsHintComponent {
 
   @Input() state = QnaState.Stopped;
   @Input() showToggleButton = false;
+  @Input() tipAnchor?: string;
 
   @Output() toggleButtonClicked = new EventEmitter<void>();
 

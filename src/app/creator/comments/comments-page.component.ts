@@ -4,6 +4,7 @@ import {
   OnInit,
   inject,
   ChangeDetectionStrategy,
+  effect,
 } from '@angular/core';
 import { AdvancedSnackBarTypes } from '@app/core/services/util/notification.service';
 import { RoutingService } from '@app/core/services/util/routing.service';
@@ -27,10 +28,14 @@ import { CounterBracesPipe } from '@app/core/pipes/counter-braces.pipe';
 import { A11yIntroPipe } from '@app/core/pipes/a11y-intro.pipe';
 import { TranslocoPipe } from '@jsverse/transloco';
 import {
+  OnboardingFeature,
   PauseQnaGql,
   QnaPostsByQnaIdDocument,
+  QnaState,
   StartQnaGql,
 } from '@gql/generated/graphql';
+import { OnboardingAnchor } from '@app/core/models/onboarding';
+import { OnboardingService } from '@app/core/services/util/onboarding.service';
 
 const TAB_GROUP_HEIGHT = 48;
 
@@ -67,10 +72,31 @@ export class CommentsPageComponent
   private formService = inject(FormService);
   private startQna = inject(StartQnaGql);
   private pauseQna = inject(PauseQnaGql);
+  private onboardingService = inject(OnboardingService);
+
+  readonly OnboardingAnchor = OnboardingAnchor;
+
+  constructor() {
+    super();
+    effect(() => this.reportOnboarding());
+  }
 
   ngOnInit(): void {
     this.scrollStart += BAR_PADDING + TAB_GROUP_HEIGHT;
     this.initializeScrollListener();
+  }
+
+  /** Posts in moderation count as well, they are a response too. */
+  private reportOnboarding() {
+    if (this.isLoadingQna()) {
+      return;
+    }
+    const counts = this.counts();
+    this.onboardingService.report(this.roomId(), OnboardingFeature.Qna, {
+      opened: true,
+      started: this.state() === QnaState.Started,
+      responded: counts.accepted + counts.rejected > 0,
+    });
   }
 
   pauseComments() {

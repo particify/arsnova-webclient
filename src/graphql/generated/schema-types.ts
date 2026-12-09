@@ -394,6 +394,12 @@ export type CreateNumericContentInput = {
   weight?: InputMaybe<Scalars['Int']['input']>;
 };
 
+export type CreateOnboardingRoomInput = {
+  feature: OnboardingFeature;
+  language: Scalars['String']['input'];
+  name: Scalars['String']['input'];
+};
+
 export type CreatePostInput = {
   body: Scalars['String']['input'];
   qnaId: Scalars['UUID']['input'];
@@ -611,6 +617,7 @@ export type Mutation = {
   claimUnverifiedUser?: Maybe<User>;
   copyQuestionnaireContentToQuestionnaire?: Maybe<Content>;
   createAnnouncement: Announcement;
+  createOnboardingRoom: Room;
   createQnaPost: Post;
   createQnaReply: Reply;
   createQnaTag: Tag;
@@ -786,6 +793,10 @@ export type MutationCopyQuestionnaireContentToQuestionnaireArgs = {
 
 export type MutationCreateAnnouncementArgs = {
   input: CreateAnnouncementInput;
+};
+
+export type MutationCreateOnboardingRoomArgs = {
+  input: CreateOnboardingRoomInput;
 };
 
 export type MutationCreateQnaPostArgs = {
@@ -1240,6 +1251,13 @@ export type NumericContentRoundStats = {
   standardDeviation: Scalars['Float']['output'];
   variance: Scalars['Float']['output'];
 };
+
+export enum OnboardingFeature {
+  LiveFeedback = 'LIVE_FEEDBACK',
+  Qna = 'QNA',
+  Quiz = 'QUIZ',
+  Survey = 'SURVEY',
+}
 
 export type PageInfo = {
   __typename?: 'PageInfo';

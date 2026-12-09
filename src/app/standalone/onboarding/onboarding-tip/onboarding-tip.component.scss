@@ -1,0 +1,163 @@
+@use '../../../../variables' as *;
+
+$arrow-size: 12px;
+
+// The tip inverts the page's surface colours, as a snackbar does, so it
+// stands out from the cards in either theme.
+:host {
+  --tip-on-surface-dim: color-mix(in srgb, var(--surface) 70%, transparent);
+  --tip-action: var(--palette-primary-200);
+}
+
+// No shade of the dark theme's primary palette reads on the light tip.
+:host-context(.theme-dark) {
+  --tip-action: color-mix(in srgb, var(--palette-primary-900) 80%, black);
+}
+
+.tip {
+  animation: tip-enter 150ms ease-out;
+  background-color: var(--on-surface);
+  border-radius: $border-radius;
+  box-shadow:
+    0 3px 5px -1px rgb(0 0 0 / 20%),
+    0 6px 10px 0 rgb(0 0 0 / 14%),
+    0 1px 18px 0 rgb(0 0 0 / 12%);
+  box-sizing: border-box;
+  color: var(--surface);
+
+  // Rendered next to its target, the tip would inherit the target's text
+  // styles, as of a toolbar.
+  font-size: $s-font-size;
+  letter-spacing: normal;
+  line-height: normal;
+  max-width: min(340px, calc(100vw - #{$spacing-2}));
+  padding: $spacing-2 $spacing-2 $spacing;
+  position: relative;
+  text-align: start;
+  text-transform: none;
+  white-space: normal;
+}
+
+.arrow {
+  background-color: var(--on-surface);
+  height: $arrow-size;
+  position: absolute;
+  transform: rotate(45deg);
+  width: $arrow-size;
+}
+
+.arrow-top .arrow {
+  left: calc(var(--onboarding-arrow-offset, 50%) - #{$arrow-size * 0.5});
+  top: -$arrow-size * 0.5;
+}
+
+.arrow-bottom .arrow {
+  bottom: -$arrow-size * 0.5;
+  left: calc(var(--onboarding-arrow-offset, 50%) - #{$arrow-size * 0.5});
+}
+
+.arrow-start .arrow {
+  left: -$arrow-size * 0.5;
+  top: calc(var(--onboarding-arrow-offset, 50%) - #{$arrow-size * 0.5});
+}
+
+.arrow-end .arrow {
+  right: -$arrow-size * 0.5;
+  top: calc(var(--onboarding-arrow-offset, 50%) - #{$arrow-size * 0.5});
+}
+
+.header {
+  align-items: center;
+  display: flex;
+  gap: $spacing-1;
+}
+
+.icon {
+  align-items: center;
+  background-color: color-mix(in srgb, var(--surface) 12%, transparent);
+  border-radius: 50%;
+  display: flex;
+  flex: 0 0 auto;
+  height: 32px;
+  justify-content: center;
+  width: 32px;
+
+  mat-icon {
+    font-size: 20px;
+    height: 20px;
+    width: 20px;
+  }
+}
+
+.title {
+  flex: 1 1 auto;
+  font-size: $m-font-size;
+  font-weight: $font-weight-bold;
+}
+
+.counter {
+  color: var(--tip-on-surface-dim);
+  flex: 0 0 auto;
+  font-size: $xs-font-size;
+}
+
+.body {
+  // The global paragraph colour is meant for the page surface.
+  color: var(--surface);
+  font-size: $s-font-size;
+
+  // Paragraphs hyphenate app-wide, which a narrow tip overdoes.
+  hyphens: manual;
+  line-height: 1.5;
+  margin: $spacing-1 0 $spacing;
+
+  strong {
+    font-weight: $font-weight-bold;
+  }
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+}
+
+// The tip sits next to its target, so rules for buttons around it apply too,
+// such as Material's for buttons in a toolbar, which outweigh a single class.
+.tip .actions .mat-mdc-button-base {
+  --mat-button-text-label-text-color: var(--tip-button-color);
+  --mat-button-text-ripple-color: color-mix(
+    in srgb,
+    var(--tip-button-color) 12%,
+    transparent
+  );
+  --mat-button-text-state-layer-color: var(--tip-button-color);
+
+  color: var(--tip-button-color);
+  opacity: 1;
+
+  &.secondary-action {
+    --tip-button-color: var(--tip-on-surface-dim);
+  }
+
+  &.main-action {
+    --tip-button-color: var(--tip-action);
+  }
+}
+
+@keyframes tip-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tip {
+    animation: none;
+  }
+}

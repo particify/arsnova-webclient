@@ -7,6 +7,7 @@ import {
   ViewChild,
   ChangeDetectionStrategy,
   computed,
+  output,
   signal,
   viewChild,
 } from '@angular/core';
@@ -73,6 +74,7 @@ export class ShareRoomComponent implements OnInit {
   readonly roomId = input.required<string>();
   /** Only the owner manages the team. */
   readonly isOwner = input(false);
+  readonly opened = output<void>();
 
   private readonly dialogService = inject(DialogService);
   private readonly roomMembersService = inject(RoomMembersService);
@@ -135,6 +137,12 @@ export class ShareRoomComponent implements OnInit {
         this.roomName() + `.png`
       );
     }
+  }
+
+  /** Opens the menu as its button does. */
+  open() {
+    this.prepareQrBlob();
+    this.menuTrigger()?.openMenu();
   }
 
   /** The menu would otherwise close on Tab and lose its keyboard users. */

@@ -308,6 +308,7 @@
     "presentation-mode": "Modo de presentación",
     "account": "Mi cuenta",
     "templates": "Plantillas",
+    "start": "Empezar",
     "verify-mail-address": "Verificación del correo electrónico",
     "accept-invitation": "Aceptar invitación"
   },
@@ -708,5 +709,149 @@
     "invite": "Invitar",
     "user-not-found": "No se encontró ningún usuario con este nombre de usuario.",
     "role": "Rol"
+  },
+  "onboarding": {
+    "start": {
+      "creating": "Preparando tu sala …",
+      "error": "No se pudo preparar tu sala.",
+      "features": {
+        "live-feedback": {
+          "description": "Vigila el ritmo y la comprensión",
+          "title": "Retroalimentación en vivo"
+        },
+        "qna": {
+          "description": "Deja que todos opinen de forma anónima",
+          "title": "Preguntas y respuestas"
+        },
+        "quiz": {
+          "description": "Evalúa conocimientos y detecta lagunas",
+          "title": "Quiz"
+        },
+        "survey": {
+          "description": "Recoge opiniones y muestra los resultados en vivo",
+          "title": "Encuesta"
+        }
+      },
+      "heading": "¿Con qué te gustaría empezar?",
+      "retry": "Reintentar",
+      "room-name": "Mi sala",
+      "skip": "Omitir – empezar con una sala vacía",
+      "subheading": "Preparamos una sala para ti y te mostramos paso a paso cómo funciona. Después puedes probar todo lo demás en tu sala."
+    },
+    "tips": {
+      "close": "Cerrar",
+      "counter": "{{step}} de {{total}}",
+      "live-feedback": {
+        "back": {
+          "action": "Volver a la sala",
+          "body": "Así funciona la retroalimentación en vivo.",
+          "emphasis": "Encontrarás todas las demás funciones en tu sala.",
+          "title": "Ha llegado tu primer voto"
+        },
+        "open": {
+          "action": "Abrir retroalimentación en vivo",
+          "body": "Aquí los participantes te dan una impresión rápida del ritmo, la comprensión y más.",
+          "emphasis": "Ábrela para ponerla en marcha.",
+          "title": "Tu retroalimentación en vivo está lista"
+        },
+        "share": {
+          "action": "Abrir Compartir",
+          "body": "Escanea el código QR con tu móvil o abre el enlace en una ventana privada.",
+          "emphasis": "Emite tu voto: aparecerá aquí en vivo.",
+          "title": "Pruébalo como participante"
+        },
+        "start": {
+          "action": "Iniciar retroalimentación en vivo",
+          "body": "Mientras está detenida, los participantes no pueden votar.",
+          "emphasis": "Iníciala para que puedan dar su opinión.",
+          "title": "Inicia la retroalimentación en vivo"
+        }
+      },
+      "qna": {
+        "back": {
+          "action": "Volver a la sala",
+          "body": "Así funcionan las preguntas y respuestas.",
+          "emphasis": "Encontrarás todas las demás funciones en tu sala.",
+          "title": "Ha llegado tu primera publicación"
+        },
+        "open": {
+          "action": "Abrir Preguntas y respuestas",
+          "body": "Aquí los participantes publican sus preguntas y votan por ellas.",
+          "emphasis": "Ábrelas para ponerlas en marcha.",
+          "title": "Tus preguntas y respuestas están listas"
+        },
+        "share": {
+          "action": "Abrir Compartir",
+          "body": "Escanea el código QR con tu móvil o abre el enlace en una ventana privada.",
+          "emphasis": "Publica una pregunta: aparecerá aquí en vivo.",
+          "title": "Pruébalo como participante"
+        },
+        "start": {
+          "action": "Iniciar Preguntas y respuestas",
+          "body": "Mientras están detenidas, los participantes pueden leer pero no publicar.",
+          "emphasis": "Inícialas para que puedan preguntar.",
+          "title": "Inicia las preguntas y respuestas"
+        }
+      },
+      "quiz": {
+        "back": {
+          "action": "Volver a la sala",
+          "body": "Así funciona el quiz.",
+          "emphasis": "Encontrarás todas las demás funciones en tu sala.",
+          "title": "Ha llegado tu primera respuesta"
+        },
+        "open": {
+          "action": "Abrir quiz",
+          "body": "Hemos añadido algunas preguntas con respuestas correctas e incorrectas.",
+          "emphasis": "Abre la serie de preguntas para verlas.",
+          "title": "Tu quiz está listo"
+        },
+        "play": {
+          "action": "Iniciar contenido",
+          "body": "En un quiz en vivo, tú decides qué pregunta está abierta.",
+          "emphasis": "Iníciala para que los participantes puedan responder.",
+          "title": "Inicia la primera pregunta"
+        },
+        "share": {
+          "action": "Abrir Compartir",
+          "body": "Escanea el código QR con tu móvil o abre el enlace en una ventana privada.",
+          "emphasis": "Responde la pregunta: los resultados aparecerán aquí en vivo.",
+          "title": "Pruébalo como participante"
+        },
+        "start": {
+          "action": "Publicar",
+          "body": "Mientras está bloqueado, los participantes no pueden verlo.",
+          "emphasis": "Publícalo para que puedan participar.",
+          "title": "Publica el quiz"
+        }
+      },
+      "skip": "Omitir consejos",
+      "survey": {
+        "back": {
+          "action": "Volver a la sala",
+          "body": "Así funciona la encuesta.",
+          "emphasis": "Encontrarás todas las demás funciones en tu sala.",
+          "title": "Ha llegado tu primera respuesta"
+        },
+        "open": {
+          "action": "Abrir encuesta",
+          "body": "Hemos añadido algunas preguntas para que empieces.",
+          "emphasis": "Abre la serie de preguntas para verlas.",
+          "title": "Tu encuesta está lista"
+        },
+        "share": {
+          "action": "Abrir Compartir",
+          "body": "Escanea el código QR con tu móvil o abre el enlace en una ventana privada.",
+          "emphasis": "Responde una pregunta: los resultados aparecerán aquí en vivo.",
+          "title": "Pruébalo como participante"
+        },
+        "start": {
+          "action": "Publicar",
+          "body": "Mientras está bloqueada, los participantes no pueden verla.",
+          "emphasis": "Publícala para que puedan responder.",
+          "title": "Publica la encuesta"
+        }
+      }
+    }
   }
 }

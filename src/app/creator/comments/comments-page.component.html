@@ -69,6 +69,7 @@
         (toggleButtonClicked)="
           state() !== QnaState.Started ? enableComments() : pauseComments()
         "
+        [tipAnchor]="OnboardingAnchor.QNA_START"
       ></app-comment-settings-hint>
     }
     @if (isLoadingPosts()) {

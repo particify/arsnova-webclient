@@ -3,6 +3,7 @@ import {
   OnInit,
   inject,
   ChangeDetectionStrategy,
+  viewChild,
 } from '@angular/core';
 import { AuthenticationService } from '@app/core/services/http/authentication.service';
 import { Router } from '@angular/router';
@@ -35,7 +36,11 @@ import { ENVIRONMENT } from '@environments/environment-token';
 import { environment } from '@environments/environment';
 import { AnnouncementsButtonComponent } from '@app/standalone/announcements-button/announcements-button.component';
 import { Room, RoomByIdGql } from '@gql/generated/graphql';
-import { filter, map } from 'rxjs';
+import { filter, map, take } from 'rxjs';
+
+import { OnboardingAnchor } from '@app/core/models/onboarding';
+import { OnboardingAnchorDirective } from '@app/standalone/onboarding/onboarding-anchor.directive';
+import { OnboardingAnchorsService } from '@app/core/services/util/onboarding-anchors.service';
 
 @Component({
   selector: 'app-header',
@@ -65,6 +70,7 @@ import { filter, map } from 'rxjs';
     ShareRoomComponent,
     DevErrorIndicatorComponent,
     AnnouncementsButtonComponent,
+    OnboardingAnchorDirective,
   ],
 })
 export class HeaderComponent implements OnInit {
@@ -78,11 +84,35 @@ export class HeaderComponent implements OnInit {
   private pageTitleService = inject(PageTitleService);
   private env = inject<typeof environment>(ENVIRONMENT);
   private readonly roomById = inject(RoomByIdGql);
+  private readonly onboardingAnchors = inject(OnboardingAnchorsService);
 
   auth?: AuthenticatedUser;
 
   role?: UserRole;
   UserRole: typeof UserRole = UserRole;
+  OnboardingAnchor = OnboardingAnchor;
+
+  private readonly roomMenuTrigger =
+    viewChild<MatMenuTrigger>('roomMenuTrigger');
+  private readonly roomMenuShare =
+    viewChild<ShareRoomComponent>('roomMenuShare');
+
+  /** On narrow screens, sharing is in the room menu, so a tip opens both. */
+  readonly openShareFromRoomMenu = () => {
+    const trigger = this.roomMenuTrigger();
+    if (!trigger) {
+      return;
+    }
+    trigger.menuOpened
+      .pipe(take(1))
+      .subscribe(() => this.roomMenuShare()?.open());
+    trigger.openMenu();
+  };
+
+  /** Opening the room menu is not sharing yet, choosing Share in it is. */
+  shareOpenedFromRoomMenu() {
+    this.onboardingAnchors.notifyClick(OnboardingAnchor.SHARE);
+  }
 
   isRoom = false;
   isPreview = false;

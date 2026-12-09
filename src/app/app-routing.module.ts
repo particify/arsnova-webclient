@@ -28,6 +28,7 @@ import { FocusModeService } from './creator/_services/focus-mode.service';
 import { ContentCarouselService } from './core/services/util/content-carousel.service';
 import { VerifyUserComponent } from '@app/standalone/verify-user/verify-user.component';
 import { VerifyUserInvitationComponent } from '@app/standalone/verify-user-invitation/verify-user-invitation.component';
+import { StartPageComponent } from '@app/standalone/onboarding/start-page/start-page.component';
 
 const routes: Routes = [
   {
@@ -101,6 +102,14 @@ const routes: Routes = [
       data: {
         showFooterLinks: true,
       },
+    },
+  },
+  {
+    path: 'start',
+    component: StartPageComponent,
+    title: 'start',
+    data: {
+      showFooterLinks: true,
     },
   },
   {

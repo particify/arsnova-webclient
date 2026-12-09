@@ -1,0 +1,45 @@
+<div
+  class="tip"
+  [class]="'arrow-' + arrow()"
+  role="region"
+  [attr.aria-labelledby]="id + '-title'"
+  [attr.aria-describedby]="id + '-body'"
+  data-testid="onboarding-tip"
+  (keydown.escape)="dismiss.emit()"
+>
+  <div class="arrow"></div>
+  <div class="header">
+    <span class="icon" aria-hidden="true">
+      <mat-icon>{{ tip().icon }}</mat-icon>
+    </span>
+    <span class="title" [id]="id + '-title'">{{
+      textKey() + '.title' | transloco
+    }}</span>
+    <span class="counter">{{
+      'onboarding.tips.counter'
+        | transloco: { step: tip().number, total: tip().total }
+    }}</span>
+  </div>
+  <p class="body" [id]="id + '-body'">
+    {{ textKey() + '.body' | transloco }}
+    <strong>{{ textKey() + '.emphasis' | transloco }}</strong>
+  </p>
+  <div class="actions">
+    <button
+      mat-button
+      class="secondary-action"
+      (click)="dismiss.emit()"
+      data-testid="onboarding-tip-dismiss"
+    >
+      {{ dismissKey() | transloco }}
+    </button>
+    <button
+      mat-button
+      class="main-action"
+      (click)="action.emit()"
+      data-testid="onboarding-tip-action"
+    >
+      {{ textKey() + '.action' | transloco }}
+    </button>
+  </div>
+</div>

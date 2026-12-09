@@ -889,6 +889,31 @@ mat-card {
   color: var(--on-surface-light);
 }
 
+// Onboarding
+// The tip's target lives in other components, so it is marked from here.
+
+.onboarding-target {
+  animation: onboarding-target-pulse 900ms ease-out 1;
+  outline: 2px solid var(--palette-primary-500);
+  outline-offset: 2px;
+}
+
+@keyframes onboarding-target-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(var(--palette-primary-500-no-rgb), 0.5);
+  }
+
+  100% {
+    box-shadow: 0 0 0 12px rgb(var(--palette-primary-500-no-rgb), 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onboarding-target {
+    animation: none;
+  }
+}
+
 // Snackbar
 
 .mat-mdc-snack-bar-container {

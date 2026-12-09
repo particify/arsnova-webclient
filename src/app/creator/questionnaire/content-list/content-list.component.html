@@ -156,6 +156,11 @@
                               'creator.content.start-content' | transloco
                             "
                             [attr.data-testid]="'start-content-' + i"
+                            [appOnboardingAnchor]="
+                              content.id === firstAnswerableContentId()
+                                ? OnboardingAnchor.SERIES_PLAY
+                                : undefined
+                            "
                           >
                             <mat-icon>play_arrow</mat-icon>
                           </button>

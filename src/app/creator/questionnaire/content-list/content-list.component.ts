@@ -82,6 +82,8 @@ import { filter, map, Observable, of, switchMap } from 'rxjs';
 import { RESULT_REGISTRY } from '@app/standalone/content-results/result-registry';
 import { CountdownTimerComponent } from '@app/standalone/countdown-timer/countdown-timer.component';
 import { ServerTimeService } from '@app/core/services/util/server-time.service';
+import { OnboardingAnchor } from '@app/core/models/onboarding';
+import { OnboardingAnchorDirective } from '@app/standalone/onboarding/onboarding-anchor.directive';
 import {
   AnsweringRound,
   answeringEndDate,
@@ -124,6 +126,7 @@ import {
     A11yRenderedBodyPipe,
     TranslocoPipe,
     CountdownTimerComponent,
+    OnboardingAnchorDirective,
   ],
 })
 export class ContentListComponent extends DragDropBaseComponent<CreatorContentDetailsFragment> {
@@ -214,6 +217,12 @@ export class ContentListComponent extends DragDropBaseComponent<CreatorContentDe
     return this.contents().find((c) => c.id === id)?.position ?? undefined;
   });
 
+  /** The content an onboarding tip suggests starting first. */
+  readonly firstAnswerableContentId = computed(
+    () =>
+      this.contents().find((c) => c.formatData.format !== ContentType.Slide)?.id
+  );
+
   contentTypes: string[] = Object.values(ContentType);
 
   activeMenuIndex?: number;
@@ -221,6 +230,7 @@ export class ContentListComponent extends DragDropBaseComponent<CreatorContentDe
   markdownFeatureset = MarkdownFeatureset.MINIMUM;
 
   ContentType: typeof ContentType = ContentType;
+  OnboardingAnchor = OnboardingAnchor;
   QuestionnaireType = QuestionnaireType;
   readonly formatsWithBannableAnswers = [
     ContentType.ShortAnswer,

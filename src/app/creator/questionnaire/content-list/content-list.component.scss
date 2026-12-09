@@ -75,6 +75,11 @@ $item-height: 90px;
   @include show-button-bar;
 }
 
+// An onboarding tip pointing into the bar would otherwise lose its target.
+.button-bar:has(.onboarding-target) {
+  @include show-button-bar;
+}
+
 @media (hover: none) {
   * > .button-bar {
     @include show-button-bar;

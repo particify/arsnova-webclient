@@ -55,6 +55,7 @@
           </div>
           <app-loading-button
             id="toggle-button"
+            [appOnboardingAnchor]="OnboardingAnchor.LIVE_FEEDBACK_TOGGLE"
             class="bottom-button"
             [name]="isEnabled ? 'creator.survey.stop' : 'creator.survey.start'"
             (clicked)="toggle()"

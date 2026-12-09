@@ -3,6 +3,7 @@
     mat-menu-item
     [matMenuTriggerFor]="shareMenu"
     (click)="prepareQrBlob()"
+    (menuOpened)="opened.emit()"
   >
     <mat-icon>share</mat-icon>
     <span>{{ 'share.share' | transloco }}</span>
@@ -13,6 +14,7 @@
     mat-button
     [matMenuTriggerFor]="shareMenu"
     (click)="prepareQrBlob()"
+    (menuOpened)="opened.emit()"
   >
     <mat-icon>share</mat-icon>
     {{ 'share.share' | transloco }}

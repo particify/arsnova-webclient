@@ -1,0 +1,6 @@
+mutation CreateOnboardingRoom($input: CreateOnboardingRoomInput!) {
+  createOnboardingRoom(input: $input) {
+    id
+    shortId
+  }
+}

@@ -1,0 +1,11 @@
+<ng-template #tipTemplate>
+  @let _shown = shown();
+  @if (_shown) {
+    <app-onboarding-tip
+      [tip]="_shown.tip"
+      [arrow]="arrow()"
+      (action)="act()"
+      (dismiss)="dismiss()"
+    ></app-onboarding-tip>
+  }
+</ng-template>
