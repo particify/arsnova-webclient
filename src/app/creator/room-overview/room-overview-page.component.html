@@ -14,7 +14,10 @@
   } @else if (room()) {
     <div class="overview-container">
       @if (description()) {
-        <app-expandable-card [autoExpand]="expandDescription">
+        <app-expandable-card
+          [autoExpand]="expandDescription"
+          [fullWidth]="true"
+        >
           <app-rendered-text
             [rawText]="description()"
             [renderedText]="descriptionRendered()"

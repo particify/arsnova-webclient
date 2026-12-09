@@ -2,6 +2,7 @@
   class="description-card"
   [class.expandable-card]="isExpandable"
   [class.expanded]="expanded()"
+  [class.full-width]="fullWidth()"
   [ngStyle]="{
     height: isExpandable && !expanded() ? COLLAPSED_HEIGHT + 'px' : 'unset',
   }"

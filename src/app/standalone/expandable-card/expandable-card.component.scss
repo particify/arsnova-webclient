@@ -8,6 +8,10 @@
   user-select: none;
   padding: 0 $spacing-2;
   overflow: hidden;
+
+  &.full-width {
+    max-width: 100%;
+  }
 }
 
 .expandable-card {
