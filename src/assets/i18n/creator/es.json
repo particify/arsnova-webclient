@@ -510,7 +510,17 @@
     "save": "Guardar",
     "cancel": "Cancelar",
     "options": "Opciones",
-    "changes-saved": "Tus cambios han sido guardados."
+    "changes-saved": "Tus cambios han sido guardados.",
+    "a11y-create": "Crear un anuncio",
+    "a11y-delete": "Elimina el anuncio «{{title}}»",
+    "a11y-edit": "Editar el anuncio «{{title}}»",
+    "create-announcement": "Crear un anuncio",
+    "edit-announcement": "Editar anuncio",
+    "published": "Tu anuncio ya se ha publicado.",
+    "show-all": "Mostrar todo ({{count}})",
+    "show-less": "Mostrar menos",
+    "show-more": "Ver más",
+    "publish": "Publique"
   },
   "templates": {
     "create-template": "Crear plantilla",

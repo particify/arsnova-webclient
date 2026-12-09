@@ -470,7 +470,17 @@
     "cancel": "Annulla",
     "options": "Opzioni",
     "changes-saved": "Le modifiche sono state salvate.",
-    "edit": "Modifica"
+    "edit": "Modifica",
+    "a11y-create": "Crea un annuncio",
+    "a11y-delete": "Elimina l’annuncio “{{title}}”",
+    "a11y-edit": "Modifica l’annuncio “{{title}}”",
+    "create-announcement": "Crea un annuncio",
+    "edit-announcement": "Modifica l'annuncio",
+    "published": "Il tuo annuncio è stato pubblicato.",
+    "show-all": "Mostra tutto ({{count}})",
+    "show-less": "Mostra meno",
+    "show-more": "Mostra altro",
+    "publish": "Pubblicare"
   },
   "templates": {
     "create-template": "Crea un modello",

@@ -510,7 +510,17 @@
     "enter-body": "Saisissez votre contenu ici",
     "create": "Créer",
     "title": "Titre",
-    "body": "Texte"
+    "body": "Texte",
+    "a11y-create": "Créer une annonce",
+    "a11y-delete": "Supprime l'annonce «{{title}}»",
+    "a11y-edit": "Modifier l'annonce «{{title}}»",
+    "create-announcement": "Créer une annonce",
+    "edit-announcement": "Modifier l'annonce",
+    "published": "L'annonce a été publiée.",
+    "show-all": "Tout afficher ({{count}})",
+    "show-less": "Afficher moins",
+    "show-more": "En savoir plus",
+    "publish": "Publier"
   },
   "templates": {
     "create-template": "Créer un modèle",
