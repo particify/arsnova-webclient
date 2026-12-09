@@ -1328,17 +1328,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fontsource/material-symbols-outlined@npm:5.3.9":
-  version: 5.3.9
-  resolution: "@fontsource/material-symbols-outlined@npm:5.3.9"
-  checksum: 10c0/8c5031a4ec3930ef67045f4cfe3a71ea924b325c21835e782cf803a66aa0bb391125288dd05988fc8af47ced7010b4335127c5f36d2c84bee6837542a6c7f059
+"@fontsource/material-symbols-outlined@npm:5.3.12":
+  version: 5.3.12
+  resolution: "@fontsource/material-symbols-outlined@npm:5.3.12"
+  checksum: 10c0/ee477b1031060303bdd89c5d3c898e0ac273355497ae698a35e8e62082bf341ab615d0ca5a1ba731b0595cce24015b6ab84d4ae94ebcf066d9b1395bafed648c
   languageName: node
   linkType: hard
 
-"@fontsource/roboto@npm:5.3.0":
-  version: 5.3.0
-  resolution: "@fontsource/roboto@npm:5.3.0"
-  checksum: 10c0/68420d2c669ba05f0ea466343151c6d2efff85b05cedbf0f990c58635d86035cae5e7c4904db9abc7b9fd21c5ad179788243ec9dff0c30dfab90679ae2d226f9
+"@fontsource/roboto@npm:5.3.1":
+  version: 5.3.1
+  resolution: "@fontsource/roboto@npm:5.3.1"
+  checksum: 10c0/f16d810cf234b42fe5de8663bb81bb4629b7714d6dd9fdb6ce1e363645b2a419eb52ae3a18e526248f979845a11e306610dc575a0e4e04b8bc6eabac91954d46
   languageName: node
   linkType: hard
 
@@ -5430,8 +5430,8 @@ __metadata:
     "@angular/service-worker": "npm:22.3.2"
     "@apollo/client": "npm:4.3.9"
     "@eslint/js": "npm:10.0.1"
-    "@fontsource/material-symbols-outlined": "npm:5.3.9"
-    "@fontsource/roboto": "npm:5.3.0"
+    "@fontsource/material-symbols-outlined": "npm:5.3.12"
+    "@fontsource/roboto": "npm:5.3.1"
     "@graphql-codegen/add": "npm:8.0.0"
     "@graphql-codegen/cli": "npm:8.0.0"
     "@graphql-codegen/introspection": "npm:7.0.0"
