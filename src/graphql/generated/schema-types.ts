@@ -2087,6 +2087,7 @@ export type TemplateLanguageCount = {
 
 export type TemplateLicense = {
   __typename?: 'TemplateLicense';
+  attributionRequired: Scalars['Boolean']['output'];
   id: Scalars['ID']['output'];
   name: Scalars['String']['output'];
   url?: Maybe<Scalars['String']['output']>;

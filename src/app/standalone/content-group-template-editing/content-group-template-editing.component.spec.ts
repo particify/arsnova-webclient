@@ -19,18 +19,21 @@ import { ContentGroupTemplateEditingComponent } from './content-group-template-e
 describe('ContentGroupTemplateEditingComponent', () => {
   const CC0 = {
     __typename: 'TemplateLicense' as const,
+    attributionRequired: false,
     id: 'CC0-1.0',
     name: 'CC0 1.0',
     url: null,
   };
   const CC_BY = {
     __typename: 'TemplateLicense' as const,
+    attributionRequired: true,
     id: 'CC-BY-4.0',
     name: 'CC BY 4.0',
     url: null,
   };
   const RETIRED = {
     __typename: 'TemplateLicense' as const,
+    attributionRequired: true,
     id: 'RETIRED-1.0',
     name: 'Retired',
     url: null,
@@ -117,7 +120,7 @@ describe('ContentGroupTemplateEditingComponent', () => {
     const licenses$ = new Subject<unknown>();
     const fixture = setUp({ license: null }, undefined, licenses$, true);
     const element: HTMLElement = fixture.nativeElement;
-    // Only the public domain licence makes the attribution optional.
+    // Only a licence asking for no credit makes the attribution optional.
     expect(element.textContent).not.toContain('templates.optional');
     licenses$.next({ data: { templateLicenses: [CC_BY, CC0] } });
     fixture.detectChanges();
@@ -138,6 +141,23 @@ describe('ContentGroupTemplateEditingComponent', () => {
     component.published.set(true);
     expect(component.prepareTemplate().licenseId).toBe(CC0.id);
     expect(component.isAttributionOptional()).toBeTrue();
+  });
+
+  it('makes the attribution optional by the licence asking for no credit', () => {
+    const noCredit = {
+      ...CC0,
+      id: 'NO-CREDIT',
+      name: 'No credit',
+    };
+    const component = setUp(
+      undefined,
+      undefined,
+      of({ data: { templateLicenses: [CC_BY, noCredit] } })
+    ).componentInstance;
+    component.updateLicense(noCredit.id);
+    expect(component.isAttributionOptional()).toBeTrue();
+    component.updateLicense(CC_BY.id);
+    expect(component.isAttributionOptional()).toBeFalse();
   });
 
   it('sends no licence while unpublished', () => {

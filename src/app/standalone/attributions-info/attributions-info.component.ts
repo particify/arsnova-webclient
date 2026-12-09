@@ -23,17 +23,25 @@ export interface ContentAttributionItem {
   upstream: UpstreamAttributionItem[];
 }
 
+interface LicensedCredit {
+  license?: { attributionRequired: boolean } | null;
+}
+
+/** Whether the licence of a content, or of a template it is based on, asks for credit. */
+export function requiresAttribution(credit: LicensedCredit): boolean {
+  return !!credit.license?.attributionRequired;
+}
+
 /**
- * Contents copied from a template without a licence credit nobody, as in v3,
- * unless a template further up the chain had one. CC0 still counts.
+ * Contents copied from a template credit someone only if its licence, or the
+ * licence of a template further up the chain, asks for it.
  */
-export function isLicensedAttribution(attribution: {
-  license?: unknown;
-  upstreamAttributions: { license?: unknown }[];
-}): boolean {
+export function isLicensedAttribution(
+  attribution: LicensedCredit & { upstreamAttributions: LicensedCredit[] }
+): boolean {
   return (
-    !!attribution.license ||
-    attribution.upstreamAttributions.some((upstream) => !!upstream.license)
+    requiresAttribution(attribution) ||
+    attribution.upstreamAttributions.some(requiresAttribution)
   );
 }
 
@@ -98,10 +106,10 @@ export class AttributionsInfoComponent {
         contentId: a.contentId,
         contentNumber: contentIds.indexOf(a.contentId) + 1,
         licenseName: a.license?.name,
-        // As for the contents themselves, a template without a licence
-        // credits nobody.
+        // As for the contents themselves, only a licence asking for it
+        // credits a template.
         upstream: a.upstreamAttributions
-          .filter((u) => !!u.license)
+          .filter(requiresAttribution)
           .map((u) => ({
             attribution: u.attribution,
             licenseName: u.license?.name,

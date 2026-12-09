@@ -31,7 +31,7 @@ import {
 import { TranslocoService } from '@jsverse/transloco';
 import { map } from 'rxjs';
 
-/** The only licence that does not require an attribution. */
+/** Selected by default, as it asks the least of whoever uses the template. */
 const PUBLIC_DOMAIN_LICENSE_ID = 'CC0-1.0';
 
 export interface TemplateFormValue {
@@ -159,7 +159,9 @@ export class ContentGroupTemplateEditingComponent
   }
 
   isAttributionOptional(): boolean {
-    return this.selectedLicense() === PUBLIC_DOMAIN_LICENSE_ID;
+    const id = this.selectedLicense();
+    const license = this.licenses().find((l) => l.id === id);
+    return !!license && !license.attributionRequired;
   }
 
   replaceDots(key: string): string {

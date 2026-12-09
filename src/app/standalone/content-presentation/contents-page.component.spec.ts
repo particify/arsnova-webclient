@@ -69,7 +69,12 @@ describe('ContentsPageComponent', () => {
 
   function attributionsResult(
     contentIds: string[],
-    license: { id: string; name: string } | null = {
+    license: {
+      attributionRequired: boolean;
+      id: string;
+      name: string;
+    } | null = {
+      attributionRequired: true,
       id: 'CC-BY-4.0',
       name: 'CC BY 4.0',
     }
@@ -421,6 +426,19 @@ describe('ContentsPageComponent', () => {
 
     it('is left out for contents copied without a licence', () => {
       setUp(questionnaire(), attributionsResult(['c-1'], null));
+
+      expect(component.stepCount()).toBe(3);
+    });
+
+    it('is left out for contents under a licence asking for no credit', () => {
+      setUp(
+        questionnaire(),
+        attributionsResult(['c-1'], {
+          attributionRequired: false,
+          id: 'CC0-1.0',
+          name: 'CC0 1.0',
+        })
+      );
 
       expect(component.stepCount()).toBe(3);
     });

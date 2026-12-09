@@ -7244,6 +7244,7 @@ export type SetRoomUserAliasMutation = {
 
 export type TemplateLicenseFragment = {
   __typename: 'TemplateLicense';
+  attributionRequired: boolean;
   id: string;
   name: string;
   url: string | null;
@@ -7271,6 +7272,7 @@ export type TemplateDetailsFragment = {
   questionnaireType: Types.QuestionnaireType;
   license: {
     __typename: 'TemplateLicense';
+    attributionRequired: boolean;
     id: string;
     name: string;
     url: string | null;
@@ -7310,6 +7312,7 @@ export type PublishedTemplatesQuery = {
         questionnaireType: Types.QuestionnaireType;
         license: {
           __typename: 'TemplateLicense';
+          attributionRequired: boolean;
           id: string;
           name: string;
           url: string | null;
@@ -7358,6 +7361,7 @@ export type CurrentUserTemplatesQuery = {
         questionnaireType: Types.QuestionnaireType;
         license: {
           __typename: 'TemplateLicense';
+          attributionRequired: boolean;
           id: string;
           name: string;
           url: string | null;
@@ -7400,6 +7404,7 @@ export type TemplateByIdQuery = {
     questionnaireType: Types.QuestionnaireType;
     license: {
       __typename: 'TemplateLicense';
+      attributionRequired: boolean;
       id: string;
       name: string;
       url: string | null;
@@ -7425,6 +7430,7 @@ export type TemplateContentAttributionsByQuestionnaireIdQuery = {
     templateId: string;
     license: {
       __typename: 'TemplateLicense';
+      attributionRequired: boolean;
       id: string;
       name: string;
       url: string | null;
@@ -7435,6 +7441,7 @@ export type TemplateContentAttributionsByQuestionnaireIdQuery = {
       templateId: string;
       license: {
         __typename: 'TemplateLicense';
+        attributionRequired: boolean;
         id: string;
         name: string;
         url: string | null;
@@ -7448,6 +7455,7 @@ export type TemplateLicensesQueryVariables = Exact<{ [key: string]: never }>;
 export type TemplateLicensesQuery = {
   templateLicenses: Array<{
     __typename: 'TemplateLicense';
+    attributionRequired: boolean;
     id: string;
     name: string;
     url: string | null;
@@ -7528,6 +7536,7 @@ export type CreateTemplateFromQuestionnaireMutation = {
     questionnaireType: Types.QuestionnaireType;
     license: {
       __typename: 'TemplateLicense';
+      attributionRequired: boolean;
       id: string;
       name: string;
       url: string | null;
@@ -7567,6 +7576,7 @@ export type UpdateTemplateMutation = {
     questionnaireType: Types.QuestionnaireType;
     license: {
       __typename: 'TemplateLicense';
+      attributionRequired: boolean;
       id: string;
       name: string;
       url: string | null;
@@ -8236,6 +8246,7 @@ export const RoomMemberFragmentDoc = gql`
 `;
 export const TemplateLicenseFragmentDoc = gql`
   fragment TemplateLicense on TemplateLicense {
+    attributionRequired
     id
     name
     url

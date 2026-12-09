@@ -40,12 +40,14 @@ describe('CreateContentGroupTemplateComponent', () => {
   };
   const CC0 = {
     __typename: 'TemplateLicense' as const,
+    attributionRequired: false,
     id: 'CC0-1.0',
     name: 'CC0 1.0',
     url: null,
   };
   const CC_BY = {
     __typename: 'TemplateLicense' as const,
+    attributionRequired: true,
     id: 'CC-BY-4.0',
     name: 'CC BY 4.0',
     url: null,

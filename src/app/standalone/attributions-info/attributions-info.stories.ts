@@ -31,19 +31,31 @@ const attributionsMock = {
             contentId: 'content1',
             templateId: 'template1',
             attribution: 'Albert Einstein',
-            license: { id: 'CC0-1.0', name: 'CC0 1.0' },
+            license: {
+              attributionRequired: false,
+              id: 'CC0-1.0',
+              name: 'CC0 1.0',
+            },
             upstreamAttributions: [],
           },
           {
             contentId: 'content3',
             templateId: 'template1',
             attribution: null,
-            license: { id: 'CC-BY-4.0', name: 'CC BY 4.0' },
+            license: {
+              attributionRequired: true,
+              id: 'CC-BY-4.0',
+              name: 'CC BY 4.0',
+            },
             upstreamAttributions: [
               {
                 templateId: 'template0',
                 attribution: 'Marie Curie',
-                license: { id: 'CC-BY-4.0', name: 'CC BY 4.0' },
+                license: {
+                  attributionRequired: true,
+                  id: 'CC-BY-4.0',
+                  name: 'CC BY 4.0',
+                },
               },
             ],
           },

@@ -859,7 +859,7 @@ export class QuestionnairePageComponent {
     }
   ): string | undefined {
     const license = credit.license;
-    if (!license || license.id === 'CC0-1.0') {
+    if (!license?.attributionRequired) {
       return;
     }
     return this.translateService.translate(key, {

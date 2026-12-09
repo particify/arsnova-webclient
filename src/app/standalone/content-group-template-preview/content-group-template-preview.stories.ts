@@ -34,6 +34,7 @@ const templateByIdGqlMock = {
           description: 'This is a description.',
           language: 'en',
           license: {
+            attributionRequired: true,
             id: 'CC-BY-4.0',
             name: 'CC BY 4.0',
             url: 'https://creativecommons.org/licenses/by/4.0/',

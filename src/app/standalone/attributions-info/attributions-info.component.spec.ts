@@ -36,12 +36,20 @@ describe('AttributionsInfoComponent', () => {
               contentId: 'c-3',
               templateId: 't-1',
               attribution: 'Ada Lovelace',
-              license: { id: 'CC-BY-4.0', name: 'CC BY 4.0' },
+              license: {
+                attributionRequired: true,
+                id: 'CC-BY-4.0',
+                name: 'CC BY 4.0',
+              },
               upstreamAttributions: [
                 {
                   templateId: 't-0',
                   attribution: 'Grace Hopper',
-                  license: { id: 'CC-BY-4.0', name: 'CC BY 4.0' },
+                  license: {
+                    attributionRequired: true,
+                    id: 'CC-BY-4.0',
+                    name: 'CC BY 4.0',
+                  },
                 },
                 {
                   templateId: 't-00',
@@ -54,7 +62,22 @@ describe('AttributionsInfoComponent', () => {
               contentId: 'c-1',
               templateId: 't-1',
               attribution: null,
-              license: { id: 'CC0-1.0', name: 'CC0 1.0' },
+              license: {
+                attributionRequired: true,
+                id: 'CC-BY-4.0',
+                name: 'CC BY 4.0',
+              },
+              upstreamAttributions: [],
+            },
+            {
+              contentId: 'c-4',
+              templateId: 't-3',
+              attribution: 'Ada Lovelace',
+              license: {
+                attributionRequired: false,
+                id: 'CC0-1.0',
+                name: 'CC0 1.0',
+              },
               upstreamAttributions: [],
             },
             {
@@ -70,7 +93,11 @@ describe('AttributionsInfoComponent', () => {
               contentId: 'c-gone',
               templateId: 't-1',
               attribution: 'Ada Lovelace',
-              license: { id: 'CC-BY-4.0', name: 'CC BY 4.0' },
+              license: {
+                attributionRequired: true,
+                id: 'CC-BY-4.0',
+                name: 'CC BY 4.0',
+              },
               upstreamAttributions: [],
             },
           ],
@@ -78,7 +105,7 @@ describe('AttributionsInfoComponent', () => {
       }),
     } as never);
     contents$ = new BehaviorSubject<unknown>(
-      contentsResult(['c-1', 'c-2', 'c-3'])
+      contentsResult(['c-1', 'c-2', 'c-3', 'c-4'])
     );
     const contentsGql = jasmine.createSpyObj('ContentsGql', ['watch']);
     contentsGql.watch.and.returnValue({ valueChanges: contents$ });
@@ -115,7 +142,7 @@ describe('AttributionsInfoComponent', () => {
         attribution: null,
         contentId: 'c-1',
         contentNumber: 1,
-        licenseName: 'CC0 1.0',
+        licenseName: 'CC BY 4.0',
         upstream: [],
       },
       {
@@ -130,6 +157,10 @@ describe('AttributionsInfoComponent', () => {
 
   it('lists no content copied from a template without a licence', () => {
     expect(component.items().map((i) => i.contentId)).not.toContain('c-2');
+  });
+
+  it('lists no content under a licence asking for no credit', () => {
+    expect(component.items().map((i) => i.contentId)).not.toContain('c-4');
   });
 
   it('renumbers the attributions when contents move', () => {
