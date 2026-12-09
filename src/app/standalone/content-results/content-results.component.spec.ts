@@ -2,7 +2,7 @@ import { PresentationService } from '@app/core/services/util/presentation.servic
 import { ThemeService } from '@app/core/theme/theme.service';
 import { ChoiceResultsComponent } from '@app/standalone/content-results/choice-results/choice-results.component';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { BehaviorSubject, of } from 'rxjs';
+import { BehaviorSubject, Observable, of, Subject } from 'rxjs';
 import { getTranslocoModule } from '@testing/transloco-testing.module';
 import { configureTestModule } from '@testing/test.setup';
 import {
@@ -144,6 +144,8 @@ describe('ContentResultsComponent', () => {
     showCorrect?: boolean;
     rounds?: Partial<Round>[];
     settings?: UserUiSettings;
+    /** The user's stored settings, which load at once unless given. */
+    storedSettings$?: Observable<unknown>;
   }
 
   /**
@@ -172,7 +174,9 @@ describe('ContentResultsComponent', () => {
       [
         {
           provide: CurrentUserWithSettingsGql,
-          useValue: { fetch: () => of({ data: {} }) },
+          useValue: {
+            fetch: () => options.storedSettings$ ?? of({ data: {} }),
+          },
         },
         {
           provide: QuestionnaireRoundsByContentIdGql,
@@ -351,6 +355,43 @@ describe('ContentResultsComponent', () => {
       activate();
 
       expect(contentResultsService.resultsVisible()).toBeTrue();
+    });
+
+    describe('with settings loading late', () => {
+      let storedSettings$: Subject<unknown>;
+
+      function loadSettings() {
+        storedSettings$.next({
+          data: {
+            currentUser: {
+              uiSettings: { showContentResultsDirectly: false },
+            },
+          },
+        });
+        fixture.detectChanges();
+      }
+
+      beforeEach(() => {
+        storedSettings$ = new Subject();
+        setUp({ storedSettings$ });
+        fixture.componentRef.setInput('directShow', true);
+        activate();
+      });
+
+      it('shows the results the view asks for once they arrived', () => {
+        loadSettings();
+
+        expect(contentResultsService.resultsVisible()).toBeTrue();
+      });
+
+      it('leaves a later toggle alone when they arrive again', () => {
+        loadSettings();
+        expect(contentResultsService.resultsVisible()).toBeTrue();
+        component.toggleAnswers();
+        loadSettings();
+
+        expect(contentResultsService.resultsVisible()).toBeFalse();
+      });
     });
 
     it('starts over with the settings once the content is active again', () => {

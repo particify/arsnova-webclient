@@ -27,11 +27,13 @@ export class ContentResultsService {
         )
       )
   );
-  private readonly _resultsVisible = linkedSignal(
+  /** Only a changed value resets the visibility, not a reloaded object. */
+  private readonly showDirectly = computed(
     () => this.settings()?.showContentResultsDirectly ?? false
   );
-  private readonly _correctResultsVisible = linkedSignal(
-    () => this.settings()?.showContentResultsDirectly ?? false
+  private readonly _resultsVisible = linkedSignal(() => this.showDirectly());
+  private readonly _correctResultsVisible = linkedSignal(() =>
+    this.showDirectly()
   );
   private readonly _activeWordcloudVisualization = signal<string>(
     VisualizationType.WORDCLOUD
@@ -40,6 +42,8 @@ export class ContentResultsService {
     Record<string, string[]>
   >({});
 
+  /** A view's own default must wait for this, or the settings replace it. */
+  readonly settingsLoaded = computed(() => !!this.settings());
   readonly resultsVisible = computed(() => this._resultsVisible());
   readonly correctResultsVisible = computed(() =>
     this._correctResultsVisible()

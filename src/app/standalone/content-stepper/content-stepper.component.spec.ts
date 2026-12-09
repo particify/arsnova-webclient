@@ -30,10 +30,11 @@ describe('ContentStepperComponent', () => {
       set: { template: '' },
     });
 
-    contentResultsService = jasmine.createSpyObj('ContentResultsService', [
-      'setResultsVisible',
-      'setCorrectResultsVisible',
-    ]);
+    contentResultsService = jasmine.createSpyObj(
+      'ContentResultsService',
+      ['setResultsVisible', 'setCorrectResultsVisible'],
+      { settingsLoaded: () => true }
+    );
 
     const unanswered = { watch: () => ({ valueChanges: NEVER }) };
 
