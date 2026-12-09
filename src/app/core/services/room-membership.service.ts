@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpHeaders } from '@angular/common/http';
-import { BehaviorSubject, Observable, of } from 'rxjs';
+import { BehaviorSubject, merge, Observable, of } from 'rxjs';
 import {
   first,
   map,
@@ -60,8 +60,10 @@ export class RoomMembershipService extends AbstractHttpService<Membership> {
         .on<any>('RoomDeleted')
         .pipe(takeUntil(authChanged$))
         .subscribe(() => this.loadMemberships(auth.userId));
-      this.eventService
-        .on<any>('RoomCreated')
+      merge(
+        this.eventService.on<any>('RoomCreated'),
+        this.eventService.on<any>('OnboardingRoomCreated')
+      )
         .pipe(takeUntil(authChanged$))
         .subscribe((e) => this.addOwnership(e.id, e.shortId));
       this.eventService

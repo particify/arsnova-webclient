@@ -5,7 +5,7 @@ import { MatCard } from '@angular/material/card';
 import { MatRipple } from '@angular/material/core';
 import { MatIcon } from '@angular/material/icon';
 import { Router } from '@angular/router';
-import { RoomCreated } from '@app/core/models/events/room-created';
+import { OnboardingRoomCreated } from '@app/core/models/events/onboarding-room-created';
 import {
   availableOnboardingFeatures,
   ONBOARDING_FEATURE_ICONS,
@@ -144,7 +144,7 @@ export class StartPageComponent {
 
   private openRoom(room: CreatedRoom, choice: StartChoice) {
     this.creating.set(false);
-    const event = new RoomCreated(room.id, room.shortId);
+    const event = new OnboardingRoomCreated(room.id, room.shortId, choice);
     this.eventService.broadcast(event.type, event.payload);
     if (choice !== null) {
       this.onboardingService.start(room.id, choice);
