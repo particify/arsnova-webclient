@@ -20,6 +20,7 @@ import { MatIcon } from '@angular/material/icon';
 })
 export class ExpandableCardComponent implements AfterViewInit {
   autoExpand = input<boolean>(false);
+  fullWidth = input<boolean>(false);
   expanded = linkedSignal(() => this.autoExpand());
   isExpandable = true;
   isLoading = true;
