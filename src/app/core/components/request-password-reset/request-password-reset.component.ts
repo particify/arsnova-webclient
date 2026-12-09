@@ -102,14 +102,12 @@ export class RequestPasswordResetComponent
               );
               this.router.navigate(['password-reset', this.username]);
             } else {
-              const msg = this.translationService.translate(
-                'password-reset.request-failed'
-              );
-              this.notificationService.showAdvanced(
-                msg,
-                AdvancedSnackBarTypes.FAILED
-              );
+              this.showRequestFailed();
             }
+          },
+          error: () => {
+            this.enableForm();
+            this.showRequestFailed();
           },
         });
     } else {
@@ -117,5 +115,12 @@ export class RequestPasswordResetComponent
       const msg = this.translationService.translate('login.input-incorrect');
       this.notificationService.showAdvanced(msg, AdvancedSnackBarTypes.WARNING);
     }
+  }
+
+  private showRequestFailed() {
+    const msg = this.translationService.translate(
+      'password-reset.request-failed'
+    );
+    this.notificationService.showAdvanced(msg, AdvancedSnackBarTypes.FAILED);
   }
 }

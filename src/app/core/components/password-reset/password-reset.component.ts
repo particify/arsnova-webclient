@@ -128,32 +128,28 @@ export class PasswordResetComponent extends FormComponent implements OnInit {
               );
               this.navigateAfterReset(password);
             } else {
-              const msg = this.translationService.translate(
-                'password-reset.request-failed'
-              );
-              this.notificationService.showAdvanced(
-                msg,
-                AdvancedSnackBarTypes.FAILED
-              );
+              this.showFailed('password-reset.request-failed');
             }
           },
           error: (e) => {
             this.enableForm();
-            const rejectedPasswordKey = getRejectedPasswordMessageKey(e);
-            if (rejectedPasswordKey) {
-              this.notificationService.showAdvanced(
-                this.translationService.translate(rejectedPasswordKey),
-                AdvancedSnackBarTypes.FAILED
-              );
-              return;
-            }
-            this.notificationService.showOnRequestClientError(e);
+            this.showFailed(
+              getRejectedPasswordMessageKey(e) ??
+                'password-reset.request-failed'
+            );
           },
         });
     } else {
       const msg = this.translationService.translate('login.inputs-incorrect');
       this.notificationService.showAdvanced(msg, AdvancedSnackBarTypes.WARNING);
     }
+  }
+
+  private showFailed(messageKey: string) {
+    this.notificationService.showAdvanced(
+      this.translationService.translate(messageKey),
+      AdvancedSnackBarTypes.FAILED
+    );
   }
 
   /**
