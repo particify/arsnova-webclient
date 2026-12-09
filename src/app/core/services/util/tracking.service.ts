@@ -296,10 +296,6 @@ export class TrackingService {
       .subscribe(() =>
         this.addEvent(EventCategory.USER_DATA_ROOM, 'Room created')
       );
-    this.eventService.on<any>('DemoRoomCreated').subscribe((e) => {
-      this.addEvent(EventCategory.USER_DATA_ROOM, 'Demo room created');
-      this.specialRooms.set(e.shortId, 'Demo');
-    });
     this.eventService
       .on<any>('CommentCreated')
       .subscribe(() =>
