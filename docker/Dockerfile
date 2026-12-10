@@ -2,7 +2,7 @@
 # binary of this image, so the module is built from nginx's pkg-oss against
 # the image's exact nginx version, as docker-nginx's modules/Dockerfile.alpine
 # does.
-FROM nginx:stable-alpine@sha256:839a46320b970364a4b36235bc6460ebd59ef390e04aee23c55ade270301fc5c AS brotli-module
+FROM nginx:stable-alpine@sha256:f0727776f9401cbf050049551a438f4a5343b007220b14c9432af54a0bb9a849 AS brotli-module
 
 SHELL ["/bin/ash", "-exo", "pipefail", "-c"]
 
@@ -19,7 +19,7 @@ RUN apk add abuild coreutils curl g++ gcc git libxml2-utils libxslt linux-header
     && mkdir /tmp/packages \
     && find ~/packages -type f -name "nginx-module-brotli-${NGINX_VERSION}*.apk" -exec mv -v {} /tmp/packages/ \;
 
-FROM nginx:stable-alpine@sha256:839a46320b970364a4b36235bc6460ebd59ef390e04aee23c55ade270301fc5c AS precompressed-assets
+FROM nginx:stable-alpine@sha256:f0727776f9401cbf050049551a438f4a5343b007220b14c9432af54a0bb9a849 AS precompressed-assets
 
 ARG ARSNOVA_BUILD_DIR
 
@@ -40,7 +40,7 @@ RUN find /opt/arsnova/web -type f \( \
       -name '*.webmanifest' \
     \) -exec brotli -k -q 11 {} + -exec gzip -k -9 {} +
 
-FROM nginx:stable-alpine@sha256:839a46320b970364a4b36235bc6460ebd59ef390e04aee23c55ade270301fc5c
+FROM nginx:stable-alpine@sha256:f0727776f9401cbf050049551a438f4a5343b007220b14c9432af54a0bb9a849
 LABEL maintainer "Daniel Gerhardt <code@dgerhardt.net>"
 
 RUN --mount=type=bind,target=/tmp/packages/,source=/tmp/packages/,from=brotli-module \
