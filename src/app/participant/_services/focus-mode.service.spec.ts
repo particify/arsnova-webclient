@@ -9,10 +9,13 @@ import { FeatureFlagService } from '@app/core/services/util/feature-flag.service
 import { NotificationService } from '@app/core/services/util/notification.service';
 import { RoutingService } from '@app/core/services/util/routing.service';
 import { WsConnectorService } from '@app/core/services/websockets/ws-connector.service';
+import { HttpTestingController } from '@angular/common/http/testing';
+import { RxStompState } from '@stomp/rx-stomp';
+import { IMessage } from '@stomp/stompjs';
 import { RoomFocusModeEnabledByIdGql } from '@gql/generated/graphql';
 import { configureTestModule } from '@testing/test.setup';
 import { getTranslocoModule } from '@testing/transloco-testing.module';
-import { NEVER, Subject, throwError } from 'rxjs';
+import { Observable, of, Subject, throwError } from 'rxjs';
 import { FocusModeService } from './focus-mode.service';
 
 describe('FocusModeService', () => {
@@ -20,6 +23,8 @@ describe('FocusModeService', () => {
   let router: jasmine.SpyObj<Router>;
   let roomId$: Subject<string>;
   let roomFocusModeEnabledById: jasmine.SpyObj<RoomFocusModeEnabledByIdGql>;
+  let connectionState$: Subject<RxStompState>;
+  let activeWatchers: number;
 
   beforeEach(() => {
     router = jasmine.createSpyObj('Router', ['navigate']);
@@ -33,8 +38,18 @@ describe('FocusModeService', () => {
     routingService.getShortId.and.returnValue('12345678');
     const wsConnector = jasmine.createSpyObj('WsConnectorService', [
       'getConnectionState',
+      'getWatcher',
     ]);
-    wsConnector.getConnectionState.and.returnValue(NEVER);
+    connectionState$ = new Subject<RxStompState>();
+    wsConnector.getConnectionState.and.returnValue(connectionState$);
+    activeWatchers = 0;
+    wsConnector.getWatcher.and.callFake(
+      () =>
+        new Observable<IMessage>(() => {
+          activeWatchers++;
+          return () => activeWatchers--;
+        })
+    );
     const roomService = jasmine.createSpyObj('RoomService', [
       'getCurrentRoomIdStream',
     ]);
@@ -108,5 +123,65 @@ describe('FocusModeService', () => {
     expect(errorHandler).not.toHaveBeenCalled();
     expect(() => service['focusModeEnabled']()).not.toThrow();
     expect(console.error).toHaveBeenCalled();
+  });
+
+  it('releases the focus mode query when the service is destroyed', () => {
+    let activeQueries = 0;
+    roomFocusModeEnabledById.watch.and.returnValue({
+      valueChanges: new Observable(() => {
+        activeQueries++;
+        return () => activeQueries--;
+      }),
+    } as unknown as ReturnType<RoomFocusModeEnabledByIdGql['watch']>);
+    service.getFocusModeEnabled().subscribe();
+    roomId$.next('room-1');
+
+    service.ngOnDestroy();
+
+    expect(activeQueries).toBe(0);
+  });
+
+  describe('focus state', () => {
+    let httpTesting: HttpTestingController;
+
+    beforeEach(() => {
+      httpTesting = TestBed.inject(HttpTestingController);
+      roomFocusModeEnabledById.watch.and.returnValue({
+        valueChanges: of({
+          dataState: 'complete',
+          data: { roomById: { focusModeEnabled: true } },
+        }),
+      } as unknown as ReturnType<RoomFocusModeEnabledByIdGql['watch']>);
+    });
+
+    function connect() {
+      connectionState$.next(RxStompState.OPEN);
+      httpTesting
+        .expectOne('api/room/room1/focus-event')
+        .flush(new FocusEvent('OVERVIEW'));
+    }
+
+    it('keeps one state watcher across WebSocket reconnects', () => {
+      service['state$'].subscribe();
+      roomId$.next('room-1');
+
+      connect();
+      for (let i = 0; i < 3; i++) {
+        connectionState$.next(RxStompState.CLOSED);
+        connect();
+      }
+
+      expect(activeWatchers).toBe(1);
+    });
+
+    it('releases the state watcher when the service is destroyed', () => {
+      service['state$'].subscribe();
+      roomId$.next('room-1');
+      connect();
+
+      service.ngOnDestroy();
+
+      expect(activeWatchers).toBe(0);
+    });
   });
 });

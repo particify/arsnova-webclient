@@ -66,6 +66,7 @@ export abstract class AbstractFocusModeService implements OnDestroy {
         })
       )
     ),
+    takeUntil(this.destroyed$),
     shareReplay(1)
   );
   protected readonly focusModeEnabled = toSignal(this.focusModeEnabled$);
@@ -92,10 +93,10 @@ export abstract class AbstractFocusModeService implements OnDestroy {
                 )
               )
             )
-        ),
-        shareReplay(1)
+        )
       )
-    )
+    ),
+    takeUntil(this.destroyed$)
   );
 
   ngOnDestroy(): void {
