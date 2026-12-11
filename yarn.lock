@@ -5556,7 +5556,7 @@ __metadata:
     eslint-plugin-prefer-arrow: "npm:1.2.3"
     eslint-plugin-storybook: "npm:11.0.3"
     graphql: "npm:16.15.0"
-    graphql-ws: "npm:6.4.3"
+    graphql-ws: "npm:6.5.0"
     is-docker: "npm:4.0.0"
     jasmine-core: "npm:6.3.0"
     jasmine-spec-reporter: "npm:7.0.0"
@@ -7785,7 +7785,26 @@ __metadata:
   languageName: node
   linkType: hard
 
-"graphql-ws@npm:6.4.3, graphql-ws@npm:^6.4.3":
+"graphql-ws@npm:6.5.0":
+  version: 6.5.0
+  resolution: "graphql-ws@npm:6.5.0"
+  peerDependencies:
+    "@fastify/websocket": ^10 || ^11
+    crossws: ~0.3 || ~0.4
+    graphql: ^15.10.1 || ^16 || ^17
+    ws: ^8
+  peerDependenciesMeta:
+    "@fastify/websocket":
+      optional: true
+    crossws:
+      optional: true
+    ws:
+      optional: true
+  checksum: 10c0/6937f109f049791df044b667dda31389dcc691b10ff66b654b3196b2c0c5b9c7e2fa079013db829c16d02f31b7f8df6f1abac891cf676c8dba97efb9078da9c6
+  languageName: node
+  linkType: hard
+
+"graphql-ws@npm:^6.4.3":
   version: 6.4.3
   resolution: "graphql-ws@npm:6.4.3"
   peerDependencies:
