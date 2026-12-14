@@ -493,15 +493,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@apollo/client@npm:4.3.9":
-  version: 4.3.9
-  resolution: "@apollo/client@npm:4.3.9"
+"@apollo/client@npm:4.3.10":
+  version: 4.3.10
+  resolution: "@apollo/client@npm:4.3.10"
   dependencies:
     "@graphql-typed-document-node/core": "npm:^3.1.1"
     "@wry/caches": "npm:^1.0.0"
     "@wry/equality": "npm:^0.5.6"
     "@wry/trie": "npm:^0.5.0"
-    graphql-tag: "npm:^2.12.6"
+    graphql-tag: "npm:^2.13.0"
     optimism: "npm:^0.18.0"
     tslib: "npm:^2.3.0"
   peerDependencies:
@@ -520,7 +520,7 @@ __metadata:
       optional: true
     subscriptions-transport-ws:
       optional: true
-  checksum: 10c0/f97db997f1d4acedb226584f3c10b088fd59d1e6ae228d568406e1397d127a1440a82b7b3cdd8b308a4328a4d7157c21b36486f59827982852127391f1f4edf1
+  checksum: 10c0/9b7612c52d51ec5b34f75e46a4cc2712ad7ddf2d655baf89f84a7f34c7681d740c9a54f8948dc4ef51431a56787cff64797f0ee59981ad88f51835aacd0dc78f
   languageName: node
   linkType: hard
 
@@ -5521,7 +5521,7 @@ __metadata:
     "@angular/platform-browser-dynamic": "npm:22.3.3"
     "@angular/router": "npm:22.3.3"
     "@angular/service-worker": "npm:22.3.3"
-    "@apollo/client": "npm:4.3.9"
+    "@apollo/client": "npm:4.3.10"
     "@eslint/js": "npm:10.0.1"
     "@fontsource/material-symbols-outlined": "npm:5.3.12"
     "@fontsource/roboto": "npm:5.3.1"
@@ -7789,7 +7789,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"graphql-tag@npm:^2.12.6, graphql-tag@npm:^2.12.7":
+"graphql-tag@npm:^2.12.7":
   version: 2.12.7
   resolution: "graphql-tag@npm:2.12.7"
   dependencies:
@@ -7797,6 +7797,17 @@ __metadata:
   peerDependencies:
     graphql: ^0.9.0 || ^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0 || ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
   checksum: 10c0/c5b973b6b0477d3f734a0df7ebea2061790e268774d7fea310fde64820c1686c3b43f3e7262e4224d689917f42ae8e84c67f32772c003c308d38896ed960c5ec
+  languageName: node
+  linkType: hard
+
+"graphql-tag@npm:^2.13.0":
+  version: 2.13.0
+  resolution: "graphql-tag@npm:2.13.0"
+  dependencies:
+    tslib: "npm:^2.1.0"
+  peerDependencies:
+    graphql: ^0.9.0 || ^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0 || ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
+  checksum: 10c0/604511ddd74d5ab5f1c3c4b9e45efaac41e18fc2d2ecf5da414efbce0acb65be888b8e0eb0cde00f1c0db67f46d505b055f2577c96ab661d97e857c116701df0
   languageName: node
   linkType: hard
 
