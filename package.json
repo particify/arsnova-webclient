@@ -83,7 +83,7 @@
     "@types/d3-cloud": "1.2.9",
     "@types/jasmine": "6.0.0",
     "@types/jasminewd2": "2.0.13",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "@types/wordcloud": "1.2.2",
     "@typescript-eslint/eslint-plugin": "8.75.0",
     "@typescript-eslint/parser": "8.75.0",
