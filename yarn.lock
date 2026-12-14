@@ -5613,7 +5613,7 @@ __metadata:
     eslint-plugin-import: "npm:2.32.0"
     eslint-plugin-jsdoc: "npm:64.5.4"
     eslint-plugin-prefer-arrow: "npm:1.2.3"
-    eslint-plugin-storybook: "npm:11.0.4"
+    eslint-plugin-storybook: "npm:11.0.5"
     graphql: "npm:16.15.0"
     graphql-ws: "npm:6.5.0"
     is-docker: "npm:4.0.0"
@@ -7230,15 +7230,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-storybook@npm:11.0.4":
-  version: 11.0.4
-  resolution: "eslint-plugin-storybook@npm:11.0.4"
+"eslint-plugin-storybook@npm:11.0.5":
+  version: 11.0.5
+  resolution: "eslint-plugin-storybook@npm:11.0.5"
   dependencies:
     "@typescript-eslint/types": "npm:^8.60.0"
     "@typescript-eslint/utils": "npm:^8.60.0"
   peerDependencies:
     eslint: ">=8"
-  checksum: 10c0/408d93a674f5e2d23ddfaa82b522dc26c46f838952b23db98f125dda90a3caeabf6ae3c5d7639ddd5e60cb13c1ef38f76f438fe2183957078ef34746cc886aad
+  checksum: 10c0/1a2a4b2b820693f4bdaeae300c45b7eea9d5bc74afb0fca06f5690f153386a505d7e39140543e4f3b4b49e710b44c53f50dffdd592f5697f9b49c001012977ce
   languageName: node
   linkType: hard
 
