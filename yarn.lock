@@ -5513,7 +5513,7 @@ __metadata:
     prettier: "npm:3.10.2"
     prismjs: "npm:1.30.0"
     rxjs: "npm:7.8.2"
-    sass-embedded: "npm:1.108.2"
+    sass-embedded: "npm:1.109.0"
     storybook: "npm:11.0.5"
     stylelint: "npm:18.2.0"
     stylelint-config-standard-scss: "npm:18.0.0"
@@ -11448,9 +11448,25 @@ __metadata:
   languageName: node
   linkType: hard
 
+"sass-embedded-all-unknown@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-all-unknown@npm:1.109.0"
+  dependencies:
+    sass: "npm:1.109.0"
+  conditions: (!cpu=arm | !cpu=arm64 | !cpu=riscv64 | !cpu=x64)
+  languageName: node
+  linkType: hard
+
 "sass-embedded-android-arm64@npm:1.108.2":
   version: 1.108.2
   resolution: "sass-embedded-android-arm64@npm:1.108.2"
+  conditions: os=android & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"sass-embedded-android-arm64@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-android-arm64@npm:1.109.0"
   conditions: os=android & cpu=arm64
   languageName: node
   linkType: hard
@@ -11462,9 +11478,23 @@ __metadata:
   languageName: node
   linkType: hard
 
+"sass-embedded-android-arm@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-android-arm@npm:1.109.0"
+  conditions: os=android & cpu=arm
+  languageName: node
+  linkType: hard
+
 "sass-embedded-android-riscv64@npm:1.108.2":
   version: 1.108.2
   resolution: "sass-embedded-android-riscv64@npm:1.108.2"
+  conditions: os=android & cpu=riscv64
+  languageName: node
+  linkType: hard
+
+"sass-embedded-android-riscv64@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-android-riscv64@npm:1.109.0"
   conditions: os=android & cpu=riscv64
   languageName: node
   linkType: hard
@@ -11476,9 +11506,23 @@ __metadata:
   languageName: node
   linkType: hard
 
+"sass-embedded-android-x64@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-android-x64@npm:1.109.0"
+  conditions: os=android & cpu=x64
+  languageName: node
+  linkType: hard
+
 "sass-embedded-darwin-arm64@npm:1.108.2":
   version: 1.108.2
   resolution: "sass-embedded-darwin-arm64@npm:1.108.2"
+  conditions: os=darwin & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"sass-embedded-darwin-arm64@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-darwin-arm64@npm:1.109.0"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
@@ -11490,9 +11534,23 @@ __metadata:
   languageName: node
   linkType: hard
 
+"sass-embedded-darwin-x64@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-darwin-x64@npm:1.109.0"
+  conditions: os=darwin & cpu=x64
+  languageName: node
+  linkType: hard
+
 "sass-embedded-linux-arm64@npm:1.108.2":
   version: 1.108.2
   resolution: "sass-embedded-linux-arm64@npm:1.108.2"
+  conditions: os=linux & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"sass-embedded-linux-arm64@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-linux-arm64@npm:1.109.0"
   conditions: os=linux & cpu=arm64
   languageName: node
   linkType: hard
@@ -11504,9 +11562,23 @@ __metadata:
   languageName: node
   linkType: hard
 
+"sass-embedded-linux-arm@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-linux-arm@npm:1.109.0"
+  conditions: os=linux & cpu=arm
+  languageName: node
+  linkType: hard
+
 "sass-embedded-linux-musl-arm64@npm:1.108.2":
   version: 1.108.2
   resolution: "sass-embedded-linux-musl-arm64@npm:1.108.2"
+  conditions: os=linux & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"sass-embedded-linux-musl-arm64@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-linux-musl-arm64@npm:1.109.0"
   conditions: os=linux & cpu=arm64
   languageName: node
   linkType: hard
@@ -11518,9 +11590,23 @@ __metadata:
   languageName: node
   linkType: hard
 
+"sass-embedded-linux-musl-arm@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-linux-musl-arm@npm:1.109.0"
+  conditions: os=linux & cpu=arm
+  languageName: node
+  linkType: hard
+
 "sass-embedded-linux-musl-riscv64@npm:1.108.2":
   version: 1.108.2
   resolution: "sass-embedded-linux-musl-riscv64@npm:1.108.2"
+  conditions: os=linux & cpu=riscv64
+  languageName: node
+  linkType: hard
+
+"sass-embedded-linux-musl-riscv64@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-linux-musl-riscv64@npm:1.109.0"
   conditions: os=linux & cpu=riscv64
   languageName: node
   linkType: hard
@@ -11532,6 +11618,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"sass-embedded-linux-musl-x64@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-linux-musl-x64@npm:1.109.0"
+  conditions: os=linux & cpu=x64
+  languageName: node
+  linkType: hard
+
 "sass-embedded-linux-riscv64@npm:1.108.2":
   version: 1.108.2
   resolution: "sass-embedded-linux-riscv64@npm:1.108.2"
@@ -11539,9 +11632,23 @@ __metadata:
   languageName: node
   linkType: hard
 
+"sass-embedded-linux-riscv64@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-linux-riscv64@npm:1.109.0"
+  conditions: os=linux & cpu=riscv64
+  languageName: node
+  linkType: hard
+
 "sass-embedded-linux-x64@npm:1.108.2":
   version: 1.108.2
   resolution: "sass-embedded-linux-x64@npm:1.108.2"
+  conditions: os=linux & cpu=x64
+  languageName: node
+  linkType: hard
+
+"sass-embedded-linux-x64@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-linux-x64@npm:1.109.0"
   conditions: os=linux & cpu=x64
   languageName: node
   linkType: hard
@@ -11555,6 +11662,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"sass-embedded-unknown-all@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-unknown-all@npm:1.109.0"
+  dependencies:
+    sass: "npm:1.109.0"
+  conditions: (!os=android | !os=darwin | !os=linux | !os=win32)
+  languageName: node
+  linkType: hard
+
 "sass-embedded-win32-arm64@npm:1.108.2":
   version: 1.108.2
   resolution: "sass-embedded-win32-arm64@npm:1.108.2"
@@ -11562,9 +11678,23 @@ __metadata:
   languageName: node
   linkType: hard
 
+"sass-embedded-win32-arm64@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-win32-arm64@npm:1.109.0"
+  conditions: os=win32 & cpu=arm64
+  languageName: node
+  linkType: hard
+
 "sass-embedded-win32-x64@npm:1.108.2":
   version: 1.108.2
   resolution: "sass-embedded-win32-x64@npm:1.108.2"
+  conditions: os=win32 & cpu=x64
+  languageName: node
+  linkType: hard
+
+"sass-embedded-win32-x64@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded-win32-x64@npm:1.109.0"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
@@ -11641,6 +11771,78 @@ __metadata:
   languageName: node
   linkType: hard
 
+"sass-embedded@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass-embedded@npm:1.109.0"
+  dependencies:
+    "@bufbuild/protobuf": "npm:^2.5.0"
+    colorjs.io: "npm:^0.7.0"
+    immutable: "npm:^5.1.5"
+    rxjs: "npm:^7.4.0"
+    sass-embedded-all-unknown: "npm:1.109.0"
+    sass-embedded-android-arm: "npm:1.109.0"
+    sass-embedded-android-arm64: "npm:1.109.0"
+    sass-embedded-android-riscv64: "npm:1.109.0"
+    sass-embedded-android-x64: "npm:1.109.0"
+    sass-embedded-darwin-arm64: "npm:1.109.0"
+    sass-embedded-darwin-x64: "npm:1.109.0"
+    sass-embedded-linux-arm: "npm:1.109.0"
+    sass-embedded-linux-arm64: "npm:1.109.0"
+    sass-embedded-linux-musl-arm: "npm:1.109.0"
+    sass-embedded-linux-musl-arm64: "npm:1.109.0"
+    sass-embedded-linux-musl-riscv64: "npm:1.109.0"
+    sass-embedded-linux-musl-x64: "npm:1.109.0"
+    sass-embedded-linux-riscv64: "npm:1.109.0"
+    sass-embedded-linux-x64: "npm:1.109.0"
+    sass-embedded-unknown-all: "npm:1.109.0"
+    sass-embedded-win32-arm64: "npm:1.109.0"
+    sass-embedded-win32-x64: "npm:1.109.0"
+    supports-color: "npm:^8.1.1"
+    sync-child-process: "npm:^1.0.2"
+    varint: "npm:^6.0.0"
+  dependenciesMeta:
+    sass-embedded-all-unknown:
+      optional: true
+    sass-embedded-android-arm:
+      optional: true
+    sass-embedded-android-arm64:
+      optional: true
+    sass-embedded-android-riscv64:
+      optional: true
+    sass-embedded-android-x64:
+      optional: true
+    sass-embedded-darwin-arm64:
+      optional: true
+    sass-embedded-darwin-x64:
+      optional: true
+    sass-embedded-linux-arm:
+      optional: true
+    sass-embedded-linux-arm64:
+      optional: true
+    sass-embedded-linux-musl-arm:
+      optional: true
+    sass-embedded-linux-musl-arm64:
+      optional: true
+    sass-embedded-linux-musl-riscv64:
+      optional: true
+    sass-embedded-linux-musl-x64:
+      optional: true
+    sass-embedded-linux-riscv64:
+      optional: true
+    sass-embedded-linux-x64:
+      optional: true
+    sass-embedded-unknown-all:
+      optional: true
+    sass-embedded-win32-arm64:
+      optional: true
+    sass-embedded-win32-x64:
+      optional: true
+  bin:
+    sass: dist/bin/sass.js
+  checksum: 10c0/7940284c24db4b172a1d470a4b7b1499ca62aef8d5175acf2b0a3d19931461ac94f7dd1ffaf344fe5b810a47de222e79ee0c906d2f9eb90bdb7e7b6f679152ae
+  languageName: node
+  linkType: hard
+
 "sass@npm:1.108.2, sass@npm:^1.81.0":
   version: 1.108.2
   resolution: "sass@npm:1.108.2"
@@ -11655,6 +11857,23 @@ __metadata:
   bin:
     sass: sass.js
   checksum: 10c0/957bc1d19bf06e2f5d9e6df3a6dc287aedc6b24ce5f343eaaba14a56c0fbe6c4fbfb536040a2e6b02076ccf0fc629c9c9947115157318c343ea416ad938012de
+  languageName: node
+  linkType: hard
+
+"sass@npm:1.109.0":
+  version: 1.109.0
+  resolution: "sass@npm:1.109.0"
+  dependencies:
+    "@parcel/watcher": "npm:^2.4.1"
+    chokidar: "npm:^5.0.0"
+    immutable: "npm:^5.1.5"
+    source-map-js: "npm:>=0.6.2 <2.0.0"
+  dependenciesMeta:
+    "@parcel/watcher":
+      optional: true
+  bin:
+    sass: sass.js
+  checksum: 10c0/0f646137f6c0055633e823c2546dac0c7fc8cf0d5010ad60c814b48b94eb46a983c252c56116bec0c3a76a96a5534e95c93e56e49ab0deeda28eee1660c43dd6
   languageName: node
   linkType: hard
 
