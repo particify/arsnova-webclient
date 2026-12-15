@@ -537,9 +537,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@apollo/client@npm:4.3.10":
-  version: 4.3.10
-  resolution: "@apollo/client@npm:4.3.10"
+"@apollo/client@npm:4.3.11":
+  version: 4.3.11
+  resolution: "@apollo/client@npm:4.3.11"
   dependencies:
     "@graphql-typed-document-node/core": "npm:^3.1.1"
     "@wry/caches": "npm:^1.0.0"
@@ -564,7 +564,7 @@ __metadata:
       optional: true
     subscriptions-transport-ws:
       optional: true
-  checksum: 10c0/9b7612c52d51ec5b34f75e46a4cc2712ad7ddf2d655baf89f84a7f34c7681d740c9a54f8948dc4ef51431a56787cff64797f0ee59981ad88f51835aacd0dc78f
+  checksum: 10c0/c7f95743b76ba5f7ff551a1304c4a535d70e0e677c97707219a92a2dbb379fdb98ec7f28c81ffa9d91a175377ea7772a850e5fed0fbea39be64d576068a6164a
   languageName: node
   linkType: hard
 
@@ -5453,7 +5453,7 @@ __metadata:
     "@angular/platform-browser-dynamic": "npm:22.3.3"
     "@angular/router": "npm:22.3.3"
     "@angular/service-worker": "npm:22.3.3"
-    "@apollo/client": "npm:4.3.10"
+    "@apollo/client": "npm:4.3.11"
     "@eslint/js": "npm:10.0.1"
     "@fontsource/material-symbols-outlined": "npm:5.3.12"
     "@fontsource/roboto": "npm:5.3.1"
