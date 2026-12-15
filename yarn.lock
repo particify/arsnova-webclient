@@ -1372,10 +1372,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fontsource/material-symbols-outlined@npm:5.3.12":
-  version: 5.3.12
-  resolution: "@fontsource/material-symbols-outlined@npm:5.3.12"
-  checksum: 10c0/ee477b1031060303bdd89c5d3c898e0ac273355497ae698a35e8e62082bf341ab615d0ca5a1ba731b0595cce24015b6ab84d4ae94ebcf066d9b1395bafed648c
+"@fontsource/material-symbols-outlined@npm:5.3.13":
+  version: 5.3.13
+  resolution: "@fontsource/material-symbols-outlined@npm:5.3.13"
+  checksum: 10c0/8e94df9cd59f247b4a5634c3144c5210e2af6ad5f8bf8fac1e68c46da2ec1ff59ad17842460ea68557eba3a3044373cf541abd5af7c713e9269368c7312694a9
   languageName: node
   linkType: hard
 
@@ -5455,7 +5455,7 @@ __metadata:
     "@angular/service-worker": "npm:22.3.3"
     "@apollo/client": "npm:4.3.11"
     "@eslint/js": "npm:10.0.1"
-    "@fontsource/material-symbols-outlined": "npm:5.3.12"
+    "@fontsource/material-symbols-outlined": "npm:5.3.13"
     "@fontsource/roboto": "npm:5.3.1"
     "@graphql-codegen/add": "npm:8.0.0"
     "@graphql-codegen/cli": "npm:8.0.0"
