@@ -15,9 +15,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@analogjs/vite-plugin-angular@npm:3.1.0":
-  version: 3.1.0
-  resolution: "@analogjs/vite-plugin-angular@npm:3.1.0"
+"@analogjs/vite-plugin-angular@npm:3.2.0":
+  version: 3.2.0
+  resolution: "@analogjs/vite-plugin-angular@npm:3.2.0"
   dependencies:
     es-toolkit: "npm:^1.45.1"
     magic-string: "npm:^0.30.21"
@@ -33,7 +33,7 @@ __metadata:
       optional: true
     vite:
       optional: true
-  checksum: 10c0/f8f1d80a75fbd06f9988e669718cd725140d4697679c15a888cba7aeff6d865ed6bca28ae6ac2500b9b58625911105fc04a981d87f59d7caf4daaaa89f763ca4
+  checksum: 10c0/ec70e8290e463e0a72838b2a1a39399732026f6f7be38788077c2be0b61bd348d43ad1104d6946c89040abee7356ee5a671af3fd733fd4a02803d401798d3057
   languageName: node
   linkType: hard
 
@@ -5523,7 +5523,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "arsnova-webclient@workspace:."
   dependencies:
-    "@analogjs/vite-plugin-angular": "npm:3.1.0"
+    "@analogjs/vite-plugin-angular": "npm:3.2.0"
     "@angular-devkit/architect": "npm:0.2203.1"
     "@angular-devkit/core": "npm:22.3.1"
     "@angular-eslint/builder": "npm:22.8.0"
