@@ -19,7 +19,8 @@
     "storybook": "yarn ng run arsnova-webclient:storybook",
     "build-storybook": "yarn ng run arsnova-webclient:build-storybook",
     "e2e": "yarn playwright test -c e2e/playwright.config.ts",
-    "g:graphql-codegen": "cd $INIT_CWD && graphql-codegen"
+    "g:graphql-codegen": "cd $INIT_CWD && graphql-codegen-cjs",
+    "graphql-codegen": "graphql-codegen-cjs"
   },
   "dependencies": {
     "@angular/animations": "22.3.4",
