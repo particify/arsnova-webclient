@@ -5489,7 +5489,7 @@ __metadata:
     eslint-plugin-jsdoc: "npm:64.5.4"
     eslint-plugin-prefer-arrow: "npm:1.2.3"
     eslint-plugin-storybook: "npm:11.0.7"
-    graphql: "npm:16.15.0"
+    graphql: "npm:17.1.0"
     graphql-ws: "npm:6.5.0"
     is-docker: "npm:4.0.0"
     jasmine-core: "npm:6.3.0"
@@ -7759,10 +7759,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"graphql@npm:16.15.0":
-  version: 16.15.0
-  resolution: "graphql@npm:16.15.0"
-  checksum: 10c0/b97c78a02dab6392cdc492e78290bca479b5881dbeeefaed79cc88128b0e9a810feea043da61c5cd086f1af645dc9c46d61ed5297995031d8542a11c94f7cd0f
+"graphql@npm:17.1.0":
+  version: 17.1.0
+  resolution: "graphql@npm:17.1.0"
+  checksum: 10c0/7bebb1c13c352577c14e10accd38ce51c642bf8e7bfb474c49790c893636f8abf7d61802c47f3ce413703b0a669220c142de9aed67b3e961da3c00d005c9cfd3
   languageName: node
   linkType: hard
 
