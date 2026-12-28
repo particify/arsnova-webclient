@@ -81,19 +81,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@angular-eslint/builder@npm:22.8.0":
-  version: 22.8.0
-  resolution: "@angular-eslint/builder@npm:22.8.0"
-  dependencies:
-    "@angular-devkit/architect": "npm:>= 0.2200.0 < 0.2300.0"
-    "@angular-devkit/core": "npm:>= 22.0.0 < 23.0.0"
-  peerDependencies:
-    eslint: ^9.0.0 || ^10.0.0
-    typescript: "*"
-  checksum: 10c0/58779d937239823dc6ffec550d05d44dfcbc76cc235d1d560f54288566156473b893b0d57e648849d6a18f5663ffbdfa8898c0f762bb82305e33a6604277781b
-  languageName: node
-  linkType: hard
-
 "@angular-eslint/builder@npm:22.9.0":
   version: 22.9.0
   resolution: "@angular-eslint/builder@npm:22.9.0"
@@ -5389,7 +5376,7 @@ __metadata:
     "@analogjs/vite-plugin-angular": "npm:3.2.1"
     "@angular-devkit/architect": "npm:0.2203.2"
     "@angular-devkit/core": "npm:22.3.2"
-    "@angular-eslint/builder": "npm:22.8.0"
+    "@angular-eslint/builder": "npm:22.9.0"
     "@angular/animations": "npm:22.3.4"
     "@angular/build": "npm:22.3.2"
     "@angular/cdk": "npm:22.3.5"
@@ -5445,7 +5432,7 @@ __metadata:
     eslint-plugin-import: "npm:2.32.0"
     eslint-plugin-jsdoc: "npm:64.5.4"
     eslint-plugin-prefer-arrow: "npm:1.2.3"
-    eslint-plugin-storybook: "npm:11.0.8"
+    eslint-plugin-storybook: "npm:11.1.0"
     graphql: "npm:17.1.0"
     graphql-ws: "npm:6.5.0"
     is-docker: "npm:4.0.0"
@@ -7065,15 +7052,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-storybook@npm:11.0.8":
-  version: 11.0.8
-  resolution: "eslint-plugin-storybook@npm:11.0.8"
+"eslint-plugin-storybook@npm:11.1.0":
+  version: 11.1.0
+  resolution: "eslint-plugin-storybook@npm:11.1.0"
   dependencies:
     "@typescript-eslint/types": "npm:^8.60.0"
     "@typescript-eslint/utils": "npm:^8.60.0"
   peerDependencies:
     eslint: ">=8"
-  checksum: 10c0/7b5a4bb3f4483bd6d51bc152ef25b3f025ea829f259ea3079ab512ef51f3980174d69a945171412d84149825fd111460e25341478d43daf4642324b93516823f
+  checksum: 10c0/5388b54ebfe9b9b0ff80870d5aa3b0a4d9366ac25c5fdad8f1504c40f420c4e4e5cfba0fda660bde702c93ba976b0da5c1519a4a8e5969f20db6f3b75eae6df1
   languageName: node
   linkType: hard
 
