@@ -5446,7 +5446,7 @@ __metadata:
     karma-jasmine-html-reporter: "npm:2.3.0"
     karma-viewport: "npm:1.0.9"
     katex: "npm:0.19.2"
-    lru-cache: "npm:11.6.7"
+    lru-cache: "npm:11.6.8"
     ng-packagr: "npm:21.2.7"
     ng-qrcode: "npm:22.0.0"
     postcss: "npm:8.5.35"
@@ -9121,10 +9121,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lru-cache@npm:11.6.7":
-  version: 11.6.7
-  resolution: "lru-cache@npm:11.6.7"
-  checksum: 10c0/98f09771b701b4dc61cb373572625850f8685f134ea0e68e0acef80810317f39bfcbbdc0ced09f0b95a22b253989eb12266c91b8f2bc8cf619ad299c96a75e45
+"lru-cache@npm:11.6.8":
+  version: 11.6.8
+  resolution: "lru-cache@npm:11.6.8"
+  checksum: 10c0/f425b8dd4f91c43985da6e0cb35bb55ff15fde73b56080302b252955b88520d2e03b25d2d662c328f047f88e2e71d2ecf50d980eb8aeb8141f8255285f6f59e6
   languageName: node
   linkType: hard
 
