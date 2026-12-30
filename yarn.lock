@@ -277,9 +277,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@angular/cdk@npm:22.3.5":
-  version: 22.3.5
-  resolution: "@angular/cdk@npm:22.3.5"
+"@angular/cdk@npm:22.3.6":
+  version: 22.3.6
+  resolution: "@angular/cdk@npm:22.3.6"
   dependencies:
     parse5: "npm:^8.0.0"
     tslib: "npm:^2.3.0"
@@ -289,7 +289,7 @@ __metadata:
     "@angular/forms": ^22.0.0 || ^23.0.0
     "@angular/platform-browser": ^22.0.0 || ^23.0.0
     rxjs: ^6.5.3 || ^7.4.0
-  checksum: 10c0/858aa4d7fa6bb5914bec489375ae5efd087a6864bc293e561d3e2601e60af8a585a3f621471999f2fd0bb34a17046295dab4467f239d65b021dca43d7a3c1dae
+  checksum: 10c0/5a7cacd0f5913bd0f26fed3a19b1dfd1dc4016a643cc74b1f885f22001250dff7dc77a284f74e44de2526cb71d74eb019f9112b8813012f6df92ac728a33b946
   languageName: node
   linkType: hard
 
@@ -419,19 +419,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@angular/material@npm:22.3.5":
-  version: 22.3.5
-  resolution: "@angular/material@npm:22.3.5"
+"@angular/material@npm:22.3.6":
+  version: 22.3.6
+  resolution: "@angular/material@npm:22.3.6"
   dependencies:
     tslib: "npm:^2.3.0"
   peerDependencies:
-    "@angular/cdk": 22.3.5
+    "@angular/cdk": 22.3.6
     "@angular/common": ^22.0.0 || ^23.0.0
     "@angular/core": ^22.0.0 || ^23.0.0
     "@angular/forms": ^22.0.0 || ^23.0.0
     "@angular/platform-browser": ^22.0.0 || ^23.0.0
     rxjs: ^6.5.3 || ^7.4.0
-  checksum: 10c0/e52574424390b1c9975aee96be15e47252b6f91feaf1fd994da89391e1382897e62de4b4c170bc43adf6ab3fe1329ce3971a0ee3c8e9318e92212fcd4afc4e0a
+  checksum: 10c0/846ccb91661d0499490a27962603b96f493af71038ae8faad906cba7b61cf67b6836c90786858914632419d2cb55e59f7e5a893a0d36560967868d2cc262bd33
   languageName: node
   linkType: hard
 
@@ -5379,7 +5379,7 @@ __metadata:
     "@angular-eslint/builder": "npm:22.9.0"
     "@angular/animations": "npm:22.3.4"
     "@angular/build": "npm:22.3.2"
-    "@angular/cdk": "npm:22.3.5"
+    "@angular/cdk": "npm:22.3.6"
     "@angular/cli": "npm:22.3.2"
     "@angular/common": "npm:22.3.4"
     "@angular/compiler": "npm:22.3.4"
@@ -5388,7 +5388,7 @@ __metadata:
     "@angular/flex-layout": "npm:15.0.0-beta.42"
     "@angular/forms": "npm:22.3.4"
     "@angular/language-service": "npm:22.3.4"
-    "@angular/material": "npm:22.3.5"
+    "@angular/material": "npm:22.3.6"
     "@angular/platform-browser": "npm:22.3.4"
     "@angular/platform-browser-dynamic": "npm:22.3.4"
     "@angular/router": "npm:22.3.4"
