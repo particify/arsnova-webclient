@@ -328,9 +328,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@angular/cdk@npm:22.3.4":
-  version: 22.3.4
-  resolution: "@angular/cdk@npm:22.3.4"
+"@angular/cdk@npm:22.3.5":
+  version: 22.3.5
+  resolution: "@angular/cdk@npm:22.3.5"
   dependencies:
     parse5: "npm:^8.0.0"
     tslib: "npm:^2.3.0"
@@ -340,7 +340,7 @@ __metadata:
     "@angular/forms": ^22.0.0 || ^23.0.0
     "@angular/platform-browser": ^22.0.0 || ^23.0.0
     rxjs: ^6.5.3 || ^7.4.0
-  checksum: 10c0/59ec7aae3cb9ee3bacac28873d4bbc7ba421704954db8be17069fdf8f96f54d30fd3744554eabaabd60e443fbae0a3830126ae8c5a825612622fa5db2ebbacd3
+  checksum: 10c0/858aa4d7fa6bb5914bec489375ae5efd087a6864bc293e561d3e2601e60af8a585a3f621471999f2fd0bb34a17046295dab4467f239d65b021dca43d7a3c1dae
   languageName: node
   linkType: hard
 
@@ -470,19 +470,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@angular/material@npm:22.3.4":
-  version: 22.3.4
-  resolution: "@angular/material@npm:22.3.4"
+"@angular/material@npm:22.3.5":
+  version: 22.3.5
+  resolution: "@angular/material@npm:22.3.5"
   dependencies:
     tslib: "npm:^2.3.0"
   peerDependencies:
-    "@angular/cdk": 22.3.4
+    "@angular/cdk": 22.3.5
     "@angular/common": ^22.0.0 || ^23.0.0
     "@angular/core": ^22.0.0 || ^23.0.0
     "@angular/forms": ^22.0.0 || ^23.0.0
     "@angular/platform-browser": ^22.0.0 || ^23.0.0
     rxjs: ^6.5.3 || ^7.4.0
-  checksum: 10c0/638c34138066deb6340f33ac7a56da497bef825b7039de0cef3a30b92692e6cdb3cf76d1d1a11cc5cc0131cd5a7a17389b1368b654213dd2fe8d67b4be82653e
+  checksum: 10c0/e52574424390b1c9975aee96be15e47252b6f91feaf1fd994da89391e1382897e62de4b4c170bc43adf6ab3fe1329ce3971a0ee3c8e9318e92212fcd4afc4e0a
   languageName: node
   linkType: hard
 
@@ -4692,7 +4692,7 @@ __metadata:
     "@angular-eslint/builder": "npm:22.8.0"
     "@angular/animations": "npm:22.3.4"
     "@angular/build": "npm:22.3.2"
-    "@angular/cdk": "npm:22.3.4"
+    "@angular/cdk": "npm:22.3.5"
     "@angular/cli": "npm:22.3.2"
     "@angular/common": "npm:22.3.4"
     "@angular/compiler": "npm:22.3.4"
@@ -4701,7 +4701,7 @@ __metadata:
     "@angular/flex-layout": "npm:15.0.0-beta.42"
     "@angular/forms": "npm:22.3.4"
     "@angular/language-service": "npm:22.3.4"
-    "@angular/material": "npm:22.3.4"
+    "@angular/material": "npm:22.3.5"
     "@angular/platform-browser": "npm:22.3.4"
     "@angular/platform-browser-dynamic": "npm:22.3.4"
     "@angular/router": "npm:22.3.4"
@@ -4726,7 +4726,7 @@ __metadata:
     angular-eslint: "npm:22.8.0"
     angular-material-css-vars: "npm:11.0.0"
     backoff-rxjs: "npm:7.0.0"
-    chart.js: "npm:4.6.3"
+    chart.js: "npm:4.6.4"
     chartjs-plugin-datalabels: "npm:2.2.0"
     css-loader: "npm:7.1.5"
     d3-cloud: "npm:1.2.9"
@@ -4747,7 +4747,7 @@ __metadata:
     karma-jasmine: "npm:5.1.0"
     karma-jasmine-html-reporter: "npm:2.3.0"
     karma-viewport: "npm:1.0.9"
-    katex: "npm:0.19.1"
+    katex: "npm:0.19.4"
     lru-cache: "npm:11.5.4"
     ng-packagr: "npm:22.3.0"
     ng-qrcode: "npm:22.0.0"
@@ -5099,12 +5099,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"chart.js@npm:4.6.3":
-  version: 4.6.3
-  resolution: "chart.js@npm:4.6.3"
+"chart.js@npm:4.6.4":
+  version: 4.6.4
+  resolution: "chart.js@npm:4.6.4"
   dependencies:
     "@kurkle/color": "npm:^0.6.6"
-  checksum: 10c0/b2e533a447c8b52a524da6b04277834297115f621314dee5552f73227e397218723de84bfca721fbb7cf7e7b9f4925b52be0314fe4dd5934ebd4adbad94c0b0f
+  checksum: 10c0/06fce7275c0aed9181a4877b99b5beea8095b572e33ab0fcf494843924bf2f2b60b33ab217267648ff216f551de337e1b204dead9fabb0bff1d34684b8a8d83d
   languageName: node
   linkType: hard
 
@@ -8153,14 +8153,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"katex@npm:0.19.1":
-  version: 0.19.1
-  resolution: "katex@npm:0.19.1"
+"katex@npm:0.19.4":
+  version: 0.19.4
+  resolution: "katex@npm:0.19.4"
   dependencies:
     commander: "npm:^15.0.0"
   bin:
     katex: cli.js
-  checksum: 10c0/20ceeefe75b852acfb1739aa1fe64322acee332cdd7ccefb6e952285c27201ccfb92c65afb38d555d53a41756fba77b7cd60462f8cfce7323a3902ef2e57ad91
+  checksum: 10c0/f6c63874ad7063725347999b2a67cb6a982c3cbb6b6d4a9c929aaea133c299a935ffeb534927fce030cc5eb01ccfaf15f3a6e6818897b0014e42f927d29856ee
   languageName: node
   linkType: hard
 
